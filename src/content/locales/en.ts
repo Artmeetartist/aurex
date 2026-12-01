@@ -119,7 +119,7 @@ const en: SiteContent = {
     who: {
       eyebrow: "Who we are",
       statement:
-        "Coalliancex is an international trading, holding and investment group. European in origin and in standards, global in outlook, it is built to connect producers, markets and capital, and to measure value in decades, not transactions.",
+        "Coalliancex is an international trading, holding and investment group. European in origin and in standards, global in outlook, it is built to connect producers, markets and capital.",
       pillars: [
         {
           title: "Trading",
@@ -131,7 +131,7 @@ const en: SiteContent = {
         },
         {
           title: "Investment",
-          text: "Patient capital, intended for sectors where trade, infrastructure and growth meet.",
+          text: "Capital for sectors where trade, infrastructure and growth meet.",
         },
       ],
       link: "About the group",

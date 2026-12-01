@@ -120,7 +120,7 @@ const pl: SiteContent = {
     who: {
       eyebrow: "Kim jesteśmy",
       statement:
-        "Coalliancex to międzynarodowa grupa handlowa, holdingowa i inwestycyjna. Z europejskim rodowodem i standardami oraz globalną perspektywą grupa została zbudowana, by łączyć producentów, rynki i kapitał, a wartość mierzyć w dekadach, nie w transakcjach.",
+        "Coalliancex to międzynarodowa grupa handlowa, holdingowa i inwestycyjna. Z europejskim rodowodem i standardami oraz globalną perspektywą grupa została zbudowana, by łączyć producentów, rynki i kapitał.",
       pillars: [
         {
           title: "Handel",
@@ -132,7 +132,7 @@ const pl: SiteContent = {
         },
         {
           title: "Inwestycje",
-          text: "Cierpliwy kapitał przeznaczony dla sektorów, w których spotykają się handel, infrastruktura i wzrost.",
+          text: "Kapitał przeznaczony dla sektorów, w których spotykają się handel, infrastruktura i wzrost.",
         },
       ],
       link: "O grupie",

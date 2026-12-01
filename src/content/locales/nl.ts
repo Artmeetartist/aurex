@@ -119,7 +119,7 @@ const nl: SiteContent = {
     who: {
       eyebrow: "Wie wij zijn",
       statement:
-        "Coalliancex is een internationale handels-, holding- en investeringsgroep. Europees van oorsprong en in standaarden, mondiaal in perspectief, is de groep opgezet om producenten, markten en kapitaal te verbinden, en om waarde te meten in decennia, niet in transacties.",
+        "Coalliancex is een internationale handels-, holding- en investeringsgroep. Europees van oorsprong en in standaarden, mondiaal in perspectief, is de groep opgezet om producenten, markten en kapitaal te verbinden.",
       pillars: [
         {
           title: "Handel",
@@ -131,7 +131,7 @@ const nl: SiteContent = {
         },
         {
           title: "Investeringen",
-          text: "Geduldig kapitaal, bestemd voor sectoren waar handel, infrastructuur en groei samenkomen.",
+          text: "Kapitaal voor sectoren waar handel, infrastructuur en groei samenkomen.",
         },
       ],
       link: "Over de groep",

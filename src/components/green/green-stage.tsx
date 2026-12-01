@@ -79,7 +79,7 @@ export function GreenStage({ locale, content }: { locale: Locale; content: SiteC
   const pillarName = (i: number) => content.greenPillars[STAGE_PILLAR[i]].name;
 
   return (
-    <div ref={track} className="relative h-[400vh] md:h-[460vh]">
+    <div ref={track} className="relative h-[300vh] md:h-[340vh]">
       <div className="sticky top-0 h-[100svh] overflow-hidden bg-forest-950">
         {/* Poster behind the canvas while WebGL loads. Without WebGL, the rendered
             stills of each stage take over and follow the scroll instead. */}
@@ -162,8 +162,9 @@ export function GreenStage({ locale, content }: { locale: Locale; content: SiteC
                 <ButtonLink href={href(locale, "sustainability")} size="lg">
                   {copy.primaryCta}
                 </ButtonLink>
+                {/* Same label as the hero's partnership action: one label per destination. */}
                 <ButtonLink href={contactHref(locale, "partnership")} size="lg" variant="outline-light">
-                  {copy.secondaryCta}
+                  {content.home.hero.secondaryCta}
                 </ButtonLink>
               </div>
             </div>

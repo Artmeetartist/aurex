@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Capital } from "@/components/home/capital";
 import { GlobalReach } from "@/components/home/global-reach";
 import { GreenTransition } from "@/components/home/green-transition";
 import { Hero } from "@/components/home/hero";
-import { HomeContact } from "@/components/home/home-contact";
-import { LeadershipTeaser } from "@/components/home/leadership-teaser";
-import { Partnerships } from "@/components/home/partnerships";
+import { Principles } from "@/components/home/principles";
 import { TradeLines } from "@/components/home/trade-lines";
-import { ValueInMotion } from "@/components/home/value-in-motion";
 import { WhoWeAre } from "@/components/home/who-we-are";
-import { WhyCoalliancex } from "@/components/home/why-coalliancex";
+import { WorkWithUs } from "@/components/home/work-with-us";
 import { getContent } from "@/content/repository";
 import { isLocale } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo";
@@ -31,9 +27,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <>
       <Hero locale={locale} content={content} />
       <WhoWeAre locale={locale} content={content} />
-      <ValueInMotion locale={locale} content={content} />
-      <TradeLines locale={locale} content={content} />
-      <GreenTransition locale={locale} content={content} />
       <GlobalReach
         locale={locale}
         content={content}
@@ -41,11 +34,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         footnote={reach.footnote}
         link={{ label: reach.link, route: "presence" }}
       />
-      <Capital locale={locale} content={content} />
-      <WhyCoalliancex content={content} />
-      <Partnerships locale={locale} content={content} />
-      <LeadershipTeaser locale={locale} content={content} />
-      <HomeContact locale={locale} content={content} />
+      <TradeLines locale={locale} content={content} />
+      <GreenTransition locale={locale} content={content} />
+      <Principles locale={locale} content={content} />
+      <WorkWithUs locale={locale} content={content} />
     </>
   );
 }

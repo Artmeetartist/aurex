@@ -120,7 +120,7 @@ const fr: SiteContent = {
     who: {
       eyebrow: "Qui nous sommes",
       statement:
-        "Coalliancex est un groupe international de négoce, de participations et d’investissement. Européen par ses origines comme par ses standards, tourné vers le monde, il est conçu pour relier producteurs, marchés et capitaux, et pour mesurer la valeur en décennies, non en transactions.",
+        "Coalliancex est un groupe international de négoce, de participations et d’investissement. Européen par ses origines comme par ses standards, tourné vers le monde, il est conçu pour relier producteurs, marchés et capitaux.",
       pillars: [
         {
           title: "Négoce",
@@ -132,7 +132,7 @@ const fr: SiteContent = {
         },
         {
           title: "Investissement",
-          text: "Un capital patient, destiné aux secteurs où se rencontrent commerce, infrastructures et croissance.",
+          text: "Des capitaux destinés aux secteurs où se rencontrent commerce, infrastructures et croissance.",
         },
       ],
       link: "À propos du groupe",
