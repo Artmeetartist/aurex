@@ -19,7 +19,7 @@ export default async function SustainabilityPage({ params }: PageProps<"/[locale
   const { locale, content } = await loadPage(params);
 
   return (
-    <div className="bg-forest-950">
+    <>
       <GreenHero locale={locale} content={content} />
       <GreenIntro content={content} />
       <EcosystemGallery content={content} />
@@ -27,6 +27,6 @@ export default async function SustainabilityPage({ params }: PageProps<"/[locale
       <ModelFlow content={content} />
       <PrinciplesList content={content} />
       <ClosingStatement locale={locale} content={content} />
-    </div>
+    </>
   );
 }

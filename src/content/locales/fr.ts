@@ -1098,7 +1098,7 @@ const fr: SiteContent = {
   about: {
     hero: {
       eyebrow: "À propos d’AUREX",
-      title: "Un groupe aux racines européennes, à l’horizon mondial.",
+      title: "Racines en Europe, horizon mondial.",
       accent: ["mondial."],
       intro:
         "AUREX réunit négoce international, participations et investissement autour d’une même philosophie : la valeur se crée en la faisant circuler avec soin par-delà les frontières, et en la détenant sur le long terme.",
@@ -1167,7 +1167,7 @@ const fr: SiteContent = {
     },
     cta: {
       eyebrow: "Ensuite",
-      title: "Découvrir comment le groupe est conçu pour créer de la valeur.",
+      title: "Comment le groupe crée de la valeur.",
       accent: ["valeur."],
       primary: "Découvrir le négoce",
       secondary: "Engager le dialogue",
@@ -1237,7 +1237,7 @@ const fr: SiteContent = {
   portfolio: {
     hero: {
       eyebrow: "Portefeuille & investissements",
-      title: "Un capital patient, déployé avec conviction.",
+      title: "Un capital patient, avec conviction.",
       accent: ["conviction."],
       intro:
         "AUREX est conçu pour investir avec patience et conviction, hors de tout calendrier de fonds, et pour travailler aux côtés de ses partenaires et des équipes dirigeantes afin de construire plutôt que simplement allouer.",
@@ -1303,7 +1303,7 @@ const fr: SiteContent = {
   presence: {
     hero: {
       eyebrow: "Présence mondiale",
-      title: "Bâti autour de corridors, non de marchés isolés.",
+      title: "Des corridors, pas des marchés isolés.",
       accent: ["corridors,"],
       intro:
         "AUREX aborde le monde à travers les corridors qui relient l’Europe au Moyen-Orient, à l’Inde et à l’Afrique, là où se rencontrent commerce, capital et opportunités de long terme.",
@@ -1386,7 +1386,7 @@ const fr: SiteContent = {
   partnerships: {
     hero: {
       eyebrow: "Partenariats",
-      title: "Une croissance bâtie sur le partenariat.",
+      title: "La croissance par le partenariat.",
       accent: ["partenariat."],
       intro:
         "AUREX cherche à se développer aux côtés de partenaires dont les standards et l’horizon rejoignent les siens : producteurs, distributeurs, entreprises, institutions et co-investisseurs.",
@@ -1753,8 +1753,8 @@ const fr: SiteContent = {
 
   notFound: {
     eyebrow: "404",
-    title: "Cette page a poursuivi sa route.",
-    text: "La page que vous recherchez n’existe pas ou n’est plus disponible.",
+    title: "Cette page a pris le large.",
+    text: "Erreur 404 : la page que vous recherchez n’existe pas ou n’est plus disponible.",
     cta: "Retour à l’accueil",
   },
 

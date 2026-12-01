@@ -245,7 +245,7 @@ export function InquiryForm({ locale, inquiry, defaultType, surface = "dark", cl
             transition={{ duration: 0.7, ease: EASE }}
             className="flex min-h-[26rem] flex-col items-start justify-center py-6"
           >
-            <span aria-hidden className={cn("grid h-14 w-14 place-items-center rounded-full border", tone.successRing)}>
+            <span aria-hidden className={cn("grid h-14 w-14 place-items-center rounded-full", tone.success)}>
               <Check size={20} />
             </span>
             <h3
@@ -332,7 +332,7 @@ export function InquiryForm({ locale, inquiry, defaultType, surface = "dark", cl
                 className="md:col-span-2"
                 aside={
                   values.message.length > LIMITS.messageMax * 0.85 && (
-                    <span aria-hidden className={cn("t-eyebrow mt-2 shrink-0 tabular-nums", tone.faint)}>
+                    <span aria-hidden className={cn("t-small mt-2 shrink-0 tabular-nums", tone.faint)}>
                       {values.message.length} / {LIMITS.messageMax}
                     </span>
                   )
@@ -354,8 +354,8 @@ export function InquiryForm({ locale, inquiry, defaultType, surface = "dark", cl
               </Field>
             </div>
 
-            {/* Honeypot: invisible to people and assistive tech; bots tend to fill it. */}
-            <div aria-hidden className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+            {/* Honeypot: clipped out of sight, out of the tab order and hidden from assistive tech; bots tend to fill it. */}
+            <div aria-hidden className="sr-only">
               <input
                 type="text"
                 name="website"
@@ -366,7 +366,7 @@ export function InquiryForm({ locale, inquiry, defaultType, surface = "dark", cl
               />
             </div>
 
-            <div className={cn("mt-9 border-t pt-8", tone.rule)}>
+            <div className="mt-10">
               <div>
                 <label htmlFor={ids("consent")} className="flex min-h-11 cursor-pointer items-start gap-4">
                   <span className="relative mt-0.5 grid h-5 w-5 shrink-0 place-items-center">
@@ -379,8 +379,9 @@ export function InquiryForm({ locale, inquiry, defaultType, surface = "dark", cl
                       aria-invalid={errors.consent ? true : undefined}
                       aria-describedby={errors.consent ? `${ids("consent")}-error` : undefined}
                       className={cn(
-                        "peer h-5 w-5 cursor-pointer appearance-none rounded-[0.3125rem] border transition-colors duration-200",
+                        "peer h-5 w-5 cursor-pointer appearance-none rounded-[0.3125rem] border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2",
                         tone.checkbox,
+                        tone.focus,
                         errors.consent && tone.controlInvalid,
                       )}
                     />
@@ -392,9 +393,14 @@ export function InquiryForm({ locale, inquiry, defaultType, surface = "dark", cl
                       )}
                     />
                   </span>
-                  <span className={cn("text-[0.9375rem] leading-relaxed", tone.muted)}>
+                  <span className={cn("text-[1rem] leading-relaxed", tone.muted)}>
                     {inquiry.fields.consent}{" "}
-                    <a href={href(locale, "privacy")} target="_blank" rel="noopener" className={cn("transition-colors", tone.link)}>
+                    <a
+                      href={href(locale, "privacy")}
+                      target="_blank"
+                      rel="noopener"
+                      className={cn("rounded-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2", tone.link, tone.focus)}
+                    >
                       {inquiry.fields.privacyLink}
                     </a>
                     .
@@ -416,7 +422,7 @@ export function InquiryForm({ locale, inquiry, defaultType, surface = "dark", cl
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.4, ease: EASE }}
-                    className={cn("t-small mt-7 rounded-md border px-4 py-3.5", tone.alert)}
+                    className={cn("t-small mt-7 rounded-md px-4 py-3.5", tone.alert)}
                   >
                     {failure}
                   </motion.p>

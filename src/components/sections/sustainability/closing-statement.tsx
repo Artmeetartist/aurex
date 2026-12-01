@@ -2,14 +2,14 @@
 
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { useRange } from "@/components/green/use-range";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import type { SiteContent } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import { contactHref } from "@/lib/routes";
-import { WIDE_STILL } from "./shared";
+import { CONTAINER_EDGE, WIDE_STILL } from "./shared";
 
 function Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
   const opacity = useRange(progress, range, [0.2, 1]);
@@ -23,7 +23,7 @@ function Word({ children, progress, range }: { children: string; progress: Motio
 /**
  * Editorial close: the port panorama in an inset frame (a bookend to the
  * hero), drifting sideways as it scrolls, with the statement lighting word by
- * word, the partnership call to action and the positioning note.
+ * word, the partnership call to action under it and the positioning note.
  */
 export function ClosingStatement({ locale, content }: { locale: Locale; content: SiteContent }) {
   const green = content.home.green;
@@ -40,14 +40,26 @@ export function ClosingStatement({ locale, content }: { locale: Locale; content:
   return (
     <section className="relative bg-forest-950 pb-[clamp(4.5rem,8.5vw,7.5rem)] text-cream">
       <div className="px-2 md:px-3">
-        <div ref={frame} className="relative isolate overflow-hidden rounded-[28px] bg-forest-900 md:rounded-[36px]">
+        <div
+          ref={frame}
+          style={{ "--edge": CONTAINER_EDGE } as CSSProperties}
+          className="relative isolate overflow-hidden rounded-[28px] bg-forest-900 md:rounded-[36px]"
+        >
+          {/* The panorama is wider than the frame is tall on every screen, so its cover crop follows the height. */}
           <motion.div aria-hidden style={{ x: drift }} className="absolute inset-y-0 -inset-x-[8%] motion-reduce:!transform-none">
-            <Image src={WIDE_STILL} alt="" fill sizes="116vw" className="object-cover object-[62%_45%]" />
+            <Image
+              src={WIDE_STILL}
+              alt=""
+              fill
+              sizes="(max-aspect-ratio: 12/5) 215vh, 116vw"
+              className="object-cover object-[62%_45%]"
+            />
           </motion.div>
           <div aria-hidden className="scrim-up absolute inset-0" />
           <div aria-hidden className="scrim-right absolute inset-0" />
 
-          <div className="container-x relative flex min-h-[min(88svh,56rem)] flex-col justify-end pb-12 pt-32 md:pb-16">
+          {/* Inset by the frame's own margin, so the copy sits on the page's container edge. */}
+          <div className="relative flex min-h-[min(88svh,56rem)] flex-col justify-end px-[calc(var(--edge)_-_0.5rem)] pb-12 pt-32 md:px-[calc(var(--edge)_-_0.75rem)] md:pb-16">
             <h2 ref={heading} className="t-display-lg max-w-[24ch] text-cream [text-wrap:balance]">
               {words.map((w, i) => {
                 const start = (i / words.length) * 0.85;
@@ -62,16 +74,14 @@ export function ClosingStatement({ locale, content }: { locale: Locale; content:
               })}
             </h2>
 
-            <div className="mt-10 grid gap-8 md:mt-14 lg:grid-cols-12 lg:items-end">
-              <Reveal className="lg:col-span-6">
-                <p className="t-lead max-w-[36rem] text-cream/90">{green.statementText}</p>
-              </Reveal>
-              <Reveal delay={0.12} className="lg:col-span-6 lg:justify-self-end">
-                <ButtonLink href={contactHref(locale, "partnership")} size="lg">
-                  {green.statementCta}
-                </ButtonLink>
-              </Reveal>
-            </div>
+            <Reveal className="mt-8 md:mt-10">
+              <p className="t-lead max-w-[36rem] text-cream/90">{green.statementText}</p>
+            </Reveal>
+            <Reveal delay={0.12} className="mt-10">
+              <ButtonLink href={contactHref(locale, "partnership")} size="lg">
+                {green.statementCta}
+              </ButtonLink>
+            </Reveal>
           </div>
         </div>
       </div>

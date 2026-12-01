@@ -150,13 +150,14 @@ export function GreenHero({ locale, content }: { locale: Locale; content: SiteCo
         style={{ scale: frameScale, borderRadius: frameRadius, rotateX: frameTilt }}
         className="absolute inset-2 origin-top overflow-hidden bg-forest-900 will-change-transform motion-reduce:!transform-none md:inset-3"
       >
+        {/* On frames taller than the 16:10 still, the cover crop is drawn wider than the viewport. */}
         <Image
           src={stageStill(0)}
           alt=""
           fill
           loading="eager"
           fetchPriority="high"
-          sizes="100vw"
+          sizes="(max-aspect-ratio: 8/5) 160vh, 100vw"
           className="object-cover object-[58%_50%]"
         />
         {mounted && showTour && (
@@ -169,10 +170,10 @@ export function GreenHero({ locale, content }: { locale: Locale; content: SiteCo
         )}
         <motion.div aria-hidden style={{ opacity: veil }} className="absolute inset-0 bg-forest-950" />
 
-        {/* Legibility scrims */}
-        <div aria-hidden className="scrim-down absolute inset-x-0 top-0 h-48 opacity-80" />
-        <div aria-hidden className="scrim-up absolute inset-x-0 bottom-0 h-[70%]" />
-        <div aria-hidden className="scrim-right absolute inset-y-0 left-0 w-full opacity-70 md:opacity-100 lg:w-[70%]" />
+        {/* Legibility scrims, each over the whole frame. */}
+        <div aria-hidden className="scrim-down absolute inset-0 opacity-40" />
+        <div aria-hidden className="scrim-up absolute inset-0 opacity-80" />
+        <div aria-hidden className="scrim-right absolute inset-0 opacity-60 md:opacity-80" />
         <motion.div aria-hidden style={{ opacity: darken }} className="absolute inset-0 bg-forest-950" />
       </motion.div>
 
@@ -202,9 +203,9 @@ export function GreenHero({ locale, content }: { locale: Locale; content: SiteCo
           </ol>
         </motion.nav>
 
-        <div className="mt-auto grid gap-12 pt-16 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <div className="lg:col-span-8 xl:col-span-7">
-            <MaskText as="h1" text={hero.title} delay={0.15} className="t-display-xl max-w-[11ch] text-cream" />
+        <div className="mt-auto grid gap-12 pt-16 lg:grid-cols-12 lg:gap-x-6">
+          <div className="lg:col-span-7">
+            <MaskText as="h1" text={hero.title} delay={0.15} className="t-display-xl text-cream" />
             <motion.p
               data-reveal
               initial={{ opacity: 0, y: 16 }}
@@ -230,16 +231,17 @@ export function GreenHero({ locale, content }: { locale: Locale; content: SiteCo
             </motion.div>
           </div>
 
-          {/* Tour panel: current stage, progress through the seven stages, pause. */}
+          {/* Tour panel: current stage, progress through the seven stages, pause. Its column
+              runs the height of the copy beside it, with the panel at the foot. */}
           {/* Hidden with CSS under reduced motion (no tour), so server and client markup match. */}
           <motion.div
             data-reveal
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: EASE, delay: 0.9 }}
-            className="motion-reduce:hidden md:max-w-[26rem] lg:col-span-4 lg:col-start-9 lg:max-w-none"
+            className="motion-reduce:hidden lg:col-span-5 lg:flex lg:flex-col lg:justify-end"
           >
-            <div className="rounded-lg bg-forest-950/90 p-4 md:p-5">
+            <div className="rounded-lg bg-forest-950/90 p-4 md:max-w-[26rem] md:p-5 lg:ml-auto lg:w-full">
               <div className="flex items-center gap-4">
                 <button
                   type="button"

@@ -864,7 +864,7 @@ const nl: SiteContent = {
   about: {
     hero: {
       eyebrow: "Over AUREX",
-      title: "Een groep met Europese wortels en een mondiale horizon.",
+      title: "Europese wortels, mondiale horizon.",
       accent: ["mondiale"],
       intro:
         "AUREX brengt internationale handel, deelnemingen en investeringen samen vanuit één filosofie: waarde ontstaat door haar zorgvuldig over grenzen heen te bewegen, en door haar voor de lange termijn aan te houden.",
@@ -920,7 +920,7 @@ const nl: SiteContent = {
     },
     cta: {
       eyebrow: "Volgende stap",
-      title: "Ontdek hoe de groep is opgezet om waarde te creëren.",
+      title: "Ontdek hoe de groep waarde creëert.",
       accent: ["waarde"],
       primary: "Ontdek de handel",
       secondary: "Start een gesprek",
@@ -977,7 +977,7 @@ const nl: SiteContent = {
   portfolio: {
     hero: {
       eyebrow: "Portfolio & investeringen",
-      title: "Geduldig kapitaal, met overtuiging ingezet.",
+      title: "Geduldig kapitaal, met overtuiging.",
       accent: ["overtuiging"],
       intro:
         "AUREX is opgezet om met geduld en overtuiging te investeren, niet gebonden aan de looptijd van een fonds, en om samen met partners en management op te bouwen in plaats van slechts te alloceren.",
@@ -1033,8 +1033,8 @@ const nl: SiteContent = {
   presence: {
     hero: {
       eyebrow: "Wereldwijde aanwezigheid",
-      title: "Gebouwd rond corridors, niet rond afzonderlijke markten.",
-      accent: ["corridors,"],
+      title: "Corridors, geen losse markten.",
+      accent: ["Corridors,"],
       intro:
         "AUREX kijkt naar de wereld via de corridors die Europa verbinden met het Midden-Oosten, India en Afrika, waar handel, kapitaal en kansen op lange termijn samenkomen.",
     },
@@ -1107,14 +1107,14 @@ const nl: SiteContent = {
   partnerships: {
     hero: {
       eyebrow: "Partnerschappen",
-      title: "Groei, opgebouwd door partnerschap.",
+      title: "Groei door partnerschap.",
       accent: ["partnerschap."],
       intro:
         "AUREX streeft ernaar samen te groeien met partners wier standaarden en horizon aansluiten bij de hare: producenten, distributeurs, bedrijven, instellingen en co-investeerders.",
     },
     models: {
       eyebrow: "Partnermodellen",
-      title: "Vier vormen van samenwerking met AUREX.",
+      title: "Vier manieren om met AUREX te werken.",
       accent: ["samenwerking"],
     },
     offer: {
@@ -1124,7 +1124,7 @@ const nl: SiteContent = {
       items: [
         { title: "Europese standaarden", text: "Documentatie, compliance en gedrag volgens Europese normen." },
         {
-          title: "Grensoverschrijdend perspectief",
+          title: "Blik over de grens",
           text: "Een visie opgebouwd rond de corridors die Europa, de Golfregio, India en Afrika verbinden.",
         },
         { title: "Geïntegreerde disciplines", text: "Handel, logistiek, distributie en kapitaal, ontworpen om binnen één groep samen te werken." },
@@ -1133,7 +1133,7 @@ const nl: SiteContent = {
     },
     seek: {
       eyebrow: "Waar wij naar zoeken",
-      title: "Gelijkgerichte standaarden. Gedeelde horizon.",
+      title: "Afgestemde normen. Gedeelde horizon.",
       accent: ["horizon."],
       items: [
         "Een oriëntatie op de lange termijn",
@@ -1464,7 +1464,7 @@ const nl: SiteContent = {
   notFound: {
     eyebrow: "404",
     title: "Deze pagina is niet meer hier.",
-    text: "De pagina die u zoekt bestaat niet of is niet langer beschikbaar.",
+    text: "Fout 404: de pagina die u zoekt bestaat niet of is niet langer beschikbaar.",
     cta: "Terug naar de homepage",
   },
 

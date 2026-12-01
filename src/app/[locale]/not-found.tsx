@@ -1,8 +1,7 @@
+import Image from "next/image";
 import { locale as rootLocale } from "next/root-params";
-import { LogoMark } from "@/components/brand/logo";
 import { MaskText, Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { getContent } from "@/content/repository";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { contactHref, href } from "@/lib/routes";
@@ -23,26 +22,31 @@ export default async function NotFound() {
 
   return (
     <section className="surface-ink relative isolate flex min-h-[100svh] items-end overflow-hidden">
-      {/* Decorative: soft brand glow and an oversized, near-invisible mark. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-[18%] top-[4%] -z-10 w-[min(64rem,110vw)] opacity-[0.07] md:-right-[6%] md:top-1/2 md:w-[min(52rem,62vw)] md:-translate-y-1/2"
-      >
-        <LogoMark className="h-auto w-full text-ivory" />
+      {/* Ships leaving port behind a legibility scrim. */}
+      <div aria-hidden className="absolute inset-2 -z-10 overflow-hidden rounded-xl bg-ink-850 md:inset-3">
+        <Image
+          src="/media/hero/poster.webp"
+          alt=""
+          fill
+          unoptimized
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
+          className="object-cover"
+        />
+        <div className="scrim-up absolute inset-0" />
+        <div className="scrim-right absolute inset-0" />
+        <div className="scrim-down absolute inset-x-0 top-0 h-48 opacity-80" />
       </div>
 
       <div className="container-x pb-20 pt-[calc(var(--header-h)+7rem)] md:pb-28">
-        <Reveal y={12}>
-          <Eyebrow className="text-gold">{notFound.eyebrow}</Eyebrow>
+        <MaskText as="h1" text={notFound.title} delay={0.1} className="t-display-xl max-w-[13ch] text-ivory" />
+
+        <Reveal delay={0.35} y={16} className="mt-8 max-w-xl">
+          <p className="t-lead text-ivory/90">{notFound.text}</p>
         </Reveal>
 
-        <MaskText as="h1" text={notFound.title} delay={0.1} className="t-display-xl mt-8 max-w-[13ch] text-ivory" />
-
-        <Reveal delay={0.35} y={16} className="mt-10 max-w-xl border-t border-white/10 pt-8">
-          <p className="t-lead text-mist">{notFound.text}</p>
-        </Reveal>
-
-        <Reveal delay={0.5} y={16} className="mt-12 flex flex-wrap gap-3">
+        <Reveal delay={0.5} y={16} className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href={href(locale, "home")} size="lg">
             {notFound.cta}
           </ButtonLink>

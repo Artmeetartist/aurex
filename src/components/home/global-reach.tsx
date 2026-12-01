@@ -15,17 +15,16 @@ import { href } from "@/lib/routes";
 type Props = {
   locale: Locale;
   content: SiteContent;
-  /** `eyebrow` and `accent` are accepted for older callers and not shown. */
-  heading: { eyebrow?: string; title: string; accent?: string[]; intro?: string };
+  heading: { title: string; intro?: string };
   footnote: string;
-  /** @deprecated Section numbers are no longer shown; ignored. */
-  index?: string;
   link?: { label: string; route: "presence" };
   as?: "h1" | "h2";
+  /** Heading step: "md" beside the globe on Home, "lg" where it matches the page's other sections. */
+  size?: "lg" | "md";
 };
 
 /** Globe with the interactive list of markets of focus. Reused on Home and Global Presence. */
-export function GlobalReach({ locale, content, heading, footnote, link, as = "h2" }: Props) {
+export function GlobalReach({ locale, content, heading, footnote, link, as = "h2", size = "md" }: Props) {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [focus, setFocus] = useState<MarketId | null>(null);
@@ -38,9 +37,9 @@ export function GlobalReach({ locale, content, heading, footnote, link, as = "h2
 
   return (
     <section ref={section} className="surface-ink-deep section-y relative overflow-hidden">
-      <div className="container-x relative grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+      <div className="container-x relative grid items-start gap-14 lg:grid-cols-12 lg:gap-x-6">
         <div className="lg:col-span-5">
-          <SectionHeading as={as} size="md" title={heading.title} intro={heading.intro} />
+          <SectionHeading as={as} size={size} title={heading.title} intro={heading.intro} />
 
           <ul className="mt-10 rounded-xl bg-ink-850 p-2" onMouseLeave={() => setFocus(null)}>
             {markets.map((m) => {

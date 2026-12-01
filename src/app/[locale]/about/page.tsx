@@ -1,3 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { ScrollText } from "@/components/motion/scroll-text";
 import { CtaBand } from "@/components/page/cta-band";
@@ -5,8 +7,6 @@ import { PageHero } from "@/components/page/page-hero";
 import { ApproachColumns } from "@/components/sections/leadership/approach-columns";
 import { LeaderProfiles } from "@/components/sections/leadership/leader-profiles";
 import { CardArrow } from "@/components/ui/card-arrow";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { InteractiveCard } from "@/components/ui/interactive-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { divisions, leaders } from "@/content/facts";
 import { loadPage, metadataFor } from "@/lib/page";
@@ -26,28 +26,28 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         breadcrumb={{ home: common.breadcrumbHome, homeHref: href(locale, "home"), current: nav.labels.about }}
       />
 
-      {/* Name + story */}
+      {/* Name + story: the statement, then the heading and a picture beside the story */}
       <section className="surface-ivory section-y">
         <div className="container-x">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-3">
-              <Eyebrow index="01" tone="dark" className="border-t border-ink/15 pt-4">
-                {about.hero.eyebrow}
-              </Eyebrow>
-            </div>
-            <ScrollText text={about.statement} className="t-display-md text-ink lg:col-span-9" />
-          </div>
+          <ScrollText text={about.statement} className="t-display-sm max-w-[60rem] text-ink" />
 
-          <div className="mt-24 grid gap-14 md:mt-32 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <div className="lg:sticky lg:top-32">
-                <SectionHeading title={about.story.title} tone="dark" size="md" />
-              </div>
+          <div className="mt-20 grid gap-12 md:mt-28 lg:grid-cols-12 lg:gap-x-6">
+            <div className="lg:col-span-6">
+              <SectionHeading title={about.story.title} tone="dark" />
+              <Reveal delay={0.15} className="relative mt-10 aspect-[4/3] max-w-xl overflow-hidden rounded-xl bg-ivory-200">
+                <Image
+                  src="/media/stills/still-air.webp"
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 36rem, 100vw"
+                  className="object-cover"
+                />
+              </Reveal>
             </div>
-            <RevealGroup className="space-y-8 lg:col-span-6 lg:col-start-7">
+            <RevealGroup className="space-y-8 lg:col-span-6 lg:col-start-7 lg:pt-2">
               {about.story.paragraphs.map((p) => (
                 <RevealItem key={p.slice(0, 24)}>
-                  <p className="t-lead text-stone">{p}</p>
+                  <p className="t-lead max-w-[38rem] text-ink/85">{p}</p>
                 </RevealItem>
               ))}
             </RevealGroup>
@@ -59,84 +59,70 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       <section className="surface-ink section-y">
         <div className="container-x">
           <SectionHeading title={about.principles.title} />
-          <RevealGroup as="ol" stagger={0.06} className="mt-16 border-t border-white/15 md:mt-20">
-            {about.principles.items.map((item, i) => (
-              <RevealItem
-                as="li"
-                key={item.title}
-                y={10}
-                className="grid gap-x-8 gap-y-3 border-b border-white/15 py-8 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1fr)] md:py-10"
-              >
-                <span className="t-meta pt-2 text-mist-dim">{String(i + 1).padStart(2, "0")}</span>
+          <RevealGroup as="ul" stagger={0.06} className="mt-14 grid gap-2 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
+            {about.principles.items.map((item) => (
+              <RevealItem as="li" key={item.title} y={10} className="rounded-xl bg-ink-850 p-7 md:p-8">
                 <h3 className="t-display-sm text-ivory">{item.title}</h3>
-                <p className="text-[1.0625rem] leading-relaxed text-mist md:pt-2">{item.text}</p>
+                <p className="t-body mt-4 text-ivory/85">{item.text}</p>
               </RevealItem>
             ))}
           </RevealGroup>
         </div>
       </section>
 
-      {/* Group structure */}
+      {/* Group structure: the group in ink, its four business areas directly beneath */}
       <section className="surface-ivory section-y">
         <div className="container-x">
-          <SectionHeading
-            title={about.structure.title}
-            intro={about.structure.intro}
-            tone="dark"
-          />
+          <SectionHeading title={about.structure.title} intro={about.structure.intro} tone="dark" />
 
-          <div className="mt-20">
-            <Reveal className="mx-auto max-w-md rounded-xl bg-ink p-8 text-center text-ivory">
-              <p className="t-eyebrow text-mist">{about.structure.groupLabel}</p>
-              <p className="mt-3 text-[1.0625rem] text-ivory/85">{about.structure.groupText}</p>
-            </Reveal>
-            <div aria-hidden className="mx-auto h-12 w-px bg-ink/20" />
-            <div aria-hidden className="mx-auto hidden h-px w-3/4 bg-ink/20 md:block" />
-            <RevealGroup as="ul" className="grid gap-4 md:grid-cols-4 md:gap-6">
-              {divisions.map((d, i) => (
-                <RevealItem as="li" key={d.id} className="relative flex flex-col">
-                  <span aria-hidden className="mx-auto hidden h-10 w-px shrink-0 bg-ink/20 md:block" />
-                  <InteractiveCard
-                    href={href(locale, "trade", d.id)}
-                    tone="light"
-                    className="flex flex-1 flex-col bg-ivory-200/60 p-7 hover:bg-ivory focus-visible:bg-ivory"
-                  >
-                    <span className="flex items-start justify-between gap-4">
-                      <span aria-hidden className="t-meta pt-1 text-gold-ink">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
+          <Reveal className="mt-14 grid gap-3 rounded-xl bg-ink px-7 py-7 text-ivory md:mt-20 md:grid-cols-2 md:gap-x-6 md:px-8 md:py-8">
+            <h3 className="t-display-sm text-ivory">{about.structure.groupLabel}</h3>
+            <p className="t-body text-ivory/85 md:pt-1">{about.structure.groupText}</p>
+          </Reveal>
+          <RevealGroup as="ul" stagger={0.06} className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {divisions.map((d) => (
+              <RevealItem as="li" key={d.id} y={10}>
+                <Link
+                  href={href(locale, "trade", d.id)}
+                  className="group/card flex h-full flex-col overflow-hidden rounded-xl bg-ivory-200 transition-colors duration-300 hover:bg-ivory-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-ivory-300">
+                    <Image
+                      src={`${d.image}.webp`}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover/card:scale-[1.03] motion-reduce:transform-none"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6 md:p-7">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="t-display-sm text-ink">{content.divisions[d.id].short}</h3>
                       <CardArrow />
-                    </span>
-                    <h3 className="mt-8 font-serif text-[1.375rem] leading-tight tracking-[-0.01em] text-ink [font-variation-settings:'opsz'_36]">{content.divisions[d.id].short}</h3>
-                    <p className="mt-3 text-[0.875rem] leading-relaxed text-stone">{content.divisions[d.id].summary}</p>
-                  </InteractiveCard>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          </div>
+                    </div>
+                    <p className="t-body mt-3 text-ink/85">{content.divisions[d.id].summary}</p>
+                  </div>
+                </Link>
+              </RevealItem>
+            ))}
+          </RevealGroup>
         </div>
       </section>
 
       {/* Governance */}
       <section className="surface-ink-deep section-y">
-        <div className="container-x grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-32">
-              <SectionHeading
-                title={about.governance.title}
-                intro={about.governance.intro}
-                size="md"
-              />
-            </div>
+        <div className="container-x">
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-x-6">
+            <SectionHeading title={about.governance.title} />
+            <Reveal delay={0.1} y={12}>
+              <p className="t-lead max-w-[38rem] text-ivory/85">{about.governance.intro}</p>
+            </Reveal>
           </div>
-          <RevealGroup as="ol" className="border-t border-white/10 lg:col-span-6 lg:col-start-7">
-            {about.governance.items.map((item, i) => (
-              <RevealItem as="li" key={item.title} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-white/10 py-9">
-                <span className="t-meta pt-1.5 text-mist-dim">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3 className="t-title text-ivory">{item.title}</h3>
-                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-mist">{item.text}</p>
-                </div>
+          <RevealGroup as="ul" className="mt-14 grid gap-x-6 gap-y-12 md:mt-20 md:grid-cols-2">
+            {about.governance.items.map((item) => (
+              <RevealItem as="li" key={item.title}>
+                <h3 className="t-display-sm text-ivory">{item.title}</h3>
+                <p className="t-body mt-3 max-w-[34rem] text-ivory/85">{item.text}</p>
               </RevealItem>
             ))}
           </RevealGroup>
@@ -151,17 +137,16 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
             intro={leadership.approach.intro}
             tone="dark"
           />
-          <ApproachColumns items={leadership.approach.items} className="mt-16 md:mt-24" />
+          <ApproachColumns items={leadership.approach.items} className="mt-14 md:mt-20" />
         </div>
       </section>
       {leaders.length > 0 && (
         <section className="surface-ink section-y">
-          <LeaderProfiles index="06" content={content} />
+          <LeaderProfiles content={content} />
         </section>
       )}
 
       <CtaBand
-        eyebrow={about.cta.eyebrow}
         title={about.cta.title}
         primary={{ label: about.cta.primary, href: href(locale, "trade") }}
         secondary={{ label: about.cta.secondary, href: contactHref(locale) }}

@@ -21,13 +21,13 @@ function Word({ children, progress, range }: { children: string; progress: Motio
   );
 }
 
-/** Heading whose words light up as it scrolls through the viewport. */
-function LitHeading({ text, className }: { text: string; className?: string }) {
-  const ref = useRef<HTMLHeadingElement>(null);
+/** Statement whose words light up as it scrolls through the viewport. */
+function LitStatement({ text, className }: { text: string; className?: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "end 0.5"] });
   const words = text.split(" ");
   return (
-    <h3 ref={ref} className={cn("[text-wrap:balance]", className)}>
+    <p ref={ref} className={cn("[text-wrap:balance]", className)}>
       {words.map((w, i) => {
         const start = (i / words.length) * 0.9;
         return (
@@ -39,7 +39,7 @@ function LitHeading({ text, className }: { text: string; className?: string }) {
           </span>
         );
       })}
-    </h3>
+    </p>
   );
 }
 
@@ -51,9 +51,9 @@ export function GreenStatement({ locale, content }: { locale: Locale; content: S
   const drift = useTransform(scrollYProgress, (v: number) => `${-6 + 12 * v}%`);
 
   return (
-    <div className="container-x relative grid gap-12 pb-[clamp(4.5rem,8.5vw,7.5rem)] lg:grid-cols-12 lg:items-center lg:gap-10">
-      <div className="lg:col-span-7">
-        <LitHeading text={copy.statement} className="t-display-lg max-w-[24ch] text-cream" />
+    <div className="container-x relative grid gap-12 pb-[clamp(4.5rem,8.5vw,7.5rem)] lg:grid-cols-12 lg:gap-x-6">
+      <div className="lg:col-span-7 lg:flex lg:flex-col lg:justify-center">
+        <LitStatement text={copy.statement} className="t-display-md max-w-[24ch] text-cream" />
         <Reveal>
           <p className="t-lead mt-8 max-w-[34rem] text-cream/90 md:mt-10">{copy.statementText}</p>
         </Reveal>
@@ -65,7 +65,8 @@ export function GreenStatement({ locale, content }: { locale: Locale; content: S
         <p className="t-small mt-12 max-w-[34rem] text-mist md:mt-16">{copy.note}</p>
       </div>
 
-      {/* The port still, drifting slowly as it passes. */}
+      {/* The port still, drifting slowly as it passes. The panorama is wider than the
+          frame, so its cover crop is drawn at about twice the frame's width. */}
       <div
         ref={frame}
         className="relative aspect-[4/3] overflow-hidden rounded-lg bg-forest-900 lg:col-span-5 lg:aspect-square"
@@ -75,7 +76,7 @@ export function GreenStatement({ locale, content }: { locale: Locale; content: S
             src={WIDE_STILL}
             alt=""
             fill
-            sizes="(min-width: 1024px) 38vw, 92vw"
+            sizes="(min-width: 1024px) 105vw, 210vw"
             className="object-cover object-[62%_45%]"
           />
         </motion.div>

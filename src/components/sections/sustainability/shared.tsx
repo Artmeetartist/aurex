@@ -19,19 +19,10 @@ export const PILLAR_STAGE: Record<GreenPillarId, { stage: number; focus: string 
   logistics: { stage: 5, focus: "52% 55%" },
 };
 
-/** Container gutter, repeated for full-bleed rows that must line up with `container-x`. */
-export const GUTTER = "clamp(1.25rem, 4vw, 3.5rem)";
+/** Container gutter, repeated for inset frames whose copy must line up with `container-x`. */
+const GUTTER = "clamp(1.25rem, 4vw, 3.5rem)";
 /** Left edge of `container-x` content, measured from the viewport edge. */
 export const CONTAINER_EDGE = `max(${GUTTER}, calc((100vw - 90rem) / 2 + ${GUTTER}))`;
-
-/** Direction chevron between the steps of a sequence. */
-export function Chevron({ className }: { className?: string }) {
-  return (
-    <svg width="9" height="9" viewBox="0 0 9 9" fill="none" aria-hidden className={className}>
-      <path d="M2.5 1 6 4.5 2.5 8" stroke="currentColor" strokeWidth="1" />
-    </svg>
-  );
-}
 
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 

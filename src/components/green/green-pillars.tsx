@@ -17,7 +17,7 @@ export function GreenPillars({ locale, content }: { locale: Locale; content: Sit
 
   return (
     <div className="container-x relative pb-[clamp(4.5rem,8.5vw,7.5rem)] pt-[clamp(4.5rem,8.5vw,7.5rem)]">
-      <MaskText as="h3" text={heading.title} className="t-display-lg max-w-[20ch] text-cream" />
+      <MaskText as="h3" text={heading.title} className="t-display-sm text-cream" />
 
       <RevealGroup as="ol" stagger={0.1} className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-16 lg:grid-cols-4">
         {PILLAR_ORDER.map((id) => {

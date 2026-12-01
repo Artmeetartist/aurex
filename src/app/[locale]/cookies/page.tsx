@@ -25,12 +25,12 @@ export default async function CookiesPage({ params }: PageProps<"/[locale]/cooki
           />
         ))}
       </div>
-      <table className="hidden w-full border-collapse text-left text-[0.9375rem] sm:table">
+      <table className="hidden w-full border-collapse text-left text-[1rem] sm:table">
         <caption className="sr-only">{register.caption}</caption>
         <thead>
-          <tr className="border-y border-ink/10">
+          <tr className="border-y border-ink/15">
             {cols.map((c) => (
-              <th key={c} scope="col" className="t-eyebrow py-3 pr-6 font-normal text-stone last:pr-0">
+              <th key={c} scope="col" className="t-small py-3 pr-6 font-medium text-ink/75 last:pr-0">
                 {register.columns[c]}
               </th>
             ))}
@@ -38,13 +38,13 @@ export default async function CookiesPage({ params }: PageProps<"/[locale]/cooki
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.name} className="border-b border-ink/10 align-top">
+            <tr key={row.name} className="border-b border-ink/15 align-top">
               <th scope="row" className="py-4 pr-6 font-normal text-ink">
                 <code className="font-mono text-[0.875rem]">{row.name}</code>
               </th>
-              <td className="py-4 pr-6 text-ink/80">{row.purpose}</td>
-              <td className="py-4 pr-6 whitespace-nowrap text-ink/80">{row.duration}</td>
-              <td className="py-4 text-ink/80">{row.category}</td>
+              <td className="py-4 pr-6 text-ink/85">{row.purpose}</td>
+              <td className="whitespace-nowrap py-4 pr-6 text-ink/85">{row.duration}</td>
+              <td className="py-4 text-ink/85">{row.category}</td>
             </tr>
           ))}
         </tbody>

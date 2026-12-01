@@ -1,18 +1,17 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { PageHero } from "@/components/page/page-hero";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import type { LegalDocument as LegalDocumentContent, SiteContent } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 import { href, legalRoutes, type LegalRouteKey } from "@/lib/routes";
 
 const sectionId = (i: number) => `section-${i + 1}`;
-const pad = (i: number) => String(i + 1).padStart(2, "0");
 
 /**
- * Shared layout for the legal pages: a sticky index of sections and the
- * sibling documents beside numbered sections. Sections that name a `slot`
+ * Shared layout for the legal pages: the date, a sticky index of sections and
+ * the sibling documents beside the sections. Sections that name a `slot`
  * render the matching node from `slots` after their paragraphs.
  */
 export function LegalDocument<Slot extends string = never>({
@@ -34,41 +33,51 @@ export function LegalDocument<Slot extends string = never>({
     <>
       <PageHero
         hero={doc.hero}
+        backdrop={
+          <Image
+            src="/media/stills/still-sea.webp"
+            alt=""
+            fill
+            unoptimized
+            sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
+            className="object-cover"
+          />
+        }
         breadcrumb={{ home: common.breadcrumbHome, homeHref: href(locale, "home"), current: nav.labels[route] }}
       />
 
       <section className="surface-ivory section-y">
-        <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-6">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
-              <Eyebrow tone="dark">{doc.updated}</Eyebrow>
+              <p className="text-[1rem] text-ink/85">{doc.updated}</p>
 
               {/* Section index for quick scanning on wide screens. */}
-              <ol className="mt-10 hidden border-t border-ink/10 lg:block">
+              <ol className="mt-8 hidden lg:block">
                 {doc.sections.map((s, i) => (
-                  <li key={s.title} className="border-b border-ink/10">
+                  <li key={s.title}>
                     <a
                       href={`#${sectionId(i)}`}
-                      className="group flex min-h-12 items-center gap-5 py-3 text-[0.9375rem] text-stone transition-colors hover:text-ink"
+                      className="inline-flex min-h-11 items-center text-[1rem] text-ink/75 transition-colors hover:text-ink"
                     >
-                      <span className="t-eyebrow w-6 text-gold-ink">{pad(i)}</span>
-                      <span>{s.title}</span>
+                      {s.title}
                     </a>
                   </li>
                 ))}
               </ol>
 
-              <nav aria-label={footer.legal} className="mt-10 hidden lg:block">
-                <p className="t-eyebrow text-stone">{footer.legal}</p>
-                <ul className="mt-3 flex flex-wrap gap-x-6">
+              <nav aria-label={footer.legal} className="mt-8 hidden rounded-xl bg-ivory-200 px-6 py-4 lg:block">
+                <ul className="flex flex-wrap gap-x-6">
                   {legalRoutes.map((r) => (
                     <li key={r}>
                       <Link
                         href={href(locale, r)}
                         aria-current={r === route ? "page" : undefined}
                         className={cn(
-                          "inline-flex min-h-11 items-center text-[0.9375rem] transition-colors",
-                          r === route ? "text-ink underline underline-offset-4" : "text-stone hover:text-ink",
+                          "inline-flex min-h-11 items-center text-[1rem] transition-colors",
+                          r === route ? "font-medium text-ink underline underline-offset-4" : "text-ink/75 hover:text-ink",
                         )}
                       >
                         {nav.labels[r]}
@@ -80,25 +89,16 @@ export function LegalDocument<Slot extends string = never>({
             </div>
           </div>
 
-          <div className="lg:col-span-7 lg:col-start-6">
+          <div className="grid gap-14 md:gap-16 lg:col-span-7 lg:col-start-6">
             {doc.sections.map((s, i) => (
-              <section
-                key={s.title}
-                id={sectionId(i)}
-                className="grid scroll-mt-[calc(var(--header-h)+2rem)] gap-5 border-t border-ink/10 py-12 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[4.5rem_1fr] md:gap-0 md:py-14"
-              >
-                <span aria-hidden className="t-eyebrow pt-2 text-gold-ink md:pt-3.5">
-                  {pad(i)}
-                </span>
-                <div className="min-w-0 max-w-[65ch]">
-                  <h2 className="t-display-sm text-ink">{s.title}</h2>
-                  {s.paragraphs.map((p) => (
-                    <p key={p.slice(0, 32)} className="t-body mt-5 text-ink/80">
-                      {p}
-                    </p>
-                  ))}
-                  {s.slot && slots?.[s.slot] && <div className="mt-8">{slots[s.slot]}</div>}
-                </div>
+              <section key={s.title} id={sectionId(i)} className="min-w-0 max-w-[65ch] scroll-mt-[calc(var(--header-h)+2rem)]">
+                <h2 className="t-display-sm text-ink">{s.title}</h2>
+                {s.paragraphs.map((p) => (
+                  <p key={p.slice(0, 32)} className="t-body mt-5 text-ink/85">
+                    {p}
+                  </p>
+                ))}
+                {s.slot && slots?.[s.slot] && <div className="mt-8">{slots[s.slot]}</div>}
               </section>
             ))}
           </div>
@@ -108,14 +108,14 @@ export function LegalDocument<Slot extends string = never>({
   );
 }
 
-/** Label/value register used for the operator details on the legal notice. */
+/** Label/value register (the operator details, the cookie list on phones) on a tone-step panel. */
 export function FactRegister({ rows, pending }: { rows: { label: string; value: ReactNode | null }[]; pending: string }) {
   return (
-    <dl className="border-t border-ink/10">
+    <dl className="grid gap-5 rounded-xl bg-ivory-200 p-6 md:p-8">
       {rows.map((row) => (
-        <div key={row.label} className="grid gap-1 border-b border-ink/10 py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
-          <dt className="t-eyebrow pt-1 text-stone">{row.label}</dt>
-          <dd className={cn("text-[0.9375rem]", row.value ? "text-ink" : "text-stone italic")}>{row.value ?? pending}</dd>
+        <div key={row.label} className="grid gap-1 sm:grid-cols-[12rem_1fr] sm:items-baseline sm:gap-6">
+          <dt className="t-small font-medium text-ink/75">{row.label}</dt>
+          <dd className={cn("text-[1rem]", row.value ? "text-ink" : "italic text-ink/75")}>{row.value ?? pending}</dd>
         </div>
       ))}
     </dl>

@@ -22,9 +22,9 @@ export function GreenIntro({ content }: { content: SiteContent }) {
   return (
     <section className="relative overflow-hidden bg-cream text-graphite-950">
       <div className="container-x section-y relative">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-6">
           <MaskText as="h2" text={intro.title} className="t-display-lg text-graphite-950 lg:col-span-7" />
-          <div className="lg:col-span-5 lg:pt-3">
+          <div className="lg:col-span-5">
             <Reveal>
               <p className="t-lead text-graphite-950">{body[0]}</p>
             </Reveal>

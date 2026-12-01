@@ -864,7 +864,7 @@ const en: SiteContent = {
   about: {
     hero: {
       eyebrow: "About AUREX",
-      title: "A European-rooted group with a global horizon.",
+      title: "European roots, global horizon.",
       accent: ["global"],
       intro:
         "AUREX brings international trading, holdings and investment together under one philosophy: value is created by moving it carefully across borders, and by holding it for the long term.",
@@ -920,7 +920,7 @@ const en: SiteContent = {
     },
     cta: {
       eyebrow: "Next",
-      title: "Explore how the group is built to create value.",
+      title: "See how the group creates value.",
       accent: ["value."],
       primary: "Explore trade",
       secondary: "Start a conversation",
@@ -977,7 +977,7 @@ const en: SiteContent = {
   portfolio: {
     hero: {
       eyebrow: "Portfolio & investments",
-      title: "Patient capital, directed with conviction.",
+      title: "Patient capital, with conviction.",
       accent: ["conviction."],
       intro:
         "AUREX is built to invest with patience and conviction, not on a fund clock, and to work alongside partners and management to build rather than merely allocate.",
@@ -1033,8 +1033,8 @@ const en: SiteContent = {
   presence: {
     hero: {
       eyebrow: "Global presence",
-      title: "Built around corridors, not single markets.",
-      accent: ["corridors,"],
+      title: "Corridors, not single markets.",
+      accent: ["Corridors,"],
       intro:
         "AUREX looks at the world through the corridors that connect Europe with the Middle East, India and Africa, where trade, capital and long-term opportunity meet.",
     },
@@ -1107,7 +1107,7 @@ const en: SiteContent = {
   partnerships: {
     hero: {
       eyebrow: "Partnerships",
-      title: "Growth, built through partnership.",
+      title: "Growth through partnership.",
       accent: ["partnership."],
       intro:
         "AUREX seeks to grow alongside partners whose standards and horizon match its own: producers, distributors, corporates, institutions and co-investors.",
@@ -1458,7 +1458,7 @@ const en: SiteContent = {
   notFound: {
     eyebrow: "404",
     title: "This page has moved on.",
-    text: "The page you are looking for does not exist or is no longer available.",
+    text: "Error 404: the page you are looking for does not exist or is no longer available.",
     cta: "Return to the homepage",
   },
 

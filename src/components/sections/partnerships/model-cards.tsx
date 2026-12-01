@@ -24,9 +24,9 @@ export function inquiryLabel(content: SiteContent, type: InquiryType): string {
 }
 
 /**
- * The four partnership models as quadrants divided by hairlines: name,
- * summary, typical forms of cooperation and the matching inquiry link.
- * `tone="dark"` for paper, `"light"` for ink.
+ * The four partnership models as tone-step tiles: name, summary, typical
+ * forms of cooperation and the matching inquiry link. The whole tile is the
+ * link. `tone="dark"` for paper, `"light"` for ink.
  */
 export function ModelCards({
   locale,
@@ -41,56 +41,43 @@ export function ModelCards({
 }) {
   const onInk = tone === "light";
   return (
-    <RevealGroup
-      as="ul"
-      stagger={0.06}
-      className={cn("grid border-t md:grid-cols-2", onInk ? "border-white/15" : "border-ink/15", className)}
-    >
-      {partnerModels.map((id, i) => {
+    <RevealGroup as="ul" stagger={0.06} className={cn("grid gap-2 md:grid-cols-2", className)}>
+      {partnerModels.map((id) => {
         const model = content.partnerModels[id];
         const type = inquiryFor(id);
         return (
-          <RevealItem
-            as="li"
-            key={id}
-            y={12}
-            className={cn(
-              "border-b md:[&:nth-child(even)]:pl-10 md:[&:nth-child(odd)]:border-r md:[&:nth-child(odd)]:pr-10",
-              onInk ? "border-white/15" : "border-ink/15",
-            )}
-          >
+          <RevealItem as="li" key={id} y={12}>
             <Link
               href={contactHref(locale, type)}
               className={cn(
-                "group/m grid h-full gap-6 py-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] sm:grid-cols-[3rem_1fr] md:py-12",
-                onInk ? "focus-visible:outline-gold" : "focus-visible:outline-gold-ink",
+                "group/m flex h-full flex-col rounded-xl p-7 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 md:p-10",
+                onInk
+                  ? "bg-ink-850 text-ivory hover:bg-ink-800 focus-visible:outline-gold"
+                  : "bg-ivory-200 text-ink hover:bg-ivory-300 focus-visible:outline-gold-ink",
               )}
             >
-              <span className={cn("t-meta pt-2", onInk ? "text-mist-dim" : "text-gold-ink")}>{String(i + 1).padStart(2, "0")}</span>
-              <span className="flex flex-col">
+              <h3 className="t-display-sm">{model.name}</h3>
+              <span className={cn("mt-4 block max-w-md text-[1rem] leading-relaxed", onInk ? "text-ivory/85" : "text-ink/85")}>
+                {model.summary}
+              </span>
+              <span className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+                {model.examples.map((example) => (
+                  <span key={example} className="flex items-center gap-2.5 text-[1rem]">
+                    <span aria-hidden className={cn("h-1.5 w-1.5 shrink-0 rounded-full", onInk ? "bg-ivory/60" : "bg-gold-ink")} />
+                    {example}
+                  </span>
+                ))}
+              </span>
+              <span className="mt-auto inline-flex items-center gap-2 pt-10 text-[1rem] font-medium">
                 <span
                   className={cn(
-                    "font-serif text-[clamp(1.625rem,2.4vw,2.125rem)] leading-[1.1] tracking-[-0.015em] [font-variation-settings:'opsz'_48]",
-                    onInk ? "text-ivory" : "text-ink",
+                    "underline underline-offset-[0.3em] transition-[text-decoration-color] duration-300",
+                    onInk ? "decoration-white/30 group-hover/m:decoration-ivory" : "decoration-ink/30 group-hover/m:decoration-ink",
                   )}
                 >
-                  {model.name}
+                  {inquiryLabel(content, type)}
                 </span>
-                <span className={cn("mt-4 max-w-md text-[1rem] leading-relaxed", onInk ? "text-mist" : "text-stone")}>{model.summary}</span>
-                <span className={cn("mt-6 text-[0.875rem] leading-relaxed", onInk ? "text-ivory/60" : "text-ink/60")}>
-                  {model.examples.join(" · ")}
-                </span>
-                <span className={cn("mt-8 inline-flex items-center gap-2 text-[0.9375rem] font-medium", onInk ? "text-ivory" : "text-ink")}>
-                  <span
-                    className={cn(
-                      "underline underline-offset-[0.3em] transition-[text-decoration-color] duration-300",
-                      onInk ? "decoration-white/30 group-hover/m:decoration-ivory" : "decoration-ink/30 group-hover/m:decoration-ink",
-                    )}
-                  >
-                    {inquiryLabel(content, type)}
-                  </span>
-                  <ArrowRight size={14} className="transition-transform duration-300 group-hover/m:translate-x-1 motion-reduce:transform-none" />
-                </span>
+                <ArrowRight size={14} className="transition-transform duration-300 group-hover/m:translate-x-1 motion-reduce:transform-none" />
               </span>
             </Link>
           </RevealItem>

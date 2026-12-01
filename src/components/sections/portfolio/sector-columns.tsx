@@ -1,11 +1,22 @@
 import Link from "next/link";
+import { Photo } from "@/components/media/photo";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { ArrowRight } from "@/components/ui/icons";
-import { StatusTag } from "@/components/ui/eyebrow";
+import { photos, type Photo as PhotoData } from "@/content/media";
 import { sectors } from "@/content/facts";
 import type { SectorId, SiteContent } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import { contactHref, href, tradeHref } from "@/lib/routes";
+
+/** A photograph of each sector's world (never AUREX's own operations). */
+const sectorPhoto: Record<SectorId, PhotoData> = {
+  food: photos.foodProduce,
+  property: photos.property,
+  medical: photos.medical,
+  electronics: photos.electronics,
+  sustainability: photos.sustainability,
+  larp: photos.larp,
+};
 
 /** Where each sector leads: its trade-line page, AUREX Green, or an investment inquiry. */
 function sectorLink(locale: Locale, content: SiteContent, id: SectorId): { href: string; label: string } {
@@ -23,42 +34,42 @@ function sectorLink(locale: Locale, content: SiteContent, id: SectorId): { href:
 }
 
 /**
- * Sectors of interest as a register on a dark surface: one row per sector,
- * linking to its trade line, AUREX Green or an investment inquiry. Every
- * sector is a strategic focus, stated once above the list.
+ * Sectors of interest as photo cards on a dark surface, each linking to its
+ * trade line, AUREX Green or an investment inquiry. Every sector is a
+ * strategic focus; the page states that once, beside the heading.
  */
 export function SectorColumns({ locale, content }: { locale: Locale; content: SiteContent }) {
-  const status = content.common.status.strategic;
-
   return (
-    <div>
-      <div className="flex justify-end pb-4">
-        <StatusTag>{status}</StatusTag>
-      </div>
-      <RevealGroup as="ul" stagger={0.05} className="border-t border-white/15">
-        {sectors.map((s, i) => {
-          const sector = content.sectors[s.id];
-          const link = sectorLink(locale, content, s.id);
-          return (
-            <RevealItem as="li" key={s.id} y={10} className="border-b border-white/15">
-              <Link
-                href={link.href}
-                className="group/s grid gap-x-8 gap-y-3 py-7 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-gold md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.3fr)_15rem] md:items-baseline md:py-9"
-              >
-                <span className="t-meta text-mist-dim">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="font-serif text-[clamp(1.5rem,2.2vw,2rem)] leading-[1.1] tracking-[-0.015em] text-ivory [font-variation-settings:'opsz'_48]">
-                  {sector.name}
-                </h3>
-                <p className="max-w-xl text-[1rem] leading-relaxed text-mist">{sector.summary}</p>
-                <span className="inline-flex items-center gap-2 text-[0.9375rem] font-medium text-ivory md:justify-self-end">
+    <RevealGroup as="ul" stagger={0.05} className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {sectors.map((s) => {
+        const sector = content.sectors[s.id];
+        const link = sectorLink(locale, content, s.id);
+        return (
+          <RevealItem as="li" key={s.id} y={10}>
+            <Link
+              href={link.href}
+              className="group/s flex h-full flex-col overflow-hidden rounded-xl bg-ink-850 transition-colors duration-300 hover:bg-ink-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              <div className="relative aspect-[3/2] overflow-hidden bg-ink-800">
+                <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover/s:scale-[1.03] motion-reduce:transform-none">
+                  <Photo photo={sectorPhoto[s.id]} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
+                </div>
+              </div>
+              <div className="flex flex-1 flex-col p-7 md:p-8">
+                <h3 className="t-display-sm text-ivory">{sector.name}</h3>
+                <p className="t-body mt-3 text-ivory/85">{sector.summary}</p>
+                <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[1rem] font-medium text-ivory">
                   {link.label}
-                  <ArrowRight size={14} className="transition-transform duration-300 group-hover/s:translate-x-1 motion-reduce:transform-none" />
+                  <ArrowRight
+                    size={14}
+                    className="transition-transform duration-300 group-hover/s:translate-x-1 motion-reduce:transform-none"
+                  />
                 </span>
-              </Link>
-            </RevealItem>
-          );
-        })}
-      </RevealGroup>
-    </div>
+              </div>
+            </Link>
+          </RevealItem>
+        );
+      })}
+    </RevealGroup>
   );
 }

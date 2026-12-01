@@ -33,10 +33,10 @@ function Caption({ state, children }: { state: "active" | "past" | "future"; chi
     <div
       aria-hidden={state !== "active"}
       className={cn(
-        "absolute inset-x-0 bottom-0 transition-[opacity,transform,filter] duration-[900ms] ease-[var(--ease-out-expo)]",
-        state === "active" && "translate-y-0 opacity-100 blur-0",
-        state === "past" && "-translate-y-6 opacity-0 blur-[2px]",
-        state === "future" && "translate-y-6 opacity-0 blur-[2px]",
+        "absolute inset-x-0 bottom-0 transition-[opacity,transform] duration-[900ms] ease-[var(--ease-out-expo)]",
+        state === "active" && "translate-y-0 opacity-100",
+        state === "past" && "-translate-y-6 opacity-0",
+        state === "future" && "translate-y-6 opacity-0",
       )}
     >
       {children}
@@ -151,7 +151,7 @@ export function GreenStage({ locale, content }: { locale: Locale; content: SiteC
             <div
               onFocusCapture={revealOutro}
               className={cn(
-                "absolute inset-x-0 bottom-0 max-w-[40rem] transition-[opacity,transform] duration-1000 ease-[var(--ease-out-expo)] focus-within:translate-y-0 focus-within:opacity-100",
+                "absolute inset-x-0 bottom-0 max-w-[40rem] transition-[opacity,transform] duration-1000 ease-[var(--ease-out-expo)] focus-within:translate-y-0 focus-within:opacity-100 focus-within:duration-0",
                 phase === "outro" ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-8 opacity-0",
               )}
             >
@@ -235,7 +235,7 @@ export function GreenStage({ locale, content }: { locale: Locale; content: SiteC
 
       {/* Title: opens the track and scrolls away over the pinned maquette. */}
       <div className="container-x absolute inset-x-0 top-0 pt-[calc(var(--header-h)+2.75rem)] md:pt-[calc(var(--header-h)+4rem)]">
-        <h2 id="green-title" className="t-display-lg max-w-[14ch] text-cream">
+        <h2 id="green-title" className="t-display-md max-w-[14ch] text-cream">
           {copy.title}
         </h2>
         <p className="t-lead mt-6 max-w-[34rem] text-cream/90 md:mt-8">{copy.subtitle}</p>

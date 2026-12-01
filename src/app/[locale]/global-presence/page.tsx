@@ -12,7 +12,6 @@ export const generateMetadata = metadataFor("presence");
 export default async function GlobalPresencePage({ params }: PageProps<"/[locale]/global-presence">) {
   const { locale, content } = await loadPage(params);
   const { presence, nav, common } = content;
-  const { footnote, ...mapHeading } = presence.map;
 
   return (
     <>
@@ -22,25 +21,26 @@ export default async function GlobalPresencePage({ params }: PageProps<"/[locale
       />
 
       {/* Markets of focus */}
-      <GlobalReach locale={locale} content={content} heading={mapHeading} footnote={footnote} index="01" />
+      <GlobalReach
+        locale={locale}
+        content={content}
+        heading={{ title: presence.map.title, intro: presence.map.intro }}
+        footnote={presence.map.footnote}
+        size="lg"
+      />
 
       {/* Strategic corridors */}
       <section className="surface-ivory section-y">
         <div className="container-x">
-          <SectionHeading
-            title={presence.corridors.title}
-            intro={presence.corridors.intro}
-            tone="dark"
-          />
-          <CorridorGrid items={presence.corridors.items} className="mt-16 md:mt-20" />
+          <SectionHeading title={presence.corridors.title} intro={presence.corridors.intro} tone="dark" />
+          <CorridorGrid items={presence.corridors.items} className="mt-14 md:mt-20" />
         </div>
       </section>
 
-      {/* Registered office & representation */}
-      <OfficeRegister index="03" content={content} />
+      {/* Registered office & representation — rendered only once confirmed */}
+      <OfficeRegister content={content} />
 
       <CtaBand
-        eyebrow={presence.cta.eyebrow}
         title={presence.cta.title}
         intro={presence.cta.intro}
         primary={{ label: presence.cta.primary, href: contactHref(locale) }}
