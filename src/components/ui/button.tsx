@@ -17,7 +17,7 @@ type Variant = "gold" | "glass" | "outline-light" | "outline-dark" | "ink";
 type Size = "md" | "lg";
 
 const base =
-  "group/btn inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-[4px] font-medium tracking-[-0.005em] transition-[background-color,border-color,color] duration-300 ease-out disabled:pointer-events-none disabled:opacity-50";
+  "group/btn inline-flex items-center justify-center gap-3 text-center rounded-[4px] sm:whitespace-nowrap font-medium tracking-[-0.005em] transition-[background-color,border-color,color] duration-300 ease-out disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
   gold: "bg-gold text-ink hover:bg-[#a3d45a] active:bg-[#7fb536]",
@@ -28,8 +28,9 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  md: "h-11 px-5 text-[1rem]",
-  lg: "h-[3.25rem] px-6 text-[1rem]",
+  // Minimum heights, so a long label (FR, NL) can wrap on a phone instead of running off-screen.
+  md: "min-h-11 px-5 py-2 text-[1rem]",
+  lg: "min-h-[3.25rem] px-6 py-3 text-[1rem]",
 };
 
 type Common = { variant?: Variant; size?: Size; children: ReactNode; className?: string; icon?: boolean };

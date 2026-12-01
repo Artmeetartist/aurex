@@ -56,7 +56,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <body className="grain">
         <a
           href="#main"
-          className="t-eyebrow fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-gold px-5 py-3 text-ink transition-transform focus:translate-y-0"
+          className="t-eyebrow fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-gold px-5 py-3 text-ink transition-transform focus:translate-y-0 focus:transition-none"
         >
           {content.nav.skipToContent}
         </a>

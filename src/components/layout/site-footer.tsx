@@ -40,14 +40,14 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
     <footer className="surface-ink-deep relative overflow-hidden">
       <div className="container-x pt-24 pb-10 md:pt-32">
         <div className="grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <Logo className="text-ivory" />
             <p className="t-lead mt-8 max-w-md text-ivory/80">{footer.statement}</p>
             <ButtonLink href={contactHref(locale)} className="mt-10">
               {nav.cta}
             </ButtonLink>
           </div>
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-7">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-6">
             {columns.map((col) => (
               <div key={col.title}>
                 <p className="text-[0.875rem] font-medium text-mist">{col.title}</p>
