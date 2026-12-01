@@ -26,6 +26,12 @@ const isProduction = process.env.NODE_ENV === "production";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  /**
+   * Hostinger's build machine reports dozens of CPUs but caps threads, so the
+   * default worker count crashes static generation ("can't spawn worker
+   * thread"). Four workers keep the build fast and inside the limit.
+   */
+  experimental: { cpus: 4 },
   images: {
     formats: ["image/avif", "image/webp"],
     // Free Unsplash photography (see src/content/media.ts).
