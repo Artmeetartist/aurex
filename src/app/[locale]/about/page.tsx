@@ -39,12 +39,12 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                   src="/media/stills/still-air.webp"
                   alt=""
                   fill
-                  sizes="(min-width: 1024px) 36rem, 100vw"
+                  sizes="(min-width: 1024px) 48rem, 133vw"
                   className="object-cover"
                 />
               </Reveal>
             </div>
-            <RevealGroup className="space-y-8 lg:col-span-6 lg:col-start-7 lg:pt-2">
+            <RevealGroup className="space-y-8 lg:col-span-6 lg:col-start-7">
               {about.story.paragraphs.map((p) => (
                 <RevealItem key={p.slice(0, 24)}>
                   <p className="t-lead max-w-[38rem] text-ink/85">{p}</p>
@@ -75,9 +75,9 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         <div className="container-x">
           <SectionHeading title={about.structure.title} intro={about.structure.intro} tone="dark" />
 
-          <Reveal className="mt-14 grid gap-3 rounded-xl bg-ink px-7 py-7 text-ivory md:mt-20 md:grid-cols-2 md:gap-x-6 md:px-8 md:py-8">
+          <Reveal className="mt-14 flex flex-wrap items-baseline gap-x-6 gap-y-2 rounded-xl bg-ink px-7 py-7 text-ivory md:mt-20 md:px-8 md:py-8">
             <h3 className="t-display-sm text-ivory">{about.structure.groupLabel}</h3>
-            <p className="t-body text-ivory/85 md:pt-1">{about.structure.groupText}</p>
+            <p className="t-body text-ivory/85">{about.structure.groupText}</p>
           </Reveal>
           <RevealGroup as="ul" stagger={0.06} className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {divisions.map((d) => (
@@ -91,7 +91,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                       src={`${d.image}.webp`}
                       alt=""
                       fill
-                      sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
+                      sizes="(min-width: 1024px) 31vw, (min-width: 640px) 64vw, 133vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover/card:scale-[1.03] motion-reduce:transform-none"
                     />
                   </div>

@@ -50,9 +50,10 @@ export function SectorColumns({ locale, content }: { locale: Locale; content: Si
               href={link.href}
               className="group/s flex h-full flex-col overflow-hidden rounded-xl bg-ink-850 transition-colors duration-300 hover:bg-ink-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
+              {/* `sizes` allows for the 3:2 crop of a 16:9 photo, so the source stays sharp. */}
               <div className="relative aspect-[3/2] overflow-hidden bg-ink-800">
                 <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover/s:scale-[1.03] motion-reduce:transform-none">
-                  <Photo photo={sectorPhoto[s.id]} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
+                  <Photo photo={sectorPhoto[s.id]} sizes="(min-width: 1024px) 45vw, (min-width: 640px) 64vw, 133vw" />
                 </div>
               </div>
               <div className="flex flex-1 flex-col p-7 md:p-8">

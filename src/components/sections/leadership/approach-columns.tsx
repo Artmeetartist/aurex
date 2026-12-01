@@ -16,7 +16,7 @@ export function ApproachColumns({ items, className }: { items: TitledText[]; cla
           key={item.title}
           className="rounded-xl bg-ivory-200 p-7 md:grid md:grid-cols-2 md:gap-x-6 md:p-8 xl:block"
         >
-          <h3 className="t-display-sm text-ink">{item.title}</h3>
+          <h3 className="t-display-sm self-start text-ink">{item.title}</h3>
           <p className="t-body mt-4 max-w-sm text-ink/85 md:mt-0 md:pt-1 xl:mt-4 xl:pt-0">{item.text}</p>
         </RevealItem>
       ))}

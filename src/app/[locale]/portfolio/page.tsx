@@ -49,16 +49,16 @@ export default async function PortfolioPage({ params }: PageProps<"/[locale]/por
                   src="/media/stills/still-sea.webp"
                   alt=""
                   fill
-                  sizes="(min-width: 1024px) 36rem, 100vw"
+                  sizes="(min-width: 1024px) 48rem, 133vw"
                   className="object-cover"
                 />
               </Reveal>
             </div>
           </div>
-          <RevealGroup as="ul" className="grid content-start gap-2 lg:col-span-6 lg:col-start-7 lg:pt-2">
+          <RevealGroup as="ul" className="grid content-start gap-8 md:gap-10 lg:col-span-6 lg:col-start-7">
             {portfolio.criteria.items.map((item) => (
-              <RevealItem as="li" key={item} y={10} className="rounded-xl bg-ivory-200 px-6 py-6 md:px-8 md:py-7">
-                <p className="t-lead text-ink [text-wrap:pretty]">{item}</p>
+              <RevealItem as="li" key={item} y={10}>
+                <p className="t-display-sm max-w-[34rem] text-ink [text-wrap:pretty]">{item}</p>
               </RevealItem>
             ))}
           </RevealGroup>
