@@ -86,7 +86,7 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
                 ))}
               </ul>
             </nav>
-            <nav aria-label={footer.languages} className="flex items-center gap-1">
+            <nav aria-label={footer.languages} className="flex items-center gap-x-5">
               {locales.map((l) => (
                 <Link
                   key={l}
@@ -94,7 +94,7 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
                   hrefLang={localeMeta[l].htmlLang}
                   aria-current={l === locale ? "true" : undefined}
                   className={cn(
-                    "inline-flex min-h-11 min-w-11 items-center justify-center transition-colors",
+                    "inline-flex min-h-11 items-center transition-colors",
                     l === locale ? "text-ivory underline underline-offset-4" : "hover:text-ivory",
                   )}
                 >

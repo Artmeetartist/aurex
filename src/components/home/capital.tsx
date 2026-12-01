@@ -23,7 +23,7 @@ export function Capital({ locale, content }: { locale: Locale; content: SiteCont
   return (
     <section ref={section} className="surface-ink-deep section-y relative overflow-hidden">
       <div className="container-x relative grid gap-12 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-14">
-        <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:self-end xl:col-span-5 xl:col-start-8">
+        <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:self-start xl:col-span-5 xl:col-start-8">
           <SectionHeading
             title={copy.title}
             intro={copy.intro}
@@ -31,7 +31,7 @@ export function Capital({ locale, content }: { locale: Locale; content: SiteCont
           />
         </div>
 
-        <div className="lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center">
+        <div className="lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start">
           <div ref={stage} aria-hidden className="relative mx-auto aspect-square w-[80%] max-w-[34rem] sm:w-full lg:w-[84%] xl:w-full">
             {/* The emblem's orbits are wider than they are tall, so the canvas is a wide band centred on the stage. */}
             {!webgl && (

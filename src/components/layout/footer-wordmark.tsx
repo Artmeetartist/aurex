@@ -24,7 +24,7 @@ export function FooterWordmark() {
 
   return (
     <div aria-hidden className="relative mt-24 select-none md:mt-32" onPointerMove={onPointerMove}>
-      <p className="aurex-foil relative pl-[0.14em] text-center text-[18.5vw] font-medium leading-[0.82] tracking-[0.14em]">AUREX</p>
+      <p className="aurex-foil relative pl-[0.14em] text-center text-[18.5vw] font-medium leading-none tracking-[0.14em]">AUREX</p>
     </div>
   );
 }

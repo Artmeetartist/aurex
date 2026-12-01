@@ -110,7 +110,8 @@ export function MaskText({
     <Tag ref={ref as Ref<HTMLHeadingElement & HTMLParagraphElement>} className={cn("[text-wrap:balance]", className)}>
       {words.map((word, i) => (
         <Fragment key={i}>
-          <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
+          {/* The mask is padded past the line box so tall serifs and accents are not clipped. */}
+          <span className="inline-block overflow-hidden pt-[0.2em] -mt-[0.2em] pb-[0.12em] -mb-[0.12em] align-bottom">
             <motion.span
               data-reveal
               className="inline-block"

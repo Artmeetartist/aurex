@@ -145,7 +145,7 @@ export function Hero({ locale, content }: { locale: Locale; content: SiteContent
         >
           {titleWords.map((word, i) => (
             <Fragment key={i}>
-              <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
+              <span className="inline-block overflow-hidden pt-[0.2em] -mt-[0.2em] pb-[0.12em] -mb-[0.12em] align-bottom">
                 <motion.span
                   data-reveal
                   initial={reduce ? false : { y: "110%" }}
