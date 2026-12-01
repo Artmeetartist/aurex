@@ -2,11 +2,11 @@ import type { SiteContent } from "../types";
 
 const nl: SiteContent = {
   meta: {
-    siteName: "AUREX",
+    siteName: "Coalliancex",
     tagline: "Waarde in beweging",
     signature: "Europese standaarden. Wereldwijd bereik.",
     description:
-      "AUREX is een internationale handels-, holding- en investeringsgroep met Europese wortels, opgezet om markten, partners en kapitaal over grenzen heen en voor de lange termijn met elkaar te verbinden.",
+      "Coalliancex is een internationale handels-, holding- en investeringsgroep met Europese wortels, opgezet om markten, partners en kapitaal over grenzen heen en voor de lange termijn met elkaar te verbinden.",
     pages: {
       home: {
         title: "Waarde in beweging",
@@ -14,7 +14,7 @@ const nl: SiteContent = {
           "Internationale handels-, holding- en investeringsgroep met Europese wortels, opgezet om markten, partners en kapitaal over grenzen heen en voor de lange termijn met elkaar te verbinden.",
       },
       about: {
-        title: "Over AUREX",
+        title: "Over Coalliancex",
         description:
           "Een groep met Europese wortels en een mondiale horizon: internationale handel, deelnemingen en investeringen vanuit één langetermijnfilosofie.",
       },
@@ -24,44 +24,44 @@ const nl: SiteContent = {
           "Internationale handel, gestructureerd volgens Europese standaarden: voeding, medische producten, elektronische componenten en LARP & historische goederen, van inkoop tot distributie.",
       },
       sustainability: {
-        title: "AUREX Green",
+        title: "Coalliancex Green",
         description:
-          "De groene transitie: de strategische focus van AUREX op duurzame materialen, schone technologieën, grondstofefficiënte producten en toeleveringsketens met een lagere milieu-impact.",
+          "De groene transitie: de strategische focus van Coalliancex op duurzame materialen, schone technologieën, grondstofefficiënte producten en toeleveringsketens met een lagere milieu-impact.",
       },
       portfolio: {
         title: "Portfolio & investeringen",
         description:
-          "Hoe AUREX is opgezet om te investeren: geduldig kapitaal, strategische afstemming en governance voorop, in zes sectoren van strategisch belang.",
+          "Hoe Coalliancex is opgezet om te investeren: geduldig kapitaal, strategische afstemming en governance voorop, in zes sectoren van strategisch belang.",
       },
       presence: {
         title: "Wereldwijde aanwezigheid",
         description:
-          "Europa als kern, met strategische corridors naar de Golfregio, India en Afrika. AUREX is gebouwd rond corridors, niet rond afzonderlijke markten.",
+          "Europa als kern, met strategische corridors naar de Golfregio, India en Afrika. Coalliancex is gebouwd rond corridors, niet rond afzonderlijke markten.",
       },
       partnerships: {
         title: "Partnerschappen",
         description:
-          "Partnermodellen voor producenten, distributeurs, bedrijven, instellingen en co-investeerders wier standaarden en horizon aansluiten bij die van AUREX.",
+          "Partnermodellen voor producenten, distributeurs, bedrijven, instellingen en co-investeerders wier standaarden en horizon aansluiten bij die van Coalliancex.",
       },
       contact: {
         title: "Contact",
-        description: "Partnerschaps-, investerings-, zakelijke en algemene aanvragen aan AUREX.",
+        description: "Partnerschaps-, investerings-, zakelijke en algemene aanvragen aan Coalliancex.",
       },
       privacy: {
         title: "Privacyverklaring",
-        description: "Hoe AUREX omgaat met informatie die via de website wordt verstrekt.",
+        description: "Hoe Coalliancex omgaat met informatie die via de website wordt verstrekt.",
       },
       legal: {
         title: "Juridische informatie",
-        description: "De exploitant van de AUREX-website en de voorwaarden waaronder de inhoud wordt gepubliceerd.",
+        description: "De exploitant van de Coalliancex-website en de voorwaarden waaronder de inhoud wordt gepubliceerd.",
       },
       terms: {
         title: "Gebruiksvoorwaarden",
-        description: "De voorwaarden die gelden voor het gebruik van de AUREX-website.",
+        description: "De voorwaarden die gelden voor het gebruik van de Coalliancex-website.",
       },
       cookies: {
         title: "Cookiebeleid",
-        description: "Welke cookies de AUREX-website plaatst en waarom: één taalvoorkeur, geen tracking.",
+        description: "Welke cookies de Coalliancex-website plaatst en waarom: één taalvoorkeur, geen tracking.",
       },
     },
   },
@@ -106,11 +106,11 @@ const nl: SiteContent = {
       title: "Internationale handel, holding en investeringen, geworteld in Europa.",
       accent: ["beweging."],
       intro:
-        "AUREX is een groep met Europese wortels, opgezet om markten, partners en kapitaal over grenzen heen te verbinden, volgens institutionele standaarden en voor de lange termijn.",
+        "Coalliancex is een groep met Europese wortels, opgezet om markten, partners en kapitaal over grenzen heen te verbinden, volgens institutionele standaarden en voor de lange termijn.",
       primaryCta: "Ontdek de groep",
-      secondaryCta: "Samenwerken met AUREX",
+      secondaryCta: "Samenwerken met Coalliancex",
       panelTitle: "Directe aanvragen",
-      panelIntro: "Elk gesprek met AUREX begint met een helder mandaat. Kies de route die bij het uwe past.",
+      panelIntro: "Elk gesprek met Coalliancex begint met een helder mandaat. Kies de route die bij het uwe past.",
       modes: { sea: "Zee", air: "Lucht", land: "Land", connected: "Verbonden" },
       scroll: "Scrollen",
       pause: "Achtergrondvideo pauzeren",
@@ -119,7 +119,7 @@ const nl: SiteContent = {
     who: {
       eyebrow: "Wie wij zijn",
       statement:
-        "AUREX is een internationale handels-, holding- en investeringsgroep. Europees van oorsprong en in standaarden, mondiaal in perspectief, is de groep opgezet om producenten, markten en kapitaal te verbinden, en om waarde te meten in decennia, niet in transacties.",
+        "Coalliancex is een internationale handels-, holding- en investeringsgroep. Europees van oorsprong en in standaarden, mondiaal in perspectief, is de groep opgezet om producenten, markten en kapitaal te verbinden, en om waarde te meten in decennia, niet in transacties.",
       pillars: [
         {
           title: "Handel",
@@ -178,14 +178,14 @@ const nl: SiteContent = {
       greenLabel: "Duurzame producten en technologieën",
     },
     green: {
-      eyebrow: "AUREX Green",
+      eyebrow: "Coalliancex Green",
       title: "De groene transitie",
-      subtitle: "AUREX Green: handel in de producten en technologieën die vorm geven aan een wereld die efficiënter omgaat met grondstoffen.",
+      subtitle: "Coalliancex Green: handel in de producten en technologieën die vorm geven aan een wereld die efficiënter omgaat met grondstoffen.",
       body: [
-        "AUREX breidt haar handels- en investeringsactiviteiten uit naar duurzame materialen, schone technologieën, grondstofefficiënte producten en toeleveringsketens met een lagere milieu-impact.",
+        "Coalliancex breidt haar handels- en investeringsactiviteiten uit naar duurzame materialen, schone technologieën, grondstofefficiënte producten en toeleveringsketens met een lagere milieu-impact.",
         "Van gerecyclede materialen en duurzame verpakkingen tot infrastructuur voor schone energie en groene logistiek: wij verbinden opkomende kansen met internationale markten.",
       ],
-      primaryCta: "Ontdek AUREX Green",
+      primaryCta: "Ontdek Coalliancex Green",
       secondaryCta: "Werk met ons samen",
       stages: [
         "Zonne-energie",
@@ -201,20 +201,20 @@ const nl: SiteContent = {
       tourPlay: "Rondleiding afspelen",
       pillarsEyebrow: "Bedrijfspijlers",
       explore: "Ontdek",
-      flowLabel: "Het AUREX-model",
+      flowLabel: "Het Coalliancex-model",
       flow: ["Inkopen", "Handelen", "Distribueren", "Investeren"],
       statement: "Handel voor een veranderende wereld.",
       statementText:
-        "AUREX Green staat voor onze focus op duurzame producten, technologieën en kansen die hun weg kunnen vinden op wereldwijde markten.",
+        "Coalliancex Green staat voor onze focus op duurzame producten, technologieën en kansen die hun weg kunnen vinden op wereldwijde markten.",
       statementCta: "Bespreek een partnerschap",
-      note: "AUREX Green is een strategisch gebied waarin handels- en investeringsactiviteiten worden ontwikkeld.",
+      note: "Coalliancex Green is een strategisch gebied waarin handels- en investeringsactiviteiten worden ontwikkeld.",
     },
     reach: {
       eyebrow: "Wereldwijd bereik",
       title: "Europa als kern. Corridors daarbuiten.",
       accent: ["kern."],
       intro:
-        "AUREX wordt gevormd door Europese standaarden en is gericht op de corridors die Europa verbinden met het Midden-Oosten, India en Afrika.",
+        "Coalliancex wordt gevormd door Europese standaarden en is gericht op de corridors die Europa verbinden met het Midden-Oosten, India en Afrika.",
       footnote: "Focusmarkten geven de strategische oriëntatie aan. Zij duiden niet op kantoren of dochterondernemingen.",
       link: "Bekijk onze wereldwijde aanwezigheid",
       legend: { focus: "Focusmarkt", corridor: "Illustratieve corridor" },
@@ -224,7 +224,7 @@ const nl: SiteContent = {
       title: "Geduldig kapitaal, doelbewust aangehouden.",
       accent: ["doelbewust"],
       intro:
-        "AUREX is opgezet om met geduld en overtuiging te investeren, niet gebonden aan de looptijd van een fonds. Kapitaal is bedoeld om te worden ingezet waar het platform er sterker van wordt, en om aangehouden te blijven zolang het waarde creëert.",
+        "Coalliancex is opgezet om met geduld en overtuiging te investeren, niet gebonden aan de looptijd van een fonds. Kapitaal is bedoeld om te worden ingezet waar het platform er sterker van wordt, en om aangehouden te blijven zolang het waarde creëert.",
       principles: [
         {
           title: "Lange horizon",
@@ -243,14 +243,14 @@ const nl: SiteContent = {
       cta: "Investeringsaanvragen",
     },
     why: {
-      eyebrow: "Waarom AUREX",
-      title: "Waarop AUREX is gebouwd.",
+      eyebrow: "Waarom Coalliancex",
+      title: "Waarop Coalliancex is gebouwd.",
       accent: [],
       intro: "Vier toezeggingen die bepalen hoe de groep handelt, deelnemingen aanhoudt en investeert, en wat partners van haar mogen verwachten.",
       pillars: [
         {
           title: "Europese standaarden",
-          text: "Europese normen voor compliance, documentatie en gedrag: AUREX is erop ingericht deze toe te passen, waar zij ook actief is.",
+          text: "Europese normen voor compliance, documentatie en gedrag: Coalliancex is erop ingericht deze toe te passen, waar zij ook actief is.",
         },
         {
           title: "Governance & transparantie",
@@ -271,7 +271,7 @@ const nl: SiteContent = {
       title: "Groei, opgebouwd door partnerschap.",
       accent: ["partnerschap."],
       intro:
-        "AUREX zoekt samenwerking met producenten, distributeurs, bedrijven, instellingen en co-investeerders wier standaarden en horizon aansluiten bij de hare.",
+        "Coalliancex zoekt samenwerking met producenten, distributeurs, bedrijven, instellingen en co-investeerders wier standaarden en horizon aansluiten bij de hare.",
       cta: "Ontdek partnerschappen",
     },
     leadership: {
@@ -279,7 +279,7 @@ const nl: SiteContent = {
       title: "Verantwoord rentmeesterschap, als uitgangspunt.",
       accent: ["rentmeesterschap,"],
       intro:
-        "AUREX is erop ingericht te worden geleid met een mandaat voor de lange termijn: heldere verantwoordelijkheden, gedocumenteerde besluiten en een governancecultuur die vóór de schaalvergroting wordt verankerd, niet erna.",
+        "Coalliancex is erop ingericht te worden geleid met een mandaat voor de lange termijn: heldere verantwoordelijkheden, gedocumenteerde besluiten en een governancecultuur die vóór de schaalvergroting wordt verankerd, niet erna.",
       principles: [
         "Heldere mandaten en verantwoording",
         "Gedocumenteerde, toetsbare besluiten",
@@ -293,7 +293,7 @@ const nl: SiteContent = {
       title: "Begin een gesprek.",
       accent: ["gesprek."],
       intro:
-        "Of u nu een instelling, een onderneming, een producent of een investeerder vertegenwoordigt: deel uw mandaat om een gesprek met AUREX te beginnen.",
+        "Of u nu een instelling, een onderneming, een producent of een investeerder vertegenwoordigt: deel uw mandaat om een gesprek met Coalliancex te beginnen.",
       direct: "Liever per e-mail?",
     },
   },
@@ -421,9 +421,9 @@ const nl: SiteContent = {
       title: "Voeding, traceerbaar verhandeld.",
       accent: ["traceerbaar"],
       intro:
-        "AUREX is erop ingericht producerende regio's te verbinden met consumerende markten, met de documentatie, kwaliteitscontrole en continuïteit die institutionele afnemers vereisen.",
+        "Coalliancex is erop ingericht producerende regio's te verbinden met consumerende markten, met de documentatie, kwaliteitscontrole en continuïteit die institutionele afnemers vereisen.",
       overview:
-        "In de voedingshandel telt betrouwbaarheid boven alles: constante kwaliteit, verifieerbare herkomst en solide logistiek. AUREX benadert voeding als een handelsdomein voor de lange termijn en werkt toe naar partnerschappen met gekwalificeerde producenten en gevestigde distributeurs in de focusmarkten.",
+        "In de voedingshandel telt betrouwbaarheid boven alles: constante kwaliteit, verifieerbare herkomst en solide logistiek. Coalliancex benadert voeding als een handelsdomein voor de lange termijn en werkt toe naar partnerschappen met gekwalificeerde producenten en gevestigde distributeurs in de focusmarkten.",
       categories: [
         {
           title: "Basisvoedingsmiddelen",
@@ -503,9 +503,9 @@ const nl: SiteContent = {
       title: "Medisch: compliance voorop.",
       accent: ["compliance"],
       intro:
-        "Medische producten en apparatuur vereisen gedocumenteerde kwaliteit, conformiteit met de regelgeving en volledige traceerbaarheid. AUREX benadert de sector met de zorgvuldigheid die daarbij hoort.",
+        "Medische producten en apparatuur vereisen gedocumenteerde kwaliteit, conformiteit met de regelgeving en volledige traceerbaarheid. Coalliancex benadert de sector met de zorgvuldigheid die daarbij hoort.",
       overview:
-        "Toeleveringsketens in de zorg kunnen zich geen onzekerheid veroorloven. De aanpak van AUREX in de medische handel wordt bepaald door zorgvuldige toetsing aan de regelgeving, gekwalificeerde fabrikanten en traceerbare goederenstromen, en door de eis dat partners in elke markt over de benodigde vergunningen beschikken.",
+        "Toeleveringsketens in de zorg kunnen zich geen onzekerheid veroorloven. De aanpak van Coalliancex in de medische handel wordt bepaald door zorgvuldige toetsing aan de regelgeving, gekwalificeerde fabrikanten en traceerbare goederenstromen, en door de eis dat partners in elke markt over de benodigde vergunningen beschikken.",
       categories: [
         {
           title: "Medische verbruiksartikelen",
@@ -585,9 +585,9 @@ const nl: SiteContent = {
       title: "Componenten voor industriële vraag.",
       accent: ["industriële"],
       intro:
-        "AUREX is erop ingericht gekwalificeerde leveranciers van elektronische componenten en onderdelen te verbinden met fabrikanten en industriële afnemers, met de authenticiteit en documentatie die de sector vereist.",
+        "Coalliancex is erop ingericht gekwalificeerde leveranciers van elektronische componenten en onderdelen te verbinden met fabrikanten en industriële afnemers, met de authenticiteit en documentatie die de sector vereist.",
       overview:
-        "Bij elektronische componenten is herkomst alles. De aanpak van AUREX draait om leverancierskwalificatie, echtheidscontroles en gedocumenteerde overdrachtsketens, zodat industriële afnemers met vertrouwen kunnen inkopen.",
+        "Bij elektronische componenten is herkomst alles. De aanpak van Coalliancex draait om leverancierskwalificatie, echtheidscontroles en gedocumenteerde overdrachtsketens, zodat industriële afnemers met vertrouwen kunnen inkopen.",
       categories: [
         {
           title: "Halfgeleiders & IC's",
@@ -669,7 +669,7 @@ const nl: SiteContent = {
       intro:
         "Kostuums, harnassen, rekwisieten en historische reproducties voor live-action roleplay, re-enactment en theater, waarbij vakkundige makers worden verbonden met speciaalzaken, organisatoren en producties.",
       overview:
-        "LARP, historische re-enactment en theater vragen om goederen die authentiek ogen, lang meegaan en veilig te dragen zijn. AUREX benadert deze nichemarkt zoals elk ander handelsdomein: met gekwalificeerde makers, heldere specificaties en betrouwbare logistiek.",
+        "LARP, historische re-enactment en theater vragen om goederen die authentiek ogen, lang meegaan en veilig te dragen zijn. Coalliancex benadert deze nichemarkt zoals elk ander handelsdomein: met gekwalificeerde makers, heldere specificaties en betrouwbare logistiek.",
       categories: [
         {
           title: "Maliënpantser",
@@ -769,13 +769,13 @@ const nl: SiteContent = {
     flowEyebrow: "Van herkomst tot markt",
     flowTitle: "Hoe goederen hun weg vinden.",
     approachEyebrow: "Aanpak",
-    approachTitle: "Hoe AUREX dit benadert.",
+    approachTitle: "Hoe Coalliancex dit benadert.",
     standardsEyebrow: "Normen & kaders",
     standardsTitle: "De regels waaraan de handel moet voldoen.",
     standardsNote:
-      "Referentiekaders waarmee AUREX rekening houdt bij het kwalificeren van partners en producten. De eisen verschillen per product en per markt van bestemming. Dit vormt geen verklaring van certificering.",
+      "Referentiekaders waarmee Coalliancex rekening houdt bij het kwalificeren van partners en producten. De eisen verschillen per product en per markt van bestemming. Dit vormt geen verklaring van certificering.",
     counterpartsEyebrow: "Tegenpartijen",
-    counterpartsTitle: "Met wie AUREX samenwerking zoekt.",
+    counterpartsTitle: "Met wie Coalliancex samenwerking zoekt.",
     counterpartsCta: "Stel een partnerschap voor",
     corridorsEyebrow: "Focusmarkten",
     otherEyebrow: "Andere handelsdomeinen",
@@ -787,14 +787,14 @@ const nl: SiteContent = {
       name: "Groene materialen",
       summary: "Gerecyclede, circulaire en biobased materialen die hun weg vinden naar nieuwe markten.",
       detail:
-        "Gerecyclede metalen, polymeren en vezels, circulaire grondstoffen en biobased alternatieven worden gangbare industriële materialen. AUREX zoekt naar kansen om ze van producenten bij de fabrikanten te brengen die ze nodig hebben.",
+        "Gerecyclede metalen, polymeren en vezels, circulaire grondstoffen en biobased alternatieven worden gangbare industriële materialen. Coalliancex zoekt naar kansen om ze van producenten bij de fabrikanten te brengen die ze nodig hebben.",
       focus: ["Gerecyclede materialen", "Circulaire grondstoffen", "Biobased alternatieven"],
     },
     energy: {
       name: "Schone energie",
       summary: "Zonne-energie, energieopslag, infrastructuur voor elektrisch vervoer en technologieën voor energie-efficiëntie.",
       detail:
-        "De energietransitie is in de kern een handel in apparatuur en componenten. De belangstelling van AUREX strekt zich uit over hardware voor zonne-energie en opslag, laadinfrastructuur voor elektrische voertuigen en technologieën die de energie-efficiëntie verbeteren.",
+        "De energietransitie is in de kern een handel in apparatuur en componenten. De belangstelling van Coalliancex strekt zich uit over hardware voor zonne-energie en opslag, laadinfrastructuur voor elektrische voertuigen en technologieën die de energie-efficiëntie verbeteren.",
       focus: ["Zonne-energie & opslag", "EV-infrastructuur", "Energie-efficiëntie"],
     },
     commerce: {
@@ -808,20 +808,20 @@ const nl: SiteContent = {
       name: "Groene logistiek",
       summary: "Efficiënter transport, geoptimaliseerde toeleveringsketens en distributie met een lagere milieu-impact.",
       detail:
-        "Hoe goederen worden vervoerd, is even belangrijk als wat ze zijn. AUREX brengt haar logistieke perspectief in bij efficiënter transport, beter geplande toeleveringsketens en distributie met een lagere milieu-impact.",
+        "Hoe goederen worden vervoerd, is even belangrijk als wat ze zijn. Coalliancex brengt haar logistieke perspectief in bij efficiënter transport, beter geplande toeleveringsketens en distributie met een lagere milieu-impact.",
       focus: ["Efficiënt transport", "Geoptimaliseerde toeleveringsketens", "Distributie met lagere milieu-impact"],
     },
   },
 
   sustainability: {
     hero: {
-      eyebrow: "AUREX Green",
+      eyebrow: "Coalliancex Green",
       title: "De groene transitie",
       accent: ["groene"],
-      intro: "AUREX Green: handel in de producten en technologieën die vorm geven aan een wereld die efficiënter omgaat met grondstoffen.",
+      intro: "Coalliancex Green: handel in de producten en technologieën die vorm geven aan een wereld die efficiënter omgaat met grondstoffen.",
     },
     intro: {
-      eyebrow: "AUREX Green",
+      eyebrow: "Coalliancex Green",
       title: "Duurzaamheid in de handelspraktijk.",
       accent: ["handelspraktijk."],
     },
@@ -832,14 +832,14 @@ const nl: SiteContent = {
     },
     pillars: {
       eyebrow: "Bedrijfspijlers",
-      title: "Vier pijlers van AUREX Green.",
+      title: "Vier pijlers van Coalliancex Green.",
       accent: ["pijlers"],
     },
     flow: {
-      eyebrow: "Het AUREX-model",
+      eyebrow: "Het Coalliancex-model",
       title: "Inkopen. Handelen. Distribueren. Investeren.",
       accent: ["Investeren."],
-      intro: "AUREX Green volgt hetzelfde model als de rest van de groep: een handelshuis en holding, geen adviesbureau.",
+      intro: "Coalliancex Green volgt hetzelfde model als de rest van de groep: een handelshuis en holding, geen adviesbureau.",
       steps: [
         { title: "Inkopen", text: "Geloofwaardige producenten van duurzame producten en technologieën identificeren." },
         { title: "Handelen", text: "Grensoverschrijdende transacties structureren, met documentatie en due diligence." },
@@ -858,32 +858,32 @@ const nl: SiteContent = {
         { title: "Partnerschap op lange termijn", text: "Relaties die zo zijn gestructureerd dat zij meegroeien naarmate markten volwassen worden." },
       ],
     },
-    note: "AUREX Green is een strategisch gebied waarin handels- en investeringsactiviteiten worden ontwikkeld. De beschreven categorieën zijn aandachtsgebieden en vormen niet elk een gevestigde bedrijfsactiviteit van AUREX.",
+    note: "Coalliancex Green is een strategisch gebied waarin handels- en investeringsactiviteiten worden ontwikkeld. De beschreven categorieën zijn aandachtsgebieden en vormen niet elk een gevestigde bedrijfsactiviteit van Coalliancex.",
   },
 
   about: {
     hero: {
-      eyebrow: "Over AUREX",
+      eyebrow: "Over Coalliancex",
       title: "Europese wortels, mondiale horizon.",
       accent: ["mondiale"],
       intro:
-        "AUREX brengt internationale handel, deelnemingen en investeringen samen vanuit één filosofie: waarde ontstaat door haar zorgvuldig over grenzen heen te bewegen, en door haar voor de lange termijn aan te houden.",
+        "Coalliancex brengt internationale handel, deelnemingen en investeringen samen vanuit één filosofie: waarde ontstaat door haar zorgvuldig over grenzen heen te bewegen, en door haar voor de lange termijn aan te houden.",
     },
     statement:
-      "De naam AUREX doet denken aan aurum, het Latijnse woord voor goud, een blijvende maatstaf van waarde, en aan exchange, uitwisseling: de beweging van die waarde over markten en grenzen heen.",
+      "De naam Coalliancex verbindt co-, alliance (bondgenootschap) en de x van exchange, uitwisseling: partners die samen optrekken, en de beweging van waarde over markten en grenzen heen.",
     story: {
       eyebrow: "Ons verhaal",
       title: "Waarde, doorgegeven.",
       accent: ["doorgegeven."],
       paragraphs: [
-        "AUREX is opgezet als internationale groep en niet als onderneming voor één markt: een structuur die is ontworpen om te handelen, deelnemingen aan te houden en te investeren langs de corridors die Europa verbinden met het Midden-Oosten, India en Afrika.",
+        "Coalliancex is opgezet als internationale groep en niet als onderneming voor één markt: een structuur die is ontworpen om te handelen, deelnemingen aan te houden en te investeren langs de corridors die Europa verbinden met het Midden-Oosten, India en Afrika.",
         "Haar blik is Europees: in de manier waarop zij is ingericht om zichzelf te besturen, haar besluiten te documenteren en haar partners te behandelen. Haar horizon is mondiaal, en haar maatstaf voor succes is waarde op lange termijn in plaats van volume op korte termijn.",
         "Het resultaat is een groep die is ingericht voor institutionele en zakelijke tegenpartijen: gedisciplineerd in de uitvoering, weloverwogen in de groei en gebouwd voor decennia, niet voor transacties.",
       ],
     },
     principles: {
       eyebrow: "Principes",
-      title: "Wat AUREX kenmerkt.",
+      title: "Wat Coalliancex kenmerkt.",
       accent: ["kenmerkt."],
       items: [
         { title: "Veerkracht", text: "Wij geven de voorkeur aan structuren die standhouden boven structuren die alleen snel bewegen." },
@@ -899,15 +899,15 @@ const nl: SiteContent = {
       eyebrow: "Groepsstructuur",
       title: "Eén groep, vier disciplines.",
       accent: ["vier"],
-      intro: "AUREX is georganiseerd rond complementaire bedrijfsonderdelen, vanuit één holdingfilosofie.",
-      groupLabel: "AUREX Groep",
+      intro: "Coalliancex is georganiseerd rond complementaire bedrijfsonderdelen, vanuit één holdingfilosofie.",
+      groupLabel: "Coalliancex Groep",
       groupText: "Holding, governance en kapitaalallocatie",
     },
     governance: {
       eyebrow: "Governance",
       title: "Structuur vóór schaal.",
       accent: ["schaal."],
-      intro: "De principes waarop AUREX is gebouwd voor het inzetten van kapitaal, het drijven van handel en het samenwerken met partners.",
+      intro: "De principes waarop Coalliancex is gebouwd voor het inzetten van kapitaal, het drijven van handel en het samenwerken met partners.",
       items: [
         { title: "Heldere mandaten", text: "Duidelijk omschreven verantwoordelijkheden en beslissingsbevoegdheden in elk bedrijfsonderdeel." },
         { title: "Gedocumenteerde besluiten", text: "Besluiten die worden vastgelegd en die toetsbaar en herleidbaar zijn." },
@@ -933,10 +933,10 @@ const nl: SiteContent = {
       title: "Internationale handel, geordend.",
       accent: ["geordend."],
       intro:
-        "AUREX is erop ingericht goederen over grenzen heen in te kopen, te vervoeren en te distribueren, en gekwalificeerde producenten te verbinden met de vraag in de focusmarkten, volgens Europese standaarden voor documentatie, compliance en due diligence op tegenpartijen.",
+        "Coalliancex is erop ingericht goederen over grenzen heen in te kopen, te vervoeren en te distribueren, en gekwalificeerde producenten te verbinden met de vraag in de focusmarkten, volgens Europese standaarden voor documentatie, compliance en due diligence op tegenpartijen.",
     },
     core: {
-      eyebrow: "Hoe AUREX handel drijft",
+      eyebrow: "Hoe Coalliancex handel drijft",
       title: "Van inkoop tot distributie.",
       accent: ["distributie."],
     },
@@ -949,7 +949,7 @@ const nl: SiteContent = {
       note: "Handelsdomeinen zijn strategische aandachtsgebieden in ontwikkeling. Specifieke activiteiten worden gepresenteerd zodra zij zijn geformaliseerd.",
     },
     connection: {
-      eyebrow: "Het AUREX-model",
+      eyebrow: "Het Coalliancex-model",
       title: "Inkopen. Handelen. Distribueren. Investeren.",
       accent: ["Investeren."],
       steps: [
@@ -960,11 +960,11 @@ const nl: SiteContent = {
       ],
     },
     green: {
-      eyebrow: "AUREX Green",
+      eyebrow: "Coalliancex Green",
       title: "Duurzame producten en technologieën.",
       accent: ["Duurzame"],
       text: "Gerecyclede en biobased materialen, apparatuur voor schone energie, duurzame verpakkingen en groene logistiek: de handelskant van de groene transitie.",
-      link: "Ontdek AUREX Green",
+      link: "Ontdek Coalliancex Green",
     },
     cta: {
       eyebrow: "Handelsaanvragen",
@@ -980,7 +980,7 @@ const nl: SiteContent = {
       title: "Geduldig kapitaal, met overtuiging.",
       accent: ["overtuiging"],
       intro:
-        "AUREX is opgezet om met geduld en overtuiging te investeren, niet gebonden aan de looptijd van een fonds, en om samen met partners en management op te bouwen in plaats van slechts te alloceren.",
+        "Coalliancex is opgezet om met geduld en overtuiging te investeren, niet gebonden aan de looptijd van een fonds, en om samen met partners en management op te bouwen in plaats van slechts te alloceren.",
     },
     approach: {
       eyebrow: "Investeringsaanpak",
@@ -1001,7 +1001,7 @@ const nl: SiteContent = {
       title: "Onze investeringscriteria.",
       accent: ["investeringscriteria."],
       items: [
-        "Een duidelijke strategische aansluiting bij de bedrijfsonderdelen of interessesectoren van AUREX",
+        "Een duidelijke strategische aansluiting bij de bedrijfsonderdelen of interessesectoren van Coalliancex",
         "Management en partners met een oriëntatie op de lange termijn",
         "Deugdelijke governance, of de bereidheid die op te bouwen",
         "Veerkrachtige vraag en een verdedigbare marktpositie",
@@ -1018,7 +1018,7 @@ const nl: SiteContent = {
       eyebrow: "Deelnemingen",
       title: "Openbaarmaking van deelnemingen.",
       accent: ["Openbaarmaking"],
-      intro: "AUREX publiceert deelnemingen zodra zij zijn geformaliseerd en voor openbaarmaking zijn vrijgegeven.",
+      intro: "Coalliancex publiceert deelnemingen zodra zij zijn geformaliseerd en voor openbaarmaking zijn vrijgegeven.",
       empty: "Er worden op dit moment geen deelnemingen openbaar gemaakt. Dit register wordt bijgewerkt naarmate investeringen worden geformaliseerd.",
     },
     cta: {
@@ -1036,13 +1036,13 @@ const nl: SiteContent = {
       title: "Corridors, geen losse markten.",
       accent: ["Corridors,"],
       intro:
-        "AUREX kijkt naar de wereld via de corridors die Europa verbinden met het Midden-Oosten, India en Afrika, waar handel, kapitaal en kansen op lange termijn samenkomen.",
+        "Coalliancex kijkt naar de wereld via de corridors die Europa verbinden met het Midden-Oosten, India en Afrika, waar handel, kapitaal en kansen op lange termijn samenkomen.",
     },
     map: {
       eyebrow: "Focusmarkten",
       title: "Europa als kern.",
       accent: ["kern."],
-      intro: "Vijf focusmarkten bepalen waar AUREX haar aandacht op richt, verbonden door strategische corridors.",
+      intro: "Vijf focusmarkten bepalen waar Coalliancex haar aandacht op richt, verbonden door strategische corridors.",
       footnote:
         "Focusmarkten geven de strategische oriëntatie aan. Zij duiden niet op kantoren, dochterondernemingen of geregistreerde activiteiten.",
     },
@@ -1079,7 +1079,7 @@ const nl: SiteContent = {
   leadership: {
     approach: {
       eyebrow: "Leiderschapsaanpak",
-      title: "Hoe AUREX wordt geleid.",
+      title: "Hoe Coalliancex wordt geleid.",
       accent: ["geleid."],
       items: [
         {
@@ -1092,14 +1092,14 @@ const nl: SiteContent = {
     },
     profiles: {
       eyebrow: "Leiderschapsteam",
-      title: "De mensen achter AUREX.",
+      title: "De mensen achter Coalliancex.",
       accent: ["mensen"],
       empty: "Profielen van het leiderschapsteam worden hier gepubliceerd.",
     },
     cta: {
       eyebrow: "Zakelijke aanvragen",
-      title: "Treed in contact met AUREX.",
-      accent: ["AUREX."],
+      title: "Treed in contact met Coalliancex.",
+      accent: ["Coalliancex."],
       primary: "Dien een zakelijke aanvraag in",
     },
   },
@@ -1110,15 +1110,15 @@ const nl: SiteContent = {
       title: "Groei door partnerschap.",
       accent: ["partnerschap."],
       intro:
-        "AUREX streeft ernaar samen te groeien met partners wier standaarden en horizon aansluiten bij de hare: producenten, distributeurs, bedrijven, instellingen en co-investeerders.",
+        "Coalliancex streeft ernaar samen te groeien met partners wier standaarden en horizon aansluiten bij de hare: producenten, distributeurs, bedrijven, instellingen en co-investeerders.",
     },
     models: {
       eyebrow: "Partnermodellen",
-      title: "Vier manieren om met AUREX te werken.",
+      title: "Vier manieren om met Coalliancex te werken.",
       accent: ["samenwerking"],
     },
     offer: {
-      eyebrow: "Wat AUREX biedt",
+      eyebrow: "Wat Coalliancex biedt",
       title: "Een gestructureerde tegenpartij.",
       accent: ["gestructureerde"],
       items: [
@@ -1168,7 +1168,7 @@ const nl: SiteContent = {
       title: "Begin een gesprek.",
       accent: ["gesprek."],
       intro:
-        "Selecteer de aard van uw aanvraag en deel uw mandaat om een gesprek met AUREX te beginnen.",
+        "Selecteer de aard van uw aanvraag en deel uw mandaat om een gesprek met Coalliancex te beginnen.",
     },
     routes: {
       eyebrow: "Soorten aanvragen",
@@ -1194,7 +1194,7 @@ const nl: SiteContent = {
       {
         title: "Reikwijdte",
         paragraphs: [
-          "Deze verklaring is van toepassing op informatie die via de website van AUREX wordt verstrekt, inclusief de aanvraagformulieren.",
+          "Deze verklaring is van toepassing op informatie die via de website van Coalliancex wordt verstrekt, inclusief de aanvraagformulieren.",
         ],
       },
       {
@@ -1242,14 +1242,14 @@ const nl: SiteContent = {
       {
         title: "Exploitant van de website",
         paragraphs: [
-          "Deze website wordt gepubliceerd door AUREX. De geregistreerde gegevens van de exploiterende entiteit staan hieronder. Gegevens die nog niet zijn vermeld, worden op deze pagina gepubliceerd.",
+          "Deze website wordt gepubliceerd door Coalliancex. De geregistreerde gegevens van de exploiterende entiteit staan hieronder. Gegevens die nog niet zijn vermeld, worden op deze pagina gepubliceerd.",
         ],
         slot: "operator",
       },
       {
         title: "Doel van deze website",
         paragraphs: [
-          "Deze website presenteert de AUREX-groep, haar aanpak en haar strategische aandachtsgebieden. Zij dient uitsluitend ter algemene informatie.",
+          "Deze website presenteert de Coalliancex-groep, haar aanpak en haar strategische aandachtsgebieden. Zij dient uitsluitend ter algemene informatie.",
           "De sectoren, markten en corridors op deze website zijn aandachtsgebieden. Zij zijn geen weergave van huidige activiteiten, kantoren, dochterondernemingen of resultaten.",
         ],
       },
@@ -1262,19 +1262,19 @@ const nl: SiteContent = {
       {
         title: "Juistheid van informatie",
         paragraphs: [
-          "De inhoud wordt zorgvuldig opgesteld en periodiek herzien, maar AUREX garandeert niet dat deze volledig, juist of actueel is. Uitspraken over voornemens en aandachtsgebieden zijn toekomstgericht en kunnen zonder voorafgaande kennisgeving wijzigen.",
+          "De inhoud wordt zorgvuldig opgesteld en periodiek herzien, maar Coalliancex garandeert niet dat deze volledig, juist of actueel is. Uitspraken over voornemens en aandachtsgebieden zijn toekomstgericht en kunnen zonder voorafgaande kennisgeving wijzigen.",
         ],
       },
       {
         title: "Externe links",
         paragraphs: [
-          "Deze website kan links bevatten naar websites van derden. AUREX heeft geen zeggenschap over de inhoud daarvan en aanvaardt daarvoor geen verantwoordelijkheid. Een link houdt geen aanbeveling in.",
+          "Deze website kan links bevatten naar websites van derden. Coalliancex heeft geen zeggenschap over de inhoud daarvan en aanvaardt daarvoor geen verantwoordelijkheid. Een link houdt geen aanbeveling in.",
         ],
       },
       {
         title: "Intellectueel eigendom",
         paragraphs: [
-          "De naam en merken van AUREX, en de teksten, afbeeldingen, vormgeving en code van deze website, zijn beschermd door het intellectuele-eigendomsrecht. Elk gebruik dat verder gaat dan persoonlijk, niet-commercieel raadplegen vereist voorafgaande schriftelijke toestemming.",
+          "De naam en merken van Coalliancex, en de teksten, afbeeldingen, vormgeving en code van deze website, zijn beschermd door het intellectuele-eigendomsrecht. Elk gebruik dat verder gaat dan persoonlijk, niet-commercieel raadplegen vereist voorafgaande schriftelijke toestemming.",
         ],
       },
       {
@@ -1323,25 +1323,25 @@ const nl: SiteContent = {
       {
         title: "Aanvragen",
         paragraphs: [
-          "Het indienen van een aanvraag verplicht AUREX niet om te reageren, gesprekken aan te gaan of de aanvraag vertrouwelijk te behandelen buiten wat in de privacyverklaring is beschreven. Neem in een eerste bericht geen vertrouwelijke of commercieel gevoelige informatie op.",
+          "Het indienen van een aanvraag verplicht Coalliancex niet om te reageren, gesprekken aan te gaan of de aanvraag vertrouwelijk te behandelen buiten wat in de privacyverklaring is beschreven. Neem in een eerste bericht geen vertrouwelijke of commercieel gevoelige informatie op.",
         ],
       },
       {
         title: "Intellectueel eigendom",
         paragraphs: [
-          "Alle inhoud van deze website, waaronder de naam en merken van AUREX, teksten, beelden, afbeeldingen en code, behoort toe aan AUREX of haar licentiegevers. Er wordt geen licentie verleend, behalve om de website voor het beoogde doel te raadplegen.",
+          "Alle inhoud van deze website, waaronder de naam en merken van Coalliancex, teksten, beelden, afbeeldingen en code, behoort toe aan Coalliancex of haar licentiegevers. Er wordt geen licentie verleend, behalve om de website voor het beoogde doel te raadplegen.",
         ],
       },
       {
         title: "Beschikbaarheid",
         paragraphs: [
-          "De website wordt aangeboden zoals deze is en zoals beschikbaar. AUREX kan elk onderdeel ervan op elk moment zonder voorafgaande kennisgeving wijzigen, opschorten of intrekken.",
+          "De website wordt aangeboden zoals deze is en zoals beschikbaar. Coalliancex kan elk onderdeel ervan op elk moment zonder voorafgaande kennisgeving wijzigen, opschorten of intrekken.",
         ],
       },
       {
         title: "Beperking van aansprakelijkheid",
         paragraphs: [
-          "Voor zover wettelijk toegestaan is AUREX niet aansprakelijk voor verlies of schade die voortvloeit uit het gebruik van, of het vertrouwen op, deze website of de inhoud ervan. Niets in deze voorwaarden beperkt aansprakelijkheid die op grond van het toepasselijke recht niet kan worden beperkt.",
+          "Voor zover wettelijk toegestaan is Coalliancex niet aansprakelijk voor verlies of schade die voortvloeit uit het gebruik van, of het vertrouwen op, deze website of de inhoud ervan. Niets in deze voorwaarden beperkt aansprakelijkheid die op grond van het toepasselijke recht niet kan worden beperkt.",
         ],
       },
       {
@@ -1440,14 +1440,14 @@ const nl: SiteContent = {
       country: "Land",
       message: "Uw bericht",
       messagePlaceholder: "Beschrijf kort uw organisatie, uw mandaat en wat u wilt verkennen.",
-      consent: "Ik ga ermee akkoord dat AUREX deze gegevens gebruikt om op mijn aanvraag te reageren, zoals beschreven in de",
+      consent: "Ik ga ermee akkoord dat Coalliancex deze gegevens gebruikt om op mijn aanvraag te reageren, zoals beschreven in de",
       privacyLink: "privacyverklaring",
       optional: "Optioneel",
     },
     submit: "Aanvraag versturen",
     submitting: "Versturen…",
     success: {
-      title: "Hartelijk dank voor uw bericht aan AUREX.",
+      title: "Hartelijk dank voor uw bericht aan Coalliancex.",
       text: "Wij hebben uw aanvraag ontvangen en nemen contact met u op.",
       again: "Nog een aanvraag versturen",
     },

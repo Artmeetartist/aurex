@@ -62,7 +62,7 @@ function PlayIcon({ playing }: { playing: boolean }) {
 }
 
 /**
- * AUREX Green page opener: an inset cinematic frame on the real-time maquette
+ * Coalliancex Green page opener: an inset cinematic frame on the real-time maquette
  * of the sustainable-commerce ecosystem, touring solar → global distribution.
  * Reduced motion shows the first stage as a still, with no tour.
  */
@@ -129,7 +129,7 @@ export function GreenHero({ locale, content }: { locale: Locale; content: SiteCo
     setPlaying(true);
   };
 
-  // "Explore AUREX Green" moves to the pillars on this page.
+  // "Explore Coalliancex Green" moves to the pillars on this page.
   const lenis = useLenis();
   const toPillars = (e: MouseEvent<HTMLAnchorElement>) => {
     const target = document.getElementById("pillars");

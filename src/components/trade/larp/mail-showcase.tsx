@@ -62,7 +62,7 @@ export function MailShowcase({ showcase, id }: { showcase: Showcase; id?: string
                     >
                       <span
                         aria-hidden
-                        className="absolute inset-2 rounded-full bg-ivory/30 motion-safe:animate-[aurex-pulse-ring_2.8s_ease-out_infinite]"
+                        className="absolute inset-2 rounded-full bg-ivory/30 motion-safe:animate-[cx-pulse-ring_2.8s_ease-out_infinite]"
                         style={{ animationDelay: `${i * 0.35}s` }}
                       />
                       <span

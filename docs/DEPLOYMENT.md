@@ -27,10 +27,10 @@ All variables are listed with comments in [`.env.example`](../.env.example). Non
 | Variable | Scope | Notes |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Production (recommended in Preview too) | Canonical origin, e.g. `https://www.example.com`, with no trailing slash. Used for canonical URLs, `hreflang`, `sitemap.xml`, `robots.txt`, Open Graph URLs and JSON-LD. On Vercel, if it is unset, `VERCEL_PROJECT_PRODUCTION_URL` is used, which may be the `*.vercel.app` domain. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Production | Public inquiries mailbox. Leave it empty until AUREX confirms the address; the contact page then shows its neutral "pending" text. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Production | Public inquiries mailbox. Leave it empty until Coalliancex confirms the address; the contact page then shows its neutral "pending" text. |
 | `RESEND_API_KEY` | Production | Enables inquiry email. |
 | `INQUIRY_TO_EMAIL` | Production | Recipients, comma-separated. |
-| `INQUIRY_FROM_EMAIL` | Production | Sender on a Resend-verified domain, e.g. `AUREX Website <website@example.com>`. |
+| `INQUIRY_FROM_EMAIL` | Production | Sender on a Resend-verified domain, e.g. `Coalliancex Website <website@example.com>`. |
 | `INQUIRY_WEBHOOK_URL` | Optional | CRM or automation endpoint (see [Webhook](#webhook)). |
 | `INQUIRY_WEBHOOK_SECRET` | Optional | Shared secret and HMAC key for the webhook. |
 
@@ -145,11 +145,11 @@ NODE_ENV=production PORT=3000 npm run start
 
 - [ ] `NEXT_PUBLIC_SITE_URL` set to the primary domain; canonical, `hreflang`, sitemap and robots verified
 - [ ] At least one inquiry channel configured; a test inquiry received by email and/or webhook
-- [ ] `NEXT_PUBLIC_CONTACT_EMAIL` set once AUREX confirms the mailbox (or deliberately left empty)
+- [ ] `NEXT_PUBLIC_CONTACT_EMAIL` set once Coalliancex confirms the mailbox (or deliberately left empty)
 - [ ] Privacy notice completed with the data controller's details (see `docs/SOURCE_OF_TRUTH.md` §18)
 - [ ] Legal notice (`/legal`) completed: `legalName`, `registeredOffice`, `registration` and `hostingProvider` set in `src/content/facts.ts`. Rows still unset show "To be published"
 - [ ] Legal notice, terms of use and cookie policy reviewed by counsel for the operating entity's jurisdiction (e.g. a French *directeur de la publication*, Polish KRS/NIP, Dutch KvK fields)
-- [ ] Cookie policy still accurate: it lists only `AUREX_LOCALE`. Adding analytics or any other non-essential cookie requires updating `cookies.register` in every locale and a consent mechanism first
+- [ ] Cookie policy still accurate: it lists only `COALLIANCEX_LOCALE`. Adding analytics or any other non-essential cookie requires updating `cookies.register` in every locale and a consent mechanism first
 - [ ] Social preview checked (for example LinkedIn Post Inspector) for `/en` and one other locale
 - [ ] Security headers present (`curl -I https://<domain>/en`): `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`; no `X-Powered-By`
 - [ ] `/en/does-not-exist` returns the branded 404 with status `404`

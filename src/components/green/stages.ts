@@ -1,7 +1,7 @@
 import type { GreenPillarId } from "@/content/types";
 
 /**
- * Shared AUREX Green constants. Kept free of three.js so the page chrome can
+ * Shared Coalliancex Green constants. Kept free of three.js so the page chrome can
  * import them without pulling the WebGL scene into the main bundle.
  */
 

@@ -1,4 +1,4 @@
-# AUREX — Design audit & redesign strategy
+# Coalliancex — Design audit & redesign strategy
 
 Scope: all 13 routes (EN reviewed in depth, PL/NL/FR spot-checked), captured full-scroll at 1440 × 900 and 390 × 844, plus a code review of the 70 components, the tokens and the copy.
 
@@ -7,12 +7,12 @@ Scope: all 13 routes (EN reviewed in depth, PL/NL/FR spot-checked), captured ful
 ## Phase 1 — Audit (ranked by impact)
 
 ### J1 · Critical technical defect
-**Pages with WebGL crash completely when WebGL is unavailable.** `/`, `/sustainability` and `/global-presence` fall into Next.js's "This page couldn't load" screen the moment a Three.js canvas mounts without a WebGL context (IT-managed browsers, older GPUs, VMs, remote desktops). This affects exactly the institutional audience AUREX is courting. No capability check, no error boundary.
+**Pages with WebGL crash completely when WebGL is unavailable.** `/`, `/sustainability` and `/global-presence` fall into Next.js's "This page couldn't load" screen the moment a Three.js canvas mounts without a WebGL context (IT-managed browsers, older GPUs, VMs, remote desktops). This affects exactly the institutional audience Coalliancex is courting. No capability check, no error boundary.
 
 ### A · What already works — keep
 - **Content discipline.** No invented facts; hedged language; the markets footnote. The institutional tone is right.
 - **The cinematic spine.** Hero footage and the pinned sea → air → land chapters are a genuine, memorable brand moment.
-- **Custom 3D.** The dotted globe and the AUREX Green maquette are bespoke, not stock.
+- **Custom 3D.** The dotted globe and the Coalliancex Green maquette are bespoke, not stock.
 - **LARP mail-armour showcase.** Specific and crafted.
 - **Engineering.** Typed content model, four locales, static generation, skip link, focus rings, reduced-motion support, 44 px targets.
 
@@ -35,7 +35,7 @@ Scope: all 13 routes (EN reviewed in depth, PL/NL/FR spot-checked), captured ful
 
 ### D · UX
 - The home page is 23,400 px on desktop and 27,400 px on mobile (≈ 26 / 32 screens).
-- There are 9+ CTA phrasings for two real actions (contact, explore): "Start a conversation", "Discover the group", "Partner with AUREX", "Explore", "Explore trade", "Explore our businesses", "Submit a partnership inquiry", "Propose a partnership", "Discuss a partnership".
+- There are 9+ CTA phrasings for two real actions (contact, explore): "Start a conversation", "Discover the group", "Partner with Coalliancex", "Explore", "Explore trade", "Explore our businesses", "Submit a partnership inquiry", "Propose a partnership", "Discuss a partnership".
 - Section numbering on every page implies a sequence the reader doesn't need.
 
 ### E · Mobile
@@ -89,7 +89,7 @@ Pages alternate deliberately between the two. There are no glows, glass cards or
 - **Ink** (teal-black) carries the cinematic register; **paper** (warm off-white) carries the document register.
 - **Brand teal** is the line colour: rules, links on paper, data marks.
 - **Lime** has one job: the primary action and "active" states. It is never used in headlines and never as gradient text.
-- The AUREX Green sub-palette (forest, graphite, cream, brass) is unchanged.
+- The Coalliancex Green sub-palette (forest, graphite, cream, brass) is unchanged.
 - **Photography** gets one grade site-wide: desaturated, with teal-leaning shadows.
 
 ### Spacing & grid
@@ -144,7 +144,7 @@ Redesign, don't stack:
   - `CardArrow`: a plain arrow.
   - Radii follow a 4 / 8 / 12 px scale.
   - Footer wordmark: letter-spaced GITEX foil without the glow.
-- **Home.** New hero (descriptive H1, "Value in Motion." signature); `TradeIndex` with a cursor preview; registers for Who we are and Why AUREX; partnership quadrants; Green pillars without cards; the inquiry form on a paper panel. The Green track is shorter.
+- **Home.** New hero (descriptive H1, "Value in Motion." signature); `TradeIndex` with a cursor preview; registers for Who we are and Why Coalliancex; partnership quadrants; Green pillars without cards; the inquiry form on a paper panel. The Green track is shorter.
 - **Trade lines.** Category catalogue, standards register (framework · reference · scope), counterparts register.
 - **Heroes.** Typographic heroes for Portfolio, Partnerships, Global Presence, Contact and Privacy; photo heroes only where the page has its own imagery.
 
@@ -155,7 +155,7 @@ Redesign, don't stack:
   - `OfferGrid` is reused for the Portfolio approach.
   - Sectors and corridors use registers and quadrants, with a single "strategic focus" note.
 - **Reveals.** Shorter reveal distances. A `<noscript>` fallback keeps all content and headlines visible without JavaScript. `text-wrap: pretty` is set for paragraphs.
-- **Copy.** Slogan antitheses removed from Why AUREX and the About principles (EN/PL/NL/FR).
+- **Copy.** Slogan antitheses removed from Why Coalliancex and the About principles (EN/PL/NL/FR).
 
 ### Measured
 | | Before | After |

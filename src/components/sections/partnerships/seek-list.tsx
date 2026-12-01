@@ -2,7 +2,7 @@ import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Check } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 
-/** What AUREX looks for in a partner: short statements spaced apart, for an ink surface. */
+/** What Coalliancex looks for in a partner: short statements spaced apart, for an ink surface. */
 export function SeekList({ items, className }: { items: string[]; className?: string }) {
   return (
     <RevealGroup as="ul" className={cn("grid content-start gap-y-7 md:gap-y-9", className)}>

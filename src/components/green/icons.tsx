@@ -4,7 +4,7 @@ import type { GreenPillarId } from "@/content/types";
 type Props = SVGProps<SVGSVGElement> & { size?: number };
 
 /**
- * Minimal line icons for the four AUREX Green pillars — drawn on a 48-unit grid
+ * Minimal line icons for the four Coalliancex Green pillars — drawn on a 48-unit grid
  * with 1.25px strokes so they sit with the site's hairline typography.
  */
 const paths: Record<GreenPillarId, React.ReactNode> = {

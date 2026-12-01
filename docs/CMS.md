@@ -1,6 +1,6 @@
 # Moving content to a headless CMS
 
-Content currently ships as typed TypeScript modules. That keeps every locale complete, because a missing translation is a type error, and it is enough for launch. When AUREX needs editors to change copy or publish confirmed facts without a deploy, move the content to a headless CMS. This document describes the seam, a recommended Payload CMS 3 mapping, and how to keep the **confirmed facts only** rule enforceable once non-developers can edit.
+Content currently ships as typed TypeScript modules. That keeps every locale complete, because a missing translation is a type error, and it is enough for launch. When Coalliancex needs editors to change copy or publish confirmed facts without a deploy, move the content to a headless CMS. This document describes the seam, a recommended Payload CMS 3 mapping, and how to keep the **confirmed facts only** rule enforceable once non-developers can edit.
 
 ## 1. The seam: `ContentSource`
 
@@ -50,9 +50,9 @@ Mark every copy field `localized: true`. Ids, slugs, coordinates, ordering, stat
 
 | Global | Holds (`SiteContent` path) | Notes |
 | --- | --- | --- |
-| **Settings** | `meta` (siteName, tagline, signature, description, per-route `pages` SEO), `nav`, `common`, `footer`, `notFound`, `inquiry` (form copy and validation messages) | Organise in tabs: *Brand & SEO*, *Navigation*, *Interface*, *Inquiry form*. Add a *Company* tab for the confirmed company facts (`legalName`, `registeredOffice`, `registration`, `hostingProvider`, `publicEmail`), each wrapped in the `confirmation` group from §3. Keep the prototype's SEO defaults, including `titleSuffix` " — AUREX". |
+| **Settings** | `meta` (siteName, tagline, signature, description, per-route `pages` SEO), `nav`, `common`, `footer`, `notFound`, `inquiry` (form copy and validation messages) | Organise in tabs: *Brand & SEO*, *Navigation*, *Interface*, *Inquiry form*. Add a *Company* tab for the confirmed company facts (`legalName`, `registeredOffice`, `registration`, `hostingProvider`, `publicEmail`), each wrapped in the `confirmation` group from §3. Keep the prototype's SEO defaults, including `titleSuffix` " — Coalliancex". |
 | **Home** | `home` (hero, who, motion chapters, trade, green, reach, capital, why, partnerships, leadership, contact) | Groups mirror the section keys. `accent` arrays become localized `text` fields with `hasMany: true`. `motion.chapters[].division` is a relationship to **Divisions**. |
-| **About**, **TradeHub**, **TradePage**, **Sustainability**, **Portfolio**, **Presence**, **Leadership**, **Partnerships**, **Contact**, **Privacy**, **Legal**, **Terms**, **Cookies** | One global per page-level key, same shape as `SiteContent[key]` (`tradePage` holds the shared labels of the trade line template) | Page globals keep the 1:1 mapping trivial. If AUREX later wants free-form pages, move these to a block-based `Pages` collection. |
+| **About**, **TradeHub**, **TradePage**, **Sustainability**, **Portfolio**, **Presence**, **Leadership**, **Partnerships**, **Contact**, **Privacy**, **Legal**, **Terms**, **Cookies** | One global per page-level key, same shape as `SiteContent[key]` (`tradePage` holds the shared labels of the trade line template) | Page globals keep the 1:1 mapping trivial. If Coalliancex later wants free-form pages, move these to a block-based `Pages` collection. |
 
 ### Collections
 
@@ -169,4 +169,4 @@ Changes to `Inquiries` do not trigger revalidation.
 3. Implement `toSiteContent` and `payloadSource`; compare their output with `localSource` for every locale (a deep-equal test).
 4. Add `getFacts()` and replace the direct `facts.ts` imports listed in §1.
 5. Add the Inquiries adapter and the revalidation hooks.
-6. Switch `CONTENT_SOURCE=payload` in a preview deployment, have AUREX review it, then switch production.
+6. Switch `CONTENT_SOURCE=payload` in a preview deployment, have Coalliancex review it, then switch production.

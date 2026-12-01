@@ -2,11 +2,11 @@ import type { SiteContent } from "../types";
 
 const pl: SiteContent = {
   meta: {
-    siteName: "AUREX",
+    siteName: "Coalliancex",
     tagline: "Wartość w ruchu",
     signature: "Europejskie standardy. Globalny zasięg.",
     description:
-      "AUREX to międzynarodowa grupa handlowa, holdingowa i inwestycyjna o europejskich korzeniach, stworzona, by długofalowo łączyć rynki, partnerów i kapitał ponad granicami.",
+      "Coalliancex to międzynarodowa grupa handlowa, holdingowa i inwestycyjna o europejskich korzeniach, stworzona, by długofalowo łączyć rynki, partnerów i kapitał ponad granicami.",
     pages: {
       home: {
         title: "Wartość w ruchu",
@@ -14,7 +14,7 @@ const pl: SiteContent = {
           "Międzynarodowa grupa handlowa, holdingowa i inwestycyjna o europejskich korzeniach, zbudowana z myślą o długofalowym łączeniu rynków, partnerów i kapitału ponad granicami.",
       },
       about: {
-        title: "O grupie AUREX",
+        title: "O grupie Coalliancex",
         description:
           "Grupa o europejskich korzeniach i globalnym horyzoncie: handel międzynarodowy, działalność holdingowa i inwestycje w ramach jednej długoterminowej filozofii.",
       },
@@ -24,44 +24,44 @@ const pl: SiteContent = {
           "Handel międzynarodowy zorganizowany według europejskich standardów: żywność, produkty medyczne, komponenty elektroniczne oraz LARP i artykuły historyczne, od pozyskania towarów po dystrybucję.",
       },
       sustainability: {
-        title: "AUREX Green",
+        title: "Coalliancex Green",
         description:
-          "Zielona transformacja: strategiczny kierunek AUREX obejmujący zrównoważone materiały, czyste technologie, produkty oszczędzające zasoby i łańcuchy dostaw o mniejszym wpływie na środowisko.",
+          "Zielona transformacja: strategiczny kierunek Coalliancex obejmujący zrównoważone materiały, czyste technologie, produkty oszczędzające zasoby i łańcuchy dostaw o mniejszym wpływie na środowisko.",
       },
       portfolio: {
         title: "Portfel i inwestycje",
         description:
-          "Założenia inwestycyjne AUREX: cierpliwy kapitał, spójność strategiczna i priorytet ładu korporacyjnego w sześciu sektorach strategicznego zainteresowania.",
+          "Założenia inwestycyjne Coalliancex: cierpliwy kapitał, spójność strategiczna i priorytet ładu korporacyjnego w sześciu sektorach strategicznego zainteresowania.",
       },
       presence: {
         title: "Globalna obecność",
         description:
-          "Europa w centrum i strategiczne korytarze do regionu Zatoki Perskiej, Indii i Afryki. AUREX opiera się na korytarzach, a nie na pojedynczych rynkach.",
+          "Europa w centrum i strategiczne korytarze do regionu Zatoki Perskiej, Indii i Afryki. Coalliancex opiera się na korytarzach, a nie na pojedynczych rynkach.",
       },
       partnerships: {
         title: "Partnerstwa",
         description:
-          "Modele partnerstwa dla producentów, dystrybutorów, przedsiębiorstw, instytucji i współinwestorów, których standardy i horyzont odpowiadają standardom AUREX.",
+          "Modele partnerstwa dla producentów, dystrybutorów, przedsiębiorstw, instytucji i współinwestorów, których standardy i horyzont odpowiadają standardom Coalliancex.",
       },
       contact: {
         title: "Kontakt",
-        description: "Zapytania partnerskie, inwestycyjne, korporacyjne i ogólne kierowane do grupy AUREX.",
+        description: "Zapytania partnerskie, inwestycyjne, korporacyjne i ogólne kierowane do grupy Coalliancex.",
       },
       privacy: {
         title: "Polityka prywatności",
-        description: "Jak postępujemy z informacjami przekazanymi za pośrednictwem strony internetowej AUREX.",
+        description: "Jak postępujemy z informacjami przekazanymi za pośrednictwem strony internetowej Coalliancex.",
       },
       legal: {
         title: "Nota prawna",
-        description: "Operator strony internetowej AUREX oraz zasady publikacji jej treści.",
+        description: "Operator strony internetowej Coalliancex oraz zasady publikacji jej treści.",
       },
       terms: {
         title: "Warunki korzystania",
-        description: "Warunki korzystania ze strony internetowej AUREX.",
+        description: "Warunki korzystania ze strony internetowej Coalliancex.",
       },
       cookies: {
         title: "Polityka plików cookie",
-        description: "Pliki cookie ustawiane przez stronę AUREX i ich cel: jedno ustawienie języka, bez śledzenia.",
+        description: "Pliki cookie ustawiane przez stronę Coalliancex i ich cel: jedno ustawienie języka, bez śledzenia.",
       },
     },
   },
@@ -106,12 +106,12 @@ const pl: SiteContent = {
       title: "Handel międzynarodowy, holding i inwestycje z europejskimi korzeniami.",
       accent: ["ruchu."],
       intro:
-        "AUREX to grupa o europejskich korzeniach, stworzona, by łączyć rynki, partnerów i kapitał ponad granicami – według standardów instytucjonalnych i z myślą o długiej perspektywie.",
+        "Coalliancex to grupa o europejskich korzeniach, stworzona, by łączyć rynki, partnerów i kapitał ponad granicami – według standardów instytucjonalnych i z myślą o długiej perspektywie.",
       primaryCta: "Więcej o grupie",
-      secondaryCta: "Współpraca z AUREX",
+      secondaryCta: "Współpraca z Coalliancex",
       panelTitle: "Zapytania bezpośrednie",
       panelIntro:
-        "Każda rozmowa z AUREX zaczyna się od jasno określonego celu. Prosimy wybrać ścieżkę, która mu odpowiada.",
+        "Każda rozmowa z Coalliancex zaczyna się od jasno określonego celu. Prosimy wybrać ścieżkę, która mu odpowiada.",
       modes: { sea: "Morze", air: "Powietrze", land: "Ląd", connected: "Połączenie" },
       scroll: "Przewiń",
       pause: "Wstrzymaj wideo w tle",
@@ -120,7 +120,7 @@ const pl: SiteContent = {
     who: {
       eyebrow: "Kim jesteśmy",
       statement:
-        "AUREX to międzynarodowa grupa handlowa, holdingowa i inwestycyjna. Z europejskim rodowodem i standardami oraz globalną perspektywą grupa została zbudowana, by łączyć producentów, rynki i kapitał, a wartość mierzyć w dekadach, nie w transakcjach.",
+        "Coalliancex to międzynarodowa grupa handlowa, holdingowa i inwestycyjna. Z europejskim rodowodem i standardami oraz globalną perspektywą grupa została zbudowana, by łączyć producentów, rynki i kapitał, a wartość mierzyć w dekadach, nie w transakcjach.",
       pillars: [
         {
           title: "Handel",
@@ -179,14 +179,14 @@ const pl: SiteContent = {
       greenLabel: "Zrównoważone produkty i technologie",
     },
     green: {
-      eyebrow: "AUREX Green",
+      eyebrow: "Coalliancex Green",
       title: "Zielona transformacja",
-      subtitle: "AUREX Green: handel produktami i technologiami, które kształtują świat oszczędniej gospodarujący zasobami.",
+      subtitle: "Coalliancex Green: handel produktami i technologiami, które kształtują świat oszczędniej gospodarujący zasobami.",
       body: [
-        "AUREX rozszerza swoją działalność handlową i inwestycyjną o zrównoważone materiały, czyste technologie, produkty oszczędzające zasoby oraz łańcuchy dostaw o mniejszym wpływie na środowisko.",
+        "Coalliancex rozszerza swoją działalność handlową i inwestycyjną o zrównoważone materiały, czyste technologie, produkty oszczędzające zasoby oraz łańcuchy dostaw o mniejszym wpływie na środowisko.",
         "Od materiałów z recyklingu i zrównoważonych opakowań po infrastrukturę czystej energii i zieloną logistykę – łączymy pojawiające się możliwości z rynkami międzynarodowymi.",
       ],
-      primaryCta: "Więcej o AUREX Green",
+      primaryCta: "Więcej o Coalliancex Green",
       secondaryCta: "Współpraca z nami",
       stages: [
         "Energia słoneczna",
@@ -202,20 +202,20 @@ const pl: SiteContent = {
       tourPlay: "Odtwórz prezentację",
       pillarsEyebrow: "Filary działalności",
       explore: "Więcej",
-      flowLabel: "Model AUREX",
+      flowLabel: "Model Coalliancex",
       flow: ["Pozyskanie", "Handel", "Dystrybucja", "Inwestycje"],
       statement: "Handel na miarę zmieniającego się świata.",
       statementText:
-        "AUREX Green to wyraz naszej koncentracji na zrównoważonych produktach, technologiach i możliwościach, które mogą przepływać przez rynki globalne.",
+        "Coalliancex Green to wyraz naszej koncentracji na zrównoważonych produktach, technologiach i możliwościach, które mogą przepływać przez rynki globalne.",
       statementCta: "Porozmawiajmy o partnerstwie",
-      note: "AUREX Green to strategiczny obszar rozwoju działalności handlowej i inwestycyjnej.",
+      note: "Coalliancex Green to strategiczny obszar rozwoju działalności handlowej i inwestycyjnej.",
     },
     reach: {
       eyebrow: "Globalny zasięg",
       title: "Europa w centrum. Korytarze poza nią.",
       accent: ["centrum."],
       intro:
-        "Grupa AUREX opiera się na europejskich standardach i jest zorientowana na korytarze łączące Europę z Bliskim Wschodem, Indiami i Afryką.",
+        "Grupa Coalliancex opiera się na europejskich standardach i jest zorientowana na korytarze łączące Europę z Bliskim Wschodem, Indiami i Afryką.",
       footnote: "Rynki priorytetowe wskazują strategiczne ukierunkowanie. Nie oznaczają biur ani spółek zależnych.",
       link: "Więcej o globalnej obecności",
       legend: { focus: "Rynek priorytetowy", corridor: "Korytarz poglądowy" },
@@ -225,7 +225,7 @@ const pl: SiteContent = {
       title: "Cierpliwy kapitał o jasno określonym celu.",
       accent: ["celu."],
       intro:
-        "Założeniem AUREX jest inwestowanie z cierpliwością i przekonaniem, bez presji terminów typowej dla funduszy. Kapitał ma trafiać tam, gdzie wzmacnia platformę, i pozostawać zaangażowany tak długo, jak tworzy wartość.",
+        "Założeniem Coalliancex jest inwestowanie z cierpliwością i przekonaniem, bez presji terminów typowej dla funduszy. Kapitał ma trafiać tam, gdzie wzmacnia platformę, i pozostawać zaangażowany tak długo, jak tworzy wartość.",
       principles: [
         {
           title: "Długi horyzont",
@@ -244,14 +244,14 @@ const pl: SiteContent = {
       cta: "Zapytania inwestycyjne",
     },
     why: {
-      eyebrow: "Dlaczego AUREX",
-      title: "Na czym opiera się AUREX.",
+      eyebrow: "Dlaczego Coalliancex",
+      title: "Na czym opiera się Coalliancex.",
       accent: [],
       intro: "Cztery zobowiązania, które kształtują sposób, w jaki grupa handluje, zarządza aktywami i inwestuje, oraz to, czego mogą od niej oczekiwać partnerzy.",
       pillars: [
         {
           title: "Europejskie standardy",
-          text: "Europejskie normy zgodności regulacyjnej, dokumentacji i postępowania, które z założenia mają obowiązywać wszędzie tam, gdzie angażuje się AUREX.",
+          text: "Europejskie normy zgodności regulacyjnej, dokumentacji i postępowania, które z założenia mają obowiązywać wszędzie tam, gdzie angażuje się Coalliancex.",
         },
         {
           title: "Ład korporacyjny i przejrzystość",
@@ -272,7 +272,7 @@ const pl: SiteContent = {
       title: "Wzrost budowany w partnerstwie.",
       accent: ["partnerstwie."],
       intro:
-        "AUREX dąży do współpracy z producentami, dystrybutorami, przedsiębiorstwami, instytucjami i współinwestorami o standardach i horyzoncie zbieżnych z własnymi.",
+        "Coalliancex dąży do współpracy z producentami, dystrybutorami, przedsiębiorstwami, instytucjami i współinwestorami o standardach i horyzoncie zbieżnych z własnymi.",
       cta: "Więcej o partnerstwach",
     },
     leadership: {
@@ -280,7 +280,7 @@ const pl: SiteContent = {
       title: "Odpowiedzialny nadzór, wpisany w strukturę.",
       accent: ["nadzór,"],
       intro:
-        "Model kierowania AUREX zakłada długoterminowy mandat: jasny podział odpowiedzialności, udokumentowane decyzje i kulturę ładu korporacyjnego ugruntowaną przed osiągnięciem skali, a nie po nim.",
+        "Model kierowania Coalliancex zakłada długoterminowy mandat: jasny podział odpowiedzialności, udokumentowane decyzje i kulturę ładu korporacyjnego ugruntowaną przed osiągnięciem skali, a nie po nim.",
       principles: [
         "Jasne mandaty i odpowiedzialność",
         "Udokumentowane, weryfikowalne decyzje",
@@ -294,7 +294,7 @@ const pl: SiteContent = {
       title: "Rozpocznijmy rozmowę.",
       accent: ["rozmowę."],
       intro:
-        "Niezależnie od tego, czy reprezentują Państwo instytucję, przedsiębiorstwo, producenta czy inwestora, zapraszamy do przedstawienia celu kontaktu i rozpoczęcia rozmowy z AUREX.",
+        "Niezależnie od tego, czy reprezentują Państwo instytucję, przedsiębiorstwo, producenta czy inwestora, zapraszamy do przedstawienia celu kontaktu i rozpoczęcia rozmowy z Coalliancex.",
       direct: "Wolą Państwo e-mail?",
     },
   },
@@ -429,9 +429,9 @@ const pl: SiteContent = {
       title: "Handel żywnością, identyfikowalny.",
       accent: ["identyfikowalny."],
       intro:
-        "Grupa AUREX została stworzona, by łączyć regiony produkcji z rynkami konsumpcji – z dokumentacją, kontrolą jakości i ciągłością dostaw, jakich wymagają nabywcy instytucjonalni.",
+        "Grupa Coalliancex została stworzona, by łączyć regiony produkcji z rynkami konsumpcji – z dokumentacją, kontrolą jakości i ciągłością dostaw, jakich wymagają nabywcy instytucjonalni.",
       overview:
-        "W handlu żywnością liczy się przede wszystkim niezawodność: stała jakość, weryfikowalne pochodzenie i pewna logistyka. AUREX traktuje żywność jako długoterminowy obszar handlowy i dąży do partnerstw ze sprawdzonymi producentami oraz uznanymi dystrybutorami na rynkach priorytetowych.",
+        "W handlu żywnością liczy się przede wszystkim niezawodność: stała jakość, weryfikowalne pochodzenie i pewna logistyka. Coalliancex traktuje żywność jako długoterminowy obszar handlowy i dąży do partnerstw ze sprawdzonymi producentami oraz uznanymi dystrybutorami na rynkach priorytetowych.",
       categories: [
         {
           title: "Podstawowe artykuły spożywcze",
@@ -538,9 +538,9 @@ const pl: SiteContent = {
       title: "Medycyna: zgodność przede wszystkim.",
       accent: ["zgodność"],
       intro:
-        "Produkty i sprzęt medyczny wymagają udokumentowanej jakości, zgodności z wymogami regulacyjnymi i pełnej identyfikowalności. AUREX podchodzi do tego sektora z wymaganą przez niego starannością.",
+        "Produkty i sprzęt medyczny wymagają udokumentowanej jakości, zgodności z wymogami regulacyjnymi i pełnej identyfikowalności. Coalliancex podchodzi do tego sektora z wymaganą przez niego starannością.",
       overview:
-        "Łańcuchy dostaw w ochronie zdrowia nie tolerują niepewności. Podejście AUREX do handlu produktami medycznymi wyznaczają staranna weryfikacja regulacyjna, sprawdzeni producenci i identyfikowalny przepływ towarów, a także wymóg, by partnerzy posiadali odpowiednie zezwolenia na każdym rynku.",
+        "Łańcuchy dostaw w ochronie zdrowia nie tolerują niepewności. Podejście Coalliancex do handlu produktami medycznymi wyznaczają staranna weryfikacja regulacyjna, sprawdzeni producenci i identyfikowalny przepływ towarów, a także wymóg, by partnerzy posiadali odpowiednie zezwolenia na każdym rynku.",
       categories: [
         {
           title: "Materiały medyczne jednorazowego użytku",
@@ -653,9 +653,9 @@ const pl: SiteContent = {
       title: "Komponenty na potrzeby przemysłu.",
       accent: ["przemysłu."],
       intro:
-        "Grupa AUREX powstała, by łączyć sprawdzonych dostawców komponentów i części elektronicznych z producentami i odbiorcami przemysłowymi – z weryfikacją autentyczności i dokumentacją, jakich wymaga ten sektor.",
+        "Grupa Coalliancex powstała, by łączyć sprawdzonych dostawców komponentów i części elektronicznych z producentami i odbiorcami przemysłowymi – z weryfikacją autentyczności i dokumentacją, jakich wymaga ten sektor.",
       overview:
-        "W komponentach elektronicznych pochodzenie jest wszystkim. Podejście AUREX koncentruje się na kwalifikacji dostawców, kontroli autentyczności i udokumentowanej historii obrotu, tak aby odbiorcy przemysłowi mogli zaopatrywać się z pełnym zaufaniem.",
+        "W komponentach elektronicznych pochodzenie jest wszystkim. Podejście Coalliancex koncentruje się na kwalifikacji dostawców, kontroli autentyczności i udokumentowanej historii obrotu, tak aby odbiorcy przemysłowi mogli zaopatrywać się z pełnym zaufaniem.",
       categories: [
         {
           title: "Półprzewodniki i układy scalone",
@@ -768,7 +768,7 @@ const pl: SiteContent = {
       intro:
         "Kostiumy, zbroje, rekwizyty i repliki historyczne dla gier fabularnych na żywo (LARP), rekonstrukcji historycznych i teatru: obszar łączący wykwalifikowanych wytwórców ze specjalistycznymi sprzedawcami, organizatorami wydarzeń i produkcjami scenicznymi.",
       overview:
-        "LARP, rekonstrukcje i teatr wymagają wyrobów, które wyglądają autentycznie, są trwałe i bezpieczne w noszeniu. AUREX podchodzi do tego specjalistycznego rynku tak jak do każdego obszaru handlowego: ze sprawdzonymi wytwórcami, jasnymi specyfikacjami i niezawodną logistyką.",
+        "LARP, rekonstrukcje i teatr wymagają wyrobów, które wyglądają autentycznie, są trwałe i bezpieczne w noszeniu. Coalliancex podchodzi do tego specjalistycznego rynku tak jak do każdego obszaru handlowego: ze sprawdzonymi wytwórcami, jasnymi specyfikacjami i niezawodną logistyką.",
       categories: [
         {
           title: "Zbroje kolcze",
@@ -926,13 +926,13 @@ const pl: SiteContent = {
     flowEyebrow: "Od źródła do rynku",
     flowTitle: "Jak przemieszczają się towary.",
     approachEyebrow: "Podejście",
-    approachTitle: "Jak AUREX podchodzi do tego obszaru.",
+    approachTitle: "Jak Coalliancex podchodzi do tego obszaru.",
     standardsEyebrow: "Normy i ramy prawne",
     standardsTitle: "Przepisy, którym podlega ten handel.",
     standardsNote:
-      "Ramy odniesienia, które AUREX uwzględnia przy weryfikacji partnerów i produktów. Wymogi różnią się w zależności od produktu i rynku docelowego. Nie stanowi to oświadczenia o posiadaniu certyfikacji.",
+      "Ramy odniesienia, które Coalliancex uwzględnia przy weryfikacji partnerów i produktów. Wymogi różnią się w zależności od produktu i rynku docelowego. Nie stanowi to oświadczenia o posiadaniu certyfikacji.",
     counterpartsEyebrow: "Kontrahenci",
-    counterpartsTitle: "Z kim AUREX dąży do współpracy.",
+    counterpartsTitle: "Z kim Coalliancex dąży do współpracy.",
     counterpartsCta: "Propozycja partnerstwa",
     corridorsEyebrow: "Rynki priorytetowe",
     otherEyebrow: "Pozostałe obszary handlowe",
@@ -944,7 +944,7 @@ const pl: SiteContent = {
       name: "Zielone materiały",
       summary: "Materiały z recyklingu, z obiegu zamkniętego i biopochodne, wchodzące na nowe rynki.",
       detail:
-        "Metale, polimery i włókna z recyklingu, surowce z obiegu zamkniętego oraz biopochodne zamienniki stają się powszechnymi materiałami przemysłowymi. AUREX szuka możliwości, by kierować je od wytwórców do producentów, którzy ich potrzebują.",
+        "Metale, polimery i włókna z recyklingu, surowce z obiegu zamkniętego oraz biopochodne zamienniki stają się powszechnymi materiałami przemysłowymi. Coalliancex szuka możliwości, by kierować je od wytwórców do producentów, którzy ich potrzebują.",
       focus: ["Materiały z recyklingu", "Surowce z obiegu zamkniętego", "Zamienniki biopochodne"],
     },
     energy: {
@@ -952,7 +952,7 @@ const pl: SiteContent = {
       summary:
         "Energia słoneczna, magazynowanie energii, infrastruktura dla elektromobilności i technologie poprawiające efektywność energetyczną.",
       detail:
-        "Transformacja energetyczna to w swej istocie handel urządzeniami i komponentami. Zainteresowanie AUREX obejmuje urządzenia do wytwarzania i magazynowania energii słonecznej, infrastrukturę ładowania pojazdów elektrycznych oraz technologie poprawiające efektywność energetyczną.",
+        "Transformacja energetyczna to w swej istocie handel urządzeniami i komponentami. Zainteresowanie Coalliancex obejmuje urządzenia do wytwarzania i magazynowania energii słonecznej, infrastrukturę ładowania pojazdów elektrycznych oraz technologie poprawiające efektywność energetyczną.",
       focus: ["Energia słoneczna i magazynowanie", "Infrastruktura dla elektromobilności", "Efektywność energetyczna"],
     },
     commerce: {
@@ -968,20 +968,20 @@ const pl: SiteContent = {
       summary:
         "Bardziej efektywny transport, zoptymalizowane łańcuchy dostaw i dystrybucja o mniejszym wpływie na środowisko.",
       detail:
-        "Sposób przemieszczania towarów ma równie duże znaczenie jak same towary. AUREX wnosi swoją perspektywę logistyczną do bardziej efektywnego transportu, lepiej zaplanowanych łańcuchów dostaw i dystrybucji o mniejszym wpływie na środowisko.",
+        "Sposób przemieszczania towarów ma równie duże znaczenie jak same towary. Coalliancex wnosi swoją perspektywę logistyczną do bardziej efektywnego transportu, lepiej zaplanowanych łańcuchów dostaw i dystrybucji o mniejszym wpływie na środowisko.",
       focus: ["Efektywny transport", "Zoptymalizowane łańcuchy dostaw", "Dystrybucja o mniejszym wpływie na środowisko"],
     },
   },
 
   sustainability: {
     hero: {
-      eyebrow: "AUREX Green",
+      eyebrow: "Coalliancex Green",
       title: "Zielona transformacja",
       accent: ["Zielona"],
-      intro: "AUREX Green: handel produktami i technologiami, które kształtują świat oszczędniej gospodarujący zasobami.",
+      intro: "Coalliancex Green: handel produktami i technologiami, które kształtują świat oszczędniej gospodarujący zasobami.",
     },
     intro: {
-      eyebrow: "AUREX Green",
+      eyebrow: "Coalliancex Green",
       title: "Zrównoważony rozwój w realnym handlu.",
       accent: ["realnym"],
     },
@@ -992,14 +992,14 @@ const pl: SiteContent = {
     },
     pillars: {
       eyebrow: "Filary działalności",
-      title: "Cztery filary AUREX Green.",
+      title: "Cztery filary Coalliancex Green.",
       accent: ["filary"],
     },
     flow: {
-      eyebrow: "Model AUREX",
+      eyebrow: "Model Coalliancex",
       title: "Pozyskanie. Handel. Dystrybucja. Inwestycje.",
       accent: ["Inwestycje."],
-      intro: "AUREX Green opiera się na tym samym modelu co cała grupa: handlowym i holdingowym, a nie doradczym.",
+      intro: "Coalliancex Green opiera się na tym samym modelu co cała grupa: handlowym i holdingowym, a nie doradczym.",
       steps: [
         { title: "Pozyskanie", text: "Identyfikowanie wiarygodnych producentów zrównoważonych produktów i technologii." },
         {
@@ -1033,32 +1033,32 @@ const pl: SiteContent = {
         },
       ],
     },
-    note: "AUREX Green to strategiczny obszar rozwoju działalności handlowej i inwestycyjnej. Opisane kategorie to obszary priorytetowe i nie każda z nich stanowi ugruntowaną działalność AUREX.",
+    note: "Coalliancex Green to strategiczny obszar rozwoju działalności handlowej i inwestycyjnej. Opisane kategorie to obszary priorytetowe i nie każda z nich stanowi ugruntowaną działalność Coalliancex.",
   },
 
   about: {
     hero: {
-      eyebrow: "O grupie AUREX",
+      eyebrow: "O grupie Coalliancex",
       title: "Korzenie w Europie, globalny horyzont.",
       accent: ["globalny"],
       intro:
-        "AUREX łączy handel międzynarodowy, działalność holdingową i inwestycje w ramach jednej filozofii: wartość tworzy się, starannie przenosząc ją ponad granicami i utrzymując w długiej perspektywie.",
+        "Coalliancex łączy handel międzynarodowy, działalność holdingową i inwestycje w ramach jednej filozofii: wartość tworzy się, starannie przenosząc ją ponad granicami i utrzymując w długiej perspektywie.",
     },
     statement:
-      "Nazwa AUREX przywołuje łacińskie aurum, czyli złoto, trwałą miarę wartości, oraz wymianę (ang. exchange): przepływ tej wartości między rynkami i ponad granicami.",
+      "Nazwa Coalliancex łączy przedrostek co- (współ-), sojusz (ang. alliance) i x wymiany (ang. exchange): partnerów, którzy działają wspólnie, oraz przepływ wartości między rynkami i ponad granicami.",
     story: {
       eyebrow: "Nasza historia",
       title: "Wartość przenoszona w przyszłość.",
       accent: ["przyszłość."],
       paragraphs: [
-        "AUREX to z założenia grupa międzynarodowa, a nie przedsiębiorstwo działające na jednym rynku: struktura zaprojektowana z myślą o handlu, posiadaniu udziałów i inwestowaniu w korytarzach łączących Europę z Bliskim Wschodem, Indiami i Afryką.",
-        "Perspektywa AUREX jest europejska: w tym, jak grupa ma być zarządzana, jak ma dokumentować swoje decyzje i traktować partnerów. Jej horyzont jest globalny, a miarą sukcesu jest długoterminowa wartość, nie krótkoterminowy wolumen.",
+        "Coalliancex to z założenia grupa międzynarodowa, a nie przedsiębiorstwo działające na jednym rynku: struktura zaprojektowana z myślą o handlu, posiadaniu udziałów i inwestowaniu w korytarzach łączących Europę z Bliskim Wschodem, Indiami i Afryką.",
+        "Perspektywa Coalliancex jest europejska: w tym, jak grupa ma być zarządzana, jak ma dokumentować swoje decyzje i traktować partnerów. Jej horyzont jest globalny, a miarą sukcesu jest długoterminowa wartość, nie krótkoterminowy wolumen.",
         "W efekcie powstała grupa stworzona z myślą o partnerach instytucjonalnych i korporacyjnych: zdyscyplinowana w działaniu, rozważna w rozwoju i zbudowana na dekady, nie na transakcje.",
       ],
     },
     principles: {
       eyebrow: "Zasady",
-      title: "Co definiuje AUREX.",
+      title: "Co definiuje Coalliancex.",
       accent: ["definiuje"],
       items: [
         { title: "Odporność", text: "Przedkładamy struktury trwałe nad te, które jedynie szybko się poruszają." },
@@ -1077,15 +1077,15 @@ const pl: SiteContent = {
       eyebrow: "Struktura grupy",
       title: "Jedna grupa, cztery obszary.",
       accent: ["cztery"],
-      intro: "Grupa AUREX jest zorganizowana wokół komplementarnych obszarów działalności, objętych jedną filozofią holdingową.",
-      groupLabel: "Grupa AUREX",
+      intro: "Grupa Coalliancex jest zorganizowana wokół komplementarnych obszarów działalności, objętych jedną filozofią holdingową.",
+      groupLabel: "Grupa Coalliancex",
       groupText: "Holding, ład korporacyjny i alokacja kapitału",
     },
     governance: {
       eyebrow: "Ład korporacyjny",
       title: "Najpierw struktura, potem skala.",
       accent: ["skala."],
-      intro: "Zasady, na których zbudowano AUREX w zakresie angażowania kapitału, prowadzenia handlu i współpracy z partnerami.",
+      intro: "Zasady, na których zbudowano Coalliancex w zakresie angażowania kapitału, prowadzenia handlu i współpracy z partnerami.",
       items: [
         {
           title: "Jasne mandaty",
@@ -1117,10 +1117,10 @@ const pl: SiteContent = {
       title: "Handel zagraniczny, uporządkowany.",
       accent: ["uporządkowany."],
       intro:
-        "Grupa AUREX została zbudowana, by pozyskiwać, transportować i dystrybuować towary ponad granicami oraz łączyć sprawdzonych producentów z popytem na rynkach priorytetowych – według europejskich standardów dokumentacji, zgodności z przepisami i weryfikacji kontrahentów.",
+        "Grupa Coalliancex została zbudowana, by pozyskiwać, transportować i dystrybuować towary ponad granicami oraz łączyć sprawdzonych producentów z popytem na rynkach priorytetowych – według europejskich standardów dokumentacji, zgodności z przepisami i weryfikacji kontrahentów.",
     },
     core: {
-      eyebrow: "Jak AUREX prowadzi handel",
+      eyebrow: "Jak Coalliancex prowadzi handel",
       title: "Od pozyskania towarów po dystrybucję.",
       accent: ["dystrybucję."],
     },
@@ -1133,7 +1133,7 @@ const pl: SiteContent = {
       note: "Obszary handlowe to kierunki strategiczne w fazie rozwoju. Konkretne działania będą prezentowane w miarę ich formalizowania.",
     },
     connection: {
-      eyebrow: "Model AUREX",
+      eyebrow: "Model Coalliancex",
       title: "Pozyskanie. Handel. Dystrybucja. Inwestycje.",
       accent: ["Inwestycje."],
       steps: [
@@ -1153,11 +1153,11 @@ const pl: SiteContent = {
       ],
     },
     green: {
-      eyebrow: "AUREX Green",
+      eyebrow: "Coalliancex Green",
       title: "Zrównoważone produkty i technologie.",
       accent: ["Zrównoważone"],
       text: "Materiały z recyklingu i biopochodne, urządzenia dla czystej energetyki, zrównoważone opakowania i zielona logistyka: handlowy wymiar zielonej transformacji.",
-      link: "Więcej o AUREX Green",
+      link: "Więcej o Coalliancex Green",
     },
     cta: {
       eyebrow: "Zapytania handlowe",
@@ -1173,7 +1173,7 @@ const pl: SiteContent = {
       title: "Cierpliwy kapitał, z przekonaniem.",
       accent: ["przekonaniem."],
       intro:
-        "Założeniem AUREX jest inwestowanie z cierpliwością i przekonaniem, bez presji terminów typowej dla funduszy, oraz współpraca z partnerami i kadrą zarządzającą, by budować, a nie jedynie alokować kapitał.",
+        "Założeniem Coalliancex jest inwestowanie z cierpliwością i przekonaniem, bez presji terminów typowej dla funduszy, oraz współpraca z partnerami i kadrą zarządzającą, by budować, a nie jedynie alokować kapitał.",
     },
     approach: {
       eyebrow: "Podejście inwestycyjne",
@@ -1187,7 +1187,7 @@ const pl: SiteContent = {
         },
         {
           title: "Partnerstwo",
-          text: "Pomyślane jako współpraca z kadrą zarządzającą i współinwestorami, w której AUREX wnosi strukturę i ład korporacyjny.",
+          text: "Pomyślane jako współpraca z kadrą zarządzającą i współinwestorami, w której Coalliancex wnosi strukturę i ład korporacyjny.",
         },
         { title: "Dyscyplina", text: "Wnikliwe badanie due diligence, jasne tezy inwestycyjne i udokumentowany proces decyzyjny." },
       ],
@@ -1197,7 +1197,7 @@ const pl: SiteContent = {
       title: "Kryteria inwestycyjne.",
       accent: ["Kryteria"],
       items: [
-        "Wyraźne dopasowanie strategiczne do obszarów działalności lub sektorów zainteresowania AUREX",
+        "Wyraźne dopasowanie strategiczne do obszarów działalności lub sektorów zainteresowania Coalliancex",
         "Kadra zarządzająca i partnerzy zorientowani długoterminowo",
         "Solidny ład korporacyjny lub gotowość do jego zbudowania",
         "Odporny popyt i trudna do podważenia pozycja rynkowa",
@@ -1214,7 +1214,7 @@ const pl: SiteContent = {
       eyebrow: "Udziały",
       title: "Informacje o portfelu.",
       accent: ["Informacje"],
-      intro: "AUREX publikuje informacje o udziałach, gdy zostaną one sformalizowane i dopuszczone do ujawnienia.",
+      intro: "Coalliancex publikuje informacje o udziałach, gdy zostaną one sformalizowane i dopuszczone do ujawnienia.",
       empty: "Obecnie żadne udziały nie są publicznie ujawnione. Rejestr będzie aktualizowany w miarę formalizowania inwestycji.",
     },
     cta: {
@@ -1232,14 +1232,14 @@ const pl: SiteContent = {
       title: "Korytarze, nie pojedyncze rynki.",
       accent: ["Korytarze,"],
       intro:
-        "AUREX postrzega świat przez pryzmat korytarzy łączących Europę z Bliskim Wschodem, Indiami i Afryką, w których spotykają się handel, kapitał i długoterminowe możliwości.",
+        "Coalliancex postrzega świat przez pryzmat korytarzy łączących Europę z Bliskim Wschodem, Indiami i Afryką, w których spotykają się handel, kapitał i długoterminowe możliwości.",
     },
     map: {
       eyebrow: "Rynki priorytetowe",
       title: "Europa w centrum.",
       accent: ["centrum."],
       intro:
-        "Pięć rynków priorytetowych, połączonych strategicznymi korytarzami, wyznacza obszary, na których AUREX koncentruje swoją uwagę.",
+        "Pięć rynków priorytetowych, połączonych strategicznymi korytarzami, wyznacza obszary, na których Coalliancex koncentruje swoją uwagę.",
       footnote:
         "Rynki priorytetowe wskazują strategiczne ukierunkowanie. Nie oznaczają biur, spółek zależnych ani zarejestrowanej działalności.",
     },
@@ -1279,7 +1279,7 @@ const pl: SiteContent = {
   leadership: {
     approach: {
       eyebrow: "Podejście do przywództwa",
-      title: "Jak kierowana jest grupa AUREX.",
+      title: "Jak kierowana jest grupa Coalliancex.",
       accent: ["kierowana"],
       items: [
         {
@@ -1298,14 +1298,14 @@ const pl: SiteContent = {
     },
     profiles: {
       eyebrow: "Zespół kierowniczy",
-      title: "Ludzie stojący za AUREX.",
+      title: "Ludzie stojący za Coalliancex.",
       accent: ["Ludzie"],
       empty: "Profile kierownictwa zostaną opublikowane w tym miejscu.",
     },
     cta: {
       eyebrow: "Zapytania korporacyjne",
-      title: "Dialog z AUREX.",
-      accent: ["AUREX."],
+      title: "Dialog z Coalliancex.",
+      accent: ["Coalliancex."],
       primary: "Zapytanie korporacyjne",
     },
   },
@@ -1316,15 +1316,15 @@ const pl: SiteContent = {
       title: "Wzrost przez partnerstwo.",
       accent: ["partnerstwie."],
       intro:
-        "AUREX dąży do rozwoju wspólnie z partnerami o standardach i horyzoncie zbieżnych z własnymi: producentami, dystrybutorami, przedsiębiorstwami, instytucjami i współinwestorami.",
+        "Coalliancex dąży do rozwoju wspólnie z partnerami o standardach i horyzoncie zbieżnych z własnymi: producentami, dystrybutorami, przedsiębiorstwami, instytucjami i współinwestorami.",
     },
     models: {
       eyebrow: "Modele partnerstwa",
-      title: "Cztery formy współpracy z AUREX.",
+      title: "Cztery formy współpracy z Coalliancex.",
       accent: ["współpracy"],
     },
     offer: {
-      eyebrow: "Co wnosi AUREX",
+      eyebrow: "Co wnosi Coalliancex",
       title: "Partner o jasnej strukturze.",
       accent: ["strukturze."],
       items: [
@@ -1389,7 +1389,7 @@ const pl: SiteContent = {
       title: "Rozpocznijmy rozmowę.",
       accent: ["rozmowę."],
       intro:
-        "Prosimy wybrać rodzaj zapytania i przedstawić jego cel, aby rozpocząć rozmowę z AUREX.",
+        "Prosimy wybrać rodzaj zapytania i przedstawić jego cel, aby rozpocząć rozmowę z Coalliancex.",
     },
     routes: {
       eyebrow: "Rodzaje zapytań",
@@ -1416,7 +1416,7 @@ const pl: SiteContent = {
       {
         title: "Zakres",
         paragraphs: [
-          "Niniejsza polityka dotyczy informacji przekazywanych za pośrednictwem strony internetowej AUREX, w tym formularzy zapytań.",
+          "Niniejsza polityka dotyczy informacji przekazywanych za pośrednictwem strony internetowej Coalliancex, w tym formularzy zapytań.",
         ],
       },
       {
@@ -1462,14 +1462,14 @@ const pl: SiteContent = {
       {
         title: "Operator strony",
         paragraphs: [
-          "Niniejszą stronę publikuje AUREX. Dane rejestrowe podmiotu prowadzącego stronę podano poniżej. Dane, których jeszcze nie podano, zostaną opublikowane na tej stronie.",
+          "Niniejszą stronę publikuje Coalliancex. Dane rejestrowe podmiotu prowadzącego stronę podano poniżej. Dane, których jeszcze nie podano, zostaną opublikowane na tej stronie.",
         ],
         slot: "operator",
       },
       {
         title: "Cel strony",
         paragraphs: [
-          "Strona prezentuje grupę AUREX, jej podejście oraz obszary strategicznego zainteresowania. Ma wyłącznie charakter informacyjny.",
+          "Strona prezentuje grupę Coalliancex, jej podejście oraz obszary strategicznego zainteresowania. Ma wyłącznie charakter informacyjny.",
           "Opisane na stronie sektory, rynki i korytarze handlowe są obszarami zainteresowania. Nie stanowią informacji o bieżącej działalności, biurach, spółkach zależnych ani wynikach.",
         ],
       },
@@ -1482,19 +1482,19 @@ const pl: SiteContent = {
       {
         title: "Rzetelność informacji",
         paragraphs: [
-          "Treści są przygotowywane starannie i okresowo weryfikowane, jednak AUREX nie gwarantuje, że są kompletne, dokładne lub aktualne. Informacje o zamierzeniach i obszarach zainteresowania mają charakter prognostyczny i mogą ulec zmianie bez uprzedzenia.",
+          "Treści są przygotowywane starannie i okresowo weryfikowane, jednak Coalliancex nie gwarantuje, że są kompletne, dokładne lub aktualne. Informacje o zamierzeniach i obszarach zainteresowania mają charakter prognostyczny i mogą ulec zmianie bez uprzedzenia.",
         ],
       },
       {
         title: "Linki zewnętrzne",
         paragraphs: [
-          "Strona może zawierać linki do stron osób trzecich. AUREX nie ma wpływu na ich treść i nie ponosi za nią odpowiedzialności. Umieszczenie linku nie oznacza rekomendacji.",
+          "Strona może zawierać linki do stron osób trzecich. Coalliancex nie ma wpływu na ich treść i nie ponosi za nią odpowiedzialności. Umieszczenie linku nie oznacza rekomendacji.",
         ],
       },
       {
         title: "Własność intelektualna",
         paragraphs: [
-          "Nazwa i oznaczenia AUREX, a także teksty, grafiki, układ i kod tej strony są chronione prawem własności intelektualnej. Wykorzystanie wykraczające poza osobiste, niekomercyjne przeglądanie wymaga uprzedniej pisemnej zgody.",
+          "Nazwa i oznaczenia Coalliancex, a także teksty, grafiki, układ i kod tej strony są chronione prawem własności intelektualnej. Wykorzystanie wykraczające poza osobiste, niekomercyjne przeglądanie wymaga uprzedniej pisemnej zgody.",
         ],
       },
       {
@@ -1543,25 +1543,25 @@ const pl: SiteContent = {
       {
         title: "Zapytania",
         paragraphs: [
-          "Przesłanie zapytania nie zobowiązuje AUREX do udzielenia odpowiedzi, podjęcia rozmów ani zachowania poufności zapytania w zakresie wykraczającym poza opisany w polityce prywatności. Prosimy nie zamieszczać w pierwszej wiadomości informacji poufnych ani wrażliwych handlowo.",
+          "Przesłanie zapytania nie zobowiązuje Coalliancex do udzielenia odpowiedzi, podjęcia rozmów ani zachowania poufności zapytania w zakresie wykraczającym poza opisany w polityce prywatności. Prosimy nie zamieszczać w pierwszej wiadomości informacji poufnych ani wrażliwych handlowo.",
         ],
       },
       {
         title: "Własność intelektualna",
         paragraphs: [
-          "Wszystkie treści na tej stronie, w tym nazwa i oznaczenia AUREX, teksty, obrazy, grafiki i kod, należą do AUREX lub jej licencjodawców. Nie udziela się żadnej licencji poza prawem do przeglądania strony zgodnie z jej przeznaczeniem.",
+          "Wszystkie treści na tej stronie, w tym nazwa i oznaczenia Coalliancex, teksty, obrazy, grafiki i kod, należą do Coalliancex lub jej licencjodawców. Nie udziela się żadnej licencji poza prawem do przeglądania strony zgodnie z jej przeznaczeniem.",
         ],
       },
       {
         title: "Dostępność",
         paragraphs: [
-          "Strona jest udostępniana w stanie, w jakim się znajduje, i w miarę dostępności. AUREX może w każdej chwili, bez uprzedzenia, zmienić, zawiesić lub wycofać dowolną jej część.",
+          "Strona jest udostępniana w stanie, w jakim się znajduje, i w miarę dostępności. Coalliancex może w każdej chwili, bez uprzedzenia, zmienić, zawiesić lub wycofać dowolną jej część.",
         ],
       },
       {
         title: "Ograniczenie odpowiedzialności",
         paragraphs: [
-          "W najszerszym zakresie dopuszczalnym przez prawo AUREX nie ponosi odpowiedzialności za szkody wynikające z korzystania ze strony lub jej treści albo z polegania na nich. Żadne z postanowień niniejszych warunków nie ogranicza odpowiedzialności, której zgodnie z obowiązującym prawem ograniczyć nie można.",
+          "W najszerszym zakresie dopuszczalnym przez prawo Coalliancex nie ponosi odpowiedzialności za szkody wynikające z korzystania ze strony lub jej treści albo z polegania na nich. Żadne z postanowień niniejszych warunków nie ogranicza odpowiedzialności, której zgodnie z obowiązującym prawem ograniczyć nie można.",
         ],
       },
       {
@@ -1662,14 +1662,14 @@ const pl: SiteContent = {
       messagePlaceholder:
         "Prosimy krótko opisać organizację, cel kontaktu oraz kwestie, które chcieliby Państwo omówić.",
       consent:
-        "Wyrażam zgodę na wykorzystanie przez AUREX podanych danych w celu udzielenia odpowiedzi na moje zapytanie, na zasadach opisanych w",
+        "Wyrażam zgodę na wykorzystanie przez Coalliancex podanych danych w celu udzielenia odpowiedzi na moje zapytanie, na zasadach opisanych w",
       privacyLink: "polityce prywatności",
       optional: "Opcjonalnie",
     },
     submit: "Wyślij zapytanie",
     submitting: "Wysyłanie…",
     success: {
-      title: "Dziękujemy za kontakt z AUREX.",
+      title: "Dziękujemy za kontakt z Coalliancex.",
       text: "Otrzymaliśmy zapytanie i skontaktujemy się z Państwem.",
       again: "Wyślij kolejne zapytanie",
     },

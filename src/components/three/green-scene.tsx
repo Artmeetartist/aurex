@@ -562,7 +562,7 @@ function Scene({
 }
 
 /**
- * AUREX Green — a real-time maquette of the sustainable commerce ecosystem:
+ * Coalliancex Green — a real-time maquette of the sustainable commerce ecosystem:
  * solar → clean technology → recycled materials → packaging → e-mobility →
  * green logistics → global distribution, joined by one road and rail spine.
  */

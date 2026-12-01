@@ -95,7 +95,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
           )}
         />
         <div className="container-x relative flex h-[var(--header-h)] items-center justify-between gap-6">
-          <Link href={href(locale, "home")} aria-label="AUREX" className="relative z-10 shrink-0 text-ivory">
+          <Link href={href(locale, "home")} aria-label="Coalliancex" className="relative z-10 shrink-0 text-ivory">
             <Logo />
           </Link>
 

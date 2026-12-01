@@ -3,8 +3,8 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { SiteContent } from "@/content/types";
 
-/** Why AUREX: the heading and a picture of the corridors beside four commitments. */
-export function WhyAurex({ content }: { content: SiteContent }) {
+/** Why Coalliancex: the heading and a picture of the corridors beside four commitments. */
+export function WhyCoalliancex({ content }: { content: SiteContent }) {
   const copy = content.home.why;
 
   return (

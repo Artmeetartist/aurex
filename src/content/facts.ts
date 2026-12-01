@@ -1,15 +1,15 @@
 /**
- * Locale-independent facts about AUREX.
+ * Locale-independent facts about Coalliancex.
  *
  * RULE: only confirmed information belongs here. Anything not yet supplied by
- * AUREX stays `null` or an empty list, and the UI renders a neutral state
+ * Coalliancex stays `null` or an empty list, and the UI renders a neutral state
  * instead of placeholder data. See docs/SOURCE_OF_TRUTH.md.
  */
 
 import type { DivisionId, MarketId, PartnerModelId, SectorId } from "./types";
 
 export const company = {
-  brand: "AUREX",
+  brand: "Coalliancex",
   /** Registered legal name — to be supplied. */
   legalName: null as string | null,
   /** Registered office address — to be supplied. */
@@ -74,7 +74,7 @@ export type Leader = {
   portrait?: string;
 };
 
-/** Leadership profiles — publish only once confirmed by AUREX. */
+/** Leadership profiles — publish only once confirmed by Coalliancex. */
 export const leaders: Leader[] = [];
 
 export type Holding = {

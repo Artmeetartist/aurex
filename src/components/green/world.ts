@@ -1,5 +1,5 @@
 /**
- * AUREX Green — procedural "architectural maquette" of the sustainable
+ * Coalliancex Green — procedural "architectural maquette" of the sustainable
  * commerce ecosystem. Everything is generated here (no external assets) and
  * batched into a handful of InstancedMeshes, so the full panorama renders in
  * roughly twenty draw calls.
@@ -860,7 +860,7 @@ function withEdges(mat: THREE.MeshStandardMaterial, strength = 0.3) {
         diffuseColor.rgb *= 1.0 - edgeLine * ${strength.toFixed(2)};`,
       );
   };
-  mat.customProgramCacheKey = () => `aurex-edges-${strength}`;
+  mat.customProgramCacheKey = () => `cx-edges-${strength}`;
   return mat;
 }
 

@@ -10,7 +10,7 @@ import { Partnerships } from "@/components/home/partnerships";
 import { TradeLines } from "@/components/home/trade-lines";
 import { ValueInMotion } from "@/components/home/value-in-motion";
 import { WhoWeAre } from "@/components/home/who-we-are";
-import { WhyAurex } from "@/components/home/why-aurex";
+import { WhyCoalliancex } from "@/components/home/why-coalliancex";
 import { getContent } from "@/content/repository";
 import { isLocale } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo";
@@ -42,7 +42,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         link={{ label: reach.link, route: "presence" }}
       />
       <Capital locale={locale} content={content} />
-      <WhyAurex content={content} />
+      <WhyCoalliancex content={content} />
       <Partnerships locale={locale} content={content} />
       <LeadershipTeaser locale={locale} content={content} />
       <HomeContact locale={locale} content={content} />

@@ -10,7 +10,7 @@ import { loadPage, metadataFor } from "@/lib/page";
 export const generateMetadata = metadataFor("sustainability");
 
 /**
- * AUREX Green: the group's strategic trading and investment vertical for
+ * Coalliancex Green: the group's strategic trading and investment vertical for
  * sustainable products, technologies and materials. Presented as an area of
  * development within a trading and holding house — no impact figures,
  * certifications or projects are claimed.

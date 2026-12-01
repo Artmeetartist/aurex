@@ -90,7 +90,7 @@ export function TradeMenu({ data, active }: { data: TradeMenuData; active: boole
         hidden={!open}
         className="absolute left-1/2 top-[calc(100%+0.75rem)] w-[min(52rem,calc(100vw-3rem))] -translate-x-1/2"
       >
-        <div className="grid grid-cols-12 gap-2 rounded-lg bg-ink-850 p-2.5 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)] motion-safe:animate-[aurex-menu-in_0.4s_var(--ease-out-expo)]">
+        <div className="grid grid-cols-12 gap-2 rounded-lg bg-ink-850 p-2.5 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)] motion-safe:animate-[cx-menu-in_0.4s_var(--ease-out-expo)]">
           <ul className="col-span-8 grid grid-cols-2 gap-1.5">
             {data.items.map((item) => {
               const Icon = tradeIcons[item.id];

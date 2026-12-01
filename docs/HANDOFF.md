@@ -1,4 +1,4 @@
-# Handoff — continuing work on the AUREX website
+# Handoff — continuing work on the Coalliancex website
 
 Read this first when picking the project up in a new session (local or cloud).
 
@@ -28,7 +28,7 @@ npm run build && npm start   # production check
 | Primitives | `src/components/ui/*` (button, eyebrow/running head, section heading, cards), `src/components/motion/*` |
 | Home sections | `src/components/home/*` (order in `src/app/[locale]/page.tsx`) |
 | Trade lines | `src/app/[locale]/trade/[slug]/page.tsx`, `src/components/trade/*` |
-| AUREX Green | `src/components/green/*`, `src/components/sections/sustainability/*`, `src/components/three/green-scene.tsx` |
+| Coalliancex Green | `src/components/green/*`, `src/components/sections/sustainability/*`, `src/components/three/green-scene.tsx` |
 | 3D (guarded, with fallbacks) | `src/components/three/lazy.tsx` (`useWebGL`, error boundary) |
 | Routes, links | `src/lib/routes.ts` |
 | Inquiry API | `src/app/api/inquiry/route.ts`, `src/lib/inquiry/*` |
@@ -45,5 +45,5 @@ npm run build && npm start   # production check
 - Make `main` the default branch on GitHub, and set it as the production branch in Vercel.
 - Replace the hot-linked Unsplash photos with self-hosted or commissioned imagery.
 - Configure inquiry delivery (Resend or webhook) and `NEXT_PUBLIC_SITE_URL` before launch (`docs/DEPLOYMENT.md`).
-- Native-speaker review of the PL/NL/FR strings changed in the redesign (hero title, Why AUREX, About principles).
-- Optional: shorten the home page further, for example by merging Why AUREX and Leadership.
+- Native-speaker review of the PL/NL/FR strings changed in the redesign (hero title, Why Coalliancex, About principles).
+- Optional: shorten the home page further, for example by merging Why Coalliancex and Leadership.

@@ -21,20 +21,39 @@ function shapeFrom(points: [number, number][]) {
   return shape;
 }
 
-// Open "A": outer/inner mitred apex computed from a 2.6-unit stroke.
-const LEGS: [number, number][] = [
-  [5.06, 34],
-  [20, 3.01],
-  [34.94, 34],
-  [32.06, 34],
-  [20, 8.99],
-  [7.94, 34],
+// Outlines of the 2.6-unit strokes in MARK_BODY_D / MARK_ACCENT_D (src/components/brand/logo.tsx):
+// square caps, mitred apex, woven crossings cut into the strokes.
+const BODY: [number, number][][] = [
+  [
+    [5.176, 6.228],
+    [17.465, 15.786],
+    [19.061, 13.734],
+    [6.772, 4.176],
+  ],
+  [
+    [20.939, 18.488],
+    [22.883, 20],
+    [5.176, 33.772],
+    [6.772, 35.824],
+    [27.117, 20],
+    [22.535, 16.436],
+  ],
 ];
-const BAR: [number, number][] = [
-  [10.6, 22.9],
-  [39.8, 22.9],
-  [39.8, 25.5],
-  [10.6, 25.5],
+const ACCENT: [number, number][][] = [
+  [
+    [33.228, 4.176],
+    [12.883, 20],
+    [17.465, 23.564],
+    [19.061, 21.512],
+    [17.117, 20],
+    [34.824, 6.228],
+  ],
+  [
+    [20.939, 26.266],
+    [33.228, 35.824],
+    [34.824, 33.772],
+    [22.535, 24.214],
+  ],
 ];
 
 const EXTRUDE: THREE.ExtrudeGeometryOptions = {
@@ -51,8 +70,8 @@ function Mark({ scroll, reduced }: { scroll?: MotionValue<number>; reduced: bool
   const pointer = useRef({ x: 0, y: 0 });
 
   const [legs, bar] = useMemo(() => {
-    const l = new THREE.ExtrudeGeometry(shapeFrom(LEGS), EXTRUDE);
-    const b = new THREE.ExtrudeGeometry(shapeFrom(BAR), { ...EXTRUDE, depth: 0.2 });
+    const l = new THREE.ExtrudeGeometry(BODY.map(shapeFrom), EXTRUDE);
+    const b = new THREE.ExtrudeGeometry(ACCENT.map(shapeFrom), { ...EXTRUDE, depth: 0.2 });
     l.translate(0, 0, -0.08);
     b.translate(0, 0, -0.06);
     return [l, b];

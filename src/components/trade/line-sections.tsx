@@ -88,7 +88,7 @@ export function StandardsGrid({ trade, labels }: { trade: Trade; labels: Labels 
   );
 }
 
-/** Counterpart profiles AUREX seeks to work with, as tone-step panels on ink. */
+/** Counterpart profiles Coalliancex seeks to work with, as tone-step panels on ink. */
 export function Counterparts({ trade, labels }: { trade: Trade; labels: Labels }) {
   return (
     <section className="surface-ink section-y">

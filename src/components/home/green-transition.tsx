@@ -6,7 +6,7 @@ import type { SiteContent } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 
 /**
- * AUREX Green on the home page: a pinned, scroll-driven maquette of the
+ * Coalliancex Green on the home page: a pinned, scroll-driven maquette of the
  * sustainable commerce ecosystem, the four business pillars, the
  * Source → Trade → Distribute → Invest model and a closing statement.
  * Presented as a strategic area of development, not as operating businesses.

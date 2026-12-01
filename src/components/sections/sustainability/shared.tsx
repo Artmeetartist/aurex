@@ -2,7 +2,7 @@ import type { SVGProps } from "react";
 import type { GreenPillarId } from "@/content/types";
 
 /**
- * Shared pieces of the AUREX Green (Sustainability) page. Server-safe: no
+ * Shared pieces of the Coalliancex Green (Sustainability) page. Server-safe: no
  * client hooks, so both server and client sections can import from here.
  */
 

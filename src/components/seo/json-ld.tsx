@@ -8,7 +8,7 @@ import { siteUrl } from "@/lib/seo";
  *
  * Uses confirmed information only (see src/content/facts.ts and
  * docs/SOURCE_OF_TRUTH.md). Address, phone, founders, founding date and
- * social profiles are deliberately absent until AUREX confirms them;
+ * social profiles are deliberately absent until Coalliancex confirms them;
  * `legalName` and `email` appear automatically once they are set in facts.ts
  * / NEXT_PUBLIC_CONTACT_EMAIL.
  */

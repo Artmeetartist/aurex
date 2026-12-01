@@ -138,7 +138,7 @@ export function Hero({ locale, content }: { locale: Locale; content: SiteContent
         style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
         className="container-x relative z-10 flex h-full flex-col justify-end pb-32 md:pb-36"
       >
-        {/* The master line is the headline; the sentence under it says plainly what AUREX is. */}
+        {/* The master line is the headline; the sentence under it says plainly what Coalliancex is. */}
         <h1
           id="hero-title"
           className="font-serif text-[clamp(3.5rem,8.4vw,8.5rem)] font-normal leading-[0.96] tracking-[-0.03em] text-ivory [font-variation-settings:'opsz'_60]"

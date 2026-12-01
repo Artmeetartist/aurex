@@ -1,5 +1,5 @@
 /**
- * AUREX content model.
+ * Coalliancex content model.
  *
  * Every locale file must satisfy `SiteContent`, so a missing translation is a
  * type error rather than a runtime gap. The shape mirrors the collections and
@@ -161,7 +161,7 @@ export type SiteContent = {
       approach: TitledText[];
       /** Reference frameworks considered — not certifications held. */
       standards: { title: string; ref: string; text: string }[];
-      /** Counterpart profiles AUREX seeks to work with. */
+      /** Counterpart profiles Coalliancex seeks to work with. */
       counterparts: TitledText[];
       /** Optional product showcase (LARP & Historical Goods). */
       showcase?: {
@@ -278,7 +278,7 @@ export type SiteContent = {
       registration: string;
       email: string;
       hosting: string;
-      /** Shown in place of any detail AUREX has not yet confirmed. */
+      /** Shown in place of any detail Coalliancex has not yet confirmed. */
       pending: string;
     };
   };

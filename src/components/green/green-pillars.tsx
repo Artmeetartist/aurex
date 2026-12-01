@@ -10,7 +10,7 @@ import type { Locale } from "@/i18n/config";
 import { href } from "@/lib/routes";
 import { PILLAR_ORDER } from "./stages";
 
-/** The four AUREX Green pillars, each with the stage of the maquette that shows it. */
+/** The four Coalliancex Green pillars, each with the stage of the maquette that shows it. */
 export function GreenPillars({ locale, content }: { locale: Locale; content: SiteContent }) {
   const heading = content.sustainability.pillars;
   const explore = content.home.green.explore;

@@ -8,7 +8,7 @@ import type { SectorId, SiteContent } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import { contactHref, href, tradeHref } from "@/lib/routes";
 
-/** A photograph of each sector's world (never AUREX's own operations). */
+/** A photograph of each sector's world (never Coalliancex's own operations). */
 const sectorPhoto: Record<SectorId, PhotoData> = {
   food: photos.foodProduce,
   property: photos.property,
@@ -18,7 +18,7 @@ const sectorPhoto: Record<SectorId, PhotoData> = {
   larp: photos.larp,
 };
 
-/** Where each sector leads: its trade-line page, AUREX Green, or an investment inquiry. */
+/** Where each sector leads: its trade-line page, Coalliancex Green, or an investment inquiry. */
 function sectorLink(locale: Locale, content: SiteContent, id: SectorId): { href: string; label: string } {
   switch (id) {
     case "food":
@@ -35,7 +35,7 @@ function sectorLink(locale: Locale, content: SiteContent, id: SectorId): { href:
 
 /**
  * Sectors of interest as photo cards on a dark surface, each linking to its
- * trade line, AUREX Green or an investment inquiry. Every sector is a
+ * trade line, Coalliancex Green or an investment inquiry. Every sector is a
  * strategic focus; the page states that once, beside the heading.
  */
 export function SectorColumns({ locale, content }: { locale: Locale; content: SiteContent }) {

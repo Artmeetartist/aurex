@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * The AUREX footage (sea, air and land freight) as a muted loop in a frame.
+ * The Coalliancex footage (sea, air and land freight) as a muted loop in a frame.
  * It loads and plays only while in view; under reduced motion it rests on its
  * poster until the viewer presses play.
  */

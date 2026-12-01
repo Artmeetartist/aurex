@@ -43,7 +43,7 @@ function LitStatement({ text, className }: { text: string; className?: string })
   );
 }
 
-/** Closing statement of the AUREX Green section: the statement beside the port, where the tour ends. */
+/** Closing statement of the Coalliancex Green section: the statement beside the port, where the tour ends. */
 export function GreenStatement({ locale, content }: { locale: Locale; content: SiteContent }) {
   const copy = content.home.green;
   const frame = useRef<HTMLDivElement>(null);

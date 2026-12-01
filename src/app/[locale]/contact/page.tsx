@@ -17,7 +17,7 @@ import { contactHref, href, inquiryTypes, type InquiryType } from "@/lib/routes"
 
 export const generateMetadata = metadataFor("contact");
 
-/** A picture of the world each route belongs to (never AUREX's own office or people). */
+/** A picture of the world each route belongs to (never Coalliancex's own office or people). */
 const routePhotos: Record<InquiryType, PhotoData> = {
   partnership: photos.warehouse,
   investment: photos.energy,

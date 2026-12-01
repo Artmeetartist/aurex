@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>AUREX</title>
+  <title>Coalliancex</title>
   <rect width="64" height="64" rx="14" fill="#013333"/>
-  <path d="M12.8 50.3 L29 16.7 L45.2 50.3" fill="none" stroke="#F7FAF9" stroke-width="4.6" stroke-linejoin="miter" stroke-linecap="square"/>
-  <path d="M16 38 H52" fill="none" stroke="#8DC63F" stroke-width="4"/>
+  <path d="M15.75 14.5 L27.609 23.724 M36.391 30.554 L38.25 32 L15.75 49.5" fill="none" stroke="#F7FAF9" stroke-width="4.2" stroke-linejoin="miter" stroke-linecap="square"/>
+  <path d="M48.25 14.5 L25.75 32 L27.609 33.446 M36.391 40.276 L48.25 49.5" fill="none" stroke="#8DC63F" stroke-width="4.2" stroke-linejoin="miter" stroke-linecap="square"/>
 </svg>

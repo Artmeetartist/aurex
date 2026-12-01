@@ -2,8 +2,8 @@
  * Photography registry.
  *
  * Free photographs from Unsplash (Unsplash License: free for commercial use,
- * no attribution required) — the same images selected in earlier AUREX drafts.
- * Each has a local fallback from the AUREX footage, shown until the photo loads
+ * no attribution required) — the same images selected in earlier Coalliancex drafts.
+ * Each has a local fallback from the Coalliancex footage, shown until the photo loads
  * and kept if it cannot be reached. To self-host later, download the photo into
  * public/media/photos/ and point `src` at the local file.
  */

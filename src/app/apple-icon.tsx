@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 /**
- * Apple touch icon (180×180 PNG): the AUREX mark on the ink surface.
+ * Apple touch icon (180×180 PNG): the Coalliancex mark on the ink surface.
  * Full-bleed square, because iOS applies its own rounded mask.
  * Colours mirror the design tokens in globals.css (ink, ivory, gold accent).
  */
@@ -32,13 +32,19 @@ export default function AppleIcon() {
         {/* Same geometry as src/app/icon.svg (64-unit grid). */}
         <svg width="180" height="180" viewBox="0 0 64 64" fill="none">
           <path
-            d="M12.8 50.3 L29 16.7 L45.2 50.3"
+            d="M15.75 14.5 L27.609 23.724 M36.391 30.554 L38.25 32 L15.75 49.5"
             stroke={IVORY}
             strokeWidth="4.2"
             strokeLinejoin="miter"
             strokeLinecap="square"
           />
-          <path d="M16 38 H52" stroke={ACCENT} strokeWidth="3.8" />
+          <path
+            d="M48.25 14.5 L25.75 32 L27.609 33.446 M36.391 40.276 L48.25 49.5"
+            stroke={ACCENT}
+            strokeWidth="4.2"
+            strokeLinejoin="miter"
+            strokeLinecap="square"
+          />
         </svg>
       </div>
     ),

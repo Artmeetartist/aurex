@@ -4,7 +4,7 @@ export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
 /** Cookie that remembers an explicit language choice from the switcher. */
-export const LOCALE_COOKIE = "AUREX_LOCALE";
+export const LOCALE_COOKIE = "COALLIANCEX_LOCALE";
 
 export const localeMeta: Record<Locale, { label: string; native: string; htmlLang: string; ogLocale: string }> = {
   en: { label: "English", native: "English", htmlLang: "en", ogLocale: "en_GB" },

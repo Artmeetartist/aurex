@@ -23,7 +23,7 @@ const previews: Record<Key, { photo?: PhotoData; cutout?: string }> = {
  * Trade lines as an editorial index: one row per line, each led by its
  * picture, set apart by space rather than rules. A row takes a tone step on
  * hover. `exclude` drops the current line (for "other trade lines"); `green`
- * appends the AUREX Green row.
+ * appends the Coalliancex Green row.
  */
 export function TradeIndex({
   locale,

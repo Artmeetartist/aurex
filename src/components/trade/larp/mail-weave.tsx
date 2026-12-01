@@ -28,7 +28,7 @@ export function MailWeave({ scale = 6.5, className }: { scale?: number; classNam
   return (
     <svg aria-hidden className={className} width="100%" height="100%" preserveAspectRatio="none">
       <defs>
-        <linearGradient id="aurex-mail-steel" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="cx-mail-steel" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f2f6f5" />
           <stop offset="0.3" stopColor="#9aa6a5" />
           <stop offset="0.62" stopColor="#2c3736" />
@@ -36,7 +36,7 @@ export function MailWeave({ scale = 6.5, className }: { scale?: number; classNam
           <stop offset="1" stopColor="#c9d2d1" />
         </linearGradient>
         <pattern
-          id="aurex-mail-weave"
+          id="cx-mail-weave"
           width="6.4"
           height="8"
           patternUnits="userSpaceOnUse"
@@ -45,11 +45,11 @@ export function MailWeave({ scale = 6.5, className }: { scale?: number; classNam
           <g fill="none" stroke="#000" strokeOpacity={0.55} strokeWidth={1.9}>
             <Rings />
           </g>
-          <g fill="none" stroke="url(#aurex-mail-steel)" strokeWidth={1.05}>
+          <g fill="none" stroke="url(#cx-mail-steel)" strokeWidth={1.05}>
             <Rings />
           </g>
         </pattern>
-        <linearGradient id="aurex-mail-folds" x1="0" y1="0" x2="1" y2="0.35">
+        <linearGradient id="cx-mail-folds" x1="0" y1="0" x2="1" y2="0.35">
           <stop offset="0" stopColor="#000" stopOpacity={0.5} />
           <stop offset="0.22" stopColor="#fff" stopOpacity={0.1} />
           <stop offset="0.4" stopColor="#000" stopOpacity={0.45} />
@@ -59,8 +59,8 @@ export function MailWeave({ scale = 6.5, className }: { scale?: number; classNam
         </linearGradient>
       </defs>
       <rect width="100%" height="100%" fill="#050c0c" />
-      <rect width="100%" height="100%" fill="url(#aurex-mail-weave)" />
-      <rect width="100%" height="100%" fill="url(#aurex-mail-folds)" />
+      <rect width="100%" height="100%" fill="url(#cx-mail-weave)" />
+      <rect width="100%" height="100%" fill="url(#cx-mail-folds)" />
     </svg>
   );
 }

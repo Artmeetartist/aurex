@@ -3,7 +3,7 @@
 import { useRef, type PointerEvent } from "react";
 
 /**
- * Footer signature: the AUREX wordmark in a holographic foil finish after the
+ * Footer signature: the Coalliancex wordmark in a holographic foil finish after the
  * GITEX palette — aqua, signal red, orange and amber — with diagonal light
  * streaks, film grain and a sheen that follows the pointer.
  */
@@ -24,7 +24,7 @@ export function FooterWordmark() {
 
   return (
     <div aria-hidden className="relative mt-24 select-none md:mt-32" onPointerMove={onPointerMove}>
-      <p className="aurex-foil relative pl-[0.14em] text-center text-[18.5vw] font-medium leading-none tracking-[0.14em]">AUREX</p>
+      <p className="cx-foil relative pl-[0.1em] text-center text-[min(11.3vw,10.45rem)] font-medium leading-none tracking-[0.1em]">COALLIANCEX</p>
     </div>
   );
 }

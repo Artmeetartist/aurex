@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   AUREX design tokens — teal theme (from the Aurex-Teal identity:
+   Coalliancex design tokens — teal theme (palette:
    teal #009999 · teal-dark #006666 · teal-darker #004d4d · lime #8DC63F)
    ────────────────────────────────────────────────────────────── */
 @theme {
@@ -29,7 +29,7 @@
   /* Logo arrow gold */
   --color-sun: #f5b323;
 
-  /* AUREX Green sub-palette: deep forest, graphite, soft ivory, restrained metallic gold */
+  /* Coalliancex Green sub-palette: deep forest, graphite, soft ivory, restrained metallic gold */
   --color-forest-950: #06150f;
   --color-forest-900: #0b2118;
   --color-forest-800: #11301f;
@@ -290,28 +290,28 @@ html.lenis body {
   }
 }
 
-@keyframes aurex-menu-in {
+@keyframes cx-menu-in {
   from { opacity: 0; transform: translateY(-0.5rem); }
   to { opacity: 1; transform: none; }
 }
 
-@keyframes aurex-scroll-cue {
+@keyframes cx-scroll-cue {
   0% { transform: scaleY(0); transform-origin: top; }
   45% { transform: scaleY(1); transform-origin: top; }
   55% { transform: scaleY(1); transform-origin: bottom; }
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
-@keyframes aurex-pulse-ring {
+@keyframes cx-pulse-ring {
   0% { transform: scale(0.6); opacity: 0.9; }
   100% { transform: scale(2.4); opacity: 0; }
 }
-@keyframes aurex-shimmer {
+@keyframes cx-shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
 
 /* ── Footer wordmark: holographic foil (GITEX palette) ───────── */
-.aurex-foil {
+.cx-foil {
   --sx: 50%;
   --sy: 40%;
   color: transparent;
@@ -352,16 +352,16 @@ html.lenis body {
   background-size: 100% 100%, 260% 100%, 200px 200px, 100% 100%;
   background-position: 0 0, 0% 0, 0 0, 0 0;
   background-blend-mode: soft-light, overlay, soft-light, normal;
-  animation: aurex-foil-shift 22s linear infinite;
+  animation: cx-foil-shift 22s linear infinite;
 }
 
-@keyframes aurex-foil-shift {
+@keyframes cx-foil-shift {
   from { background-position: 0 0, 0% 0, 0 0, 0 0; }
   to { background-position: 0 0, 260% 0, 0 0, 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aurex-foil { animation: none; }
+  .cx-foil { animation: none; }
 }
 
 /* Focus ring stays visible on light surfaces (lime is 1.9:1 on ivory) */

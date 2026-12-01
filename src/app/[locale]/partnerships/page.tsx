@@ -61,7 +61,7 @@ export default async function PartnershipsPage({ params }: PageProps<"/[locale]/
         </div>
       </section>
 
-      {/* What AUREX brings, then what it looks for beside a picture of the sea lanes. */}
+      {/* What Coalliancex brings, then what it looks for beside a picture of the sea lanes. */}
       <section className="surface-ink section-y">
         <div className="container-x">
           <SectionHeading title={partnerships.offer.title} intro={partnerships.offer.intro} />

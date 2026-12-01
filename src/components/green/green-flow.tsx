@@ -9,7 +9,7 @@ import { RailSegment, reachedNode } from "./flow-rail";
 import { useRange } from "./use-range";
 
 /**
- * SOURCE → TRADE → DISTRIBUTE → INVEST: the trading-house model behind AUREX
+ * SOURCE → TRADE → DISTRIBUTE → INVEST: the trading-house model behind Coalliancex
  * Green. A flat brass rail draws from node to node as the list scrolls through
  * the viewport, and each node takes the colour as the rail reaches it.
  * Horizontal from `lg`, vertical below it.

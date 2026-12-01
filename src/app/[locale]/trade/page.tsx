@@ -57,7 +57,7 @@ export default async function TradePage({ params }: PageProps<"/[locale]/trade">
         </div>
       </section>
 
-      {/* How AUREX trades: the four disciplines */}
+      {/* How Coalliancex trades: the four disciplines */}
       <section className="surface-ink section-y">
         <div className="container-x">
           <SectionHeading title={tradeHub.core.title} />
@@ -82,7 +82,7 @@ export default async function TradePage({ params }: PageProps<"/[locale]/trade">
         </div>
       </section>
 
-      {/* The AUREX model, with footage of goods on the move */}
+      {/* The Coalliancex model, with footage of goods on the move */}
       <section className="surface-ink-deep section-y">
         <div className="container-x">
           <SectionHeading title={tradeHub.connection.title} intro={tradeHub.connection.intro} size="md" />
@@ -96,7 +96,7 @@ export default async function TradePage({ params }: PageProps<"/[locale]/trade">
         </div>
       </section>
 
-      {/* AUREX Green, previewed by a still of its own scene */}
+      {/* Coalliancex Green, previewed by a still of its own scene */}
       <section className="section-y bg-forest-950 text-cream">
         <div className="container-x">
           <Link

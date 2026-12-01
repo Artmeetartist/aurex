@@ -60,7 +60,7 @@ export function LanguageSwitcher({ locale, label, className }: { locale: Locale;
         id={listId}
         aria-label={label}
         hidden={!open}
-        className="absolute right-0 top-[calc(100%+0.5rem)] min-w-44 overflow-hidden rounded-lg bg-ink-850 p-1.5 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] motion-safe:animate-[aurex-menu-in_0.3s_var(--ease-out-expo)]"
+        className="absolute right-0 top-[calc(100%+0.5rem)] min-w-44 overflow-hidden rounded-lg bg-ink-850 p-1.5 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] motion-safe:animate-[cx-menu-in_0.3s_var(--ease-out-expo)]"
       >
         {locales.map((l) => (
           <li key={l}>

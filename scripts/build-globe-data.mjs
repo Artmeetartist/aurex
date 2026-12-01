@@ -1,6 +1,6 @@
 // Precomputes the dotted-globe dataset used by the Global Reach scene.
 // Samples a Fibonacci sphere, keeps land points, and tags points that fall
-// inside AUREX markets of focus. Output: public/data/globe.json
+// inside Coalliancex markets of focus. Output: public/data/globe.json
 //
 // Run: node scripts/build-globe-data.mjs
 

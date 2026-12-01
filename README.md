@@ -1,10 +1,10 @@
-# AUREX — corporate website
+# Coalliancex — corporate website
 
-The public website of **AUREX**, a European-rooted international trading, holding and investment group. It is written for investors, corporates, strategic partners, suppliers, distributors and institutions, so the tone is institutional and long-term. Its master line is *Value in motion* and its supporting line is *European standards. Global reach.*
+The public website of **Coalliancex**, a European-rooted international trading, holding and investment group. It is written for investors, corporates, strategic partners, suppliers, distributors and institutions, so the tone is institutional and long-term. Its master line is *Value in motion* and its supporting line is *European standards. Global reach.*
 
 The site runs in four locales (English, Polish, Dutch and French). It has a scroll-driven cinematic home page, a WebGL globe of the group's markets of focus, and an inquiry system that delivers to email and/or a CRM webhook.
 
-> **Content rule.** The site states only facts that AUREX has confirmed. Anything unconfirmed (people, offices, holdings, figures, addresses, partners) stays empty, and the UI shows a neutral empty state instead of placeholder data. See [`docs/SOURCE_OF_TRUTH.md`](docs/SOURCE_OF_TRUTH.md).
+> **Content rule.** The site states only facts that Coalliancex has confirmed. Anything unconfirmed (people, offices, holdings, figures, addresses, partners) stays empty, and the UI shows a neutral empty state instead of placeholder data. See [`docs/SOURCE_OF_TRUTH.md`](docs/SOURCE_OF_TRUTH.md).
 
 ---
 
@@ -30,7 +30,7 @@ cp .env.example .env.local   # optional in development, see "Environment variabl
 npm run dev
 ```
 
-Open <http://localhost:3000>. The proxy redirects `/` to the visitor's preferred locale: the `AUREX_LOCALE` cookie set by the language switcher wins, then `Accept-Language`, then English.
+Open <http://localhost:3000>. The proxy redirects `/` to the visitor's preferred locale: the `COALLIANCEX_LOCALE` cookie set by the language switcher wins, then `Accept-Language`, then English.
 
 In development the inquiry form works without any configuration. Submissions are validated and printed to the server console instead of being delivered.
 
@@ -92,7 +92,7 @@ scripts/                      Data and media build scripts
 
 - **One typed model.** Every user-visible string, including aria-labels, lives in `src/content/locales/<locale>.ts`, and each module must satisfy `SiteContent` (`src/content/types.ts`). A missing or misspelled key in any language is a type error, not a runtime gap. Components never hardcode copy.
 - **Locales:** `en` (source), `pl`, `nl`, `fr`. They are listed in `src/i18n/config.ts` together with their `hreflang` and `og:locale` codes. To add a locale, add it there, create the module, and register it in `src/content/repository.ts`.
-- **Facts are separate from copy.** `src/content/facts.ts` holds the locale-independent structure: divisions, sectors, markets of focus, corridors and partner models. It also holds the lists that stay empty until AUREX confirms them: `leaders`, `holdings`, `offices`, and `company.legalName` / `registeredOffice` / `registration`. Empty lists render the empty-state copy from the locale files, never placeholder names or silhouettes. Only confirmed information may be added here.
+- **Facts are separate from copy.** `src/content/facts.ts` holds the locale-independent structure: divisions, sectors, markets of focus, corridors and partner models. It also holds the lists that stay empty until Coalliancex confirms them: `leaders`, `holdings`, `offices`, and `company.legalName` / `registeredOffice` / `registration`. Empty lists render the empty-state copy from the locale files, never placeholder names or silhouettes. Only confirmed information may be added here.
 - **Accent words.** Headings can mark words for the serif-italic accent (`accent: ["motion."]`). Translators set these per locale.
 - **Loading content.** Pages call `loadPage(params)` (`src/lib/page.ts`), which validates the locale and returns `{ locale, content }`. Metadata comes from `metadataFor(route)`.
 - **CMS-ready.** Components depend only on `getContent(locale)`. To move content to a headless CMS, implement the `ContentSource` interface; see [`docs/CMS.md`](docs/CMS.md).
@@ -133,7 +133,7 @@ The home page tells one story (sea → air → land → connected) in four media
 - **Hero loop video** (`components/home/hero.tsx`): a muted, seamless 9-second loop in VP9 WebM and H.264 MP4 at 1280 px, with an 854 px MP4 served to viewports up to 767 px wide and a WebP poster. A visible pause/play control is provided, and the video starts paused when the visitor prefers reduced motion. The chapter rail follows the playhead.
 - **Canvas frame-sequence scrub** (`components/home/value-in-motion.tsx`): a pinned section draws still frames to a `<canvas>` in step with scroll progress. It uses 120 frames at 1280×720 on desktop and 80 centre-cropped 720×576 frames on mobile. Loading starts only as the section approaches, coarse to fine (every 16th frame, then every 8th, and so on), so scrubbing works before the full set has arrived.
 - **Globe** (`components/three/globe-scene.tsx`): a React Three Fiber dotted globe that shows the markets of focus and illustrative corridors. It is built from `public/data/globe.json`, which `scripts/build-globe-data.mjs` precomputes by sampling a Fibonacci sphere against Natural Earth land polygons (`world-atlas`) and tagging points by market. No geometry is computed at runtime.
-- **Emblem** (`components/three/emblem-scene.tsx`): the 3D AUREX mark with slow orbits, beside the investment principles.
+- **Emblem** (`components/three/emblem-scene.tsx`): the 3D Coalliancex mark with slow orbits, beside the investment principles.
 - **Loading:** both WebGL scenes are client-only dynamic imports (`components/three/lazy.tsx`). They mount only once the section is within half a viewport (`useViewportPresence`) and switch R3F `frameloop` to `"never"` when off-screen, so nothing renders out of view. Device pixel ratio is capped at 2.
 
 Scroll-linked `useTransform` input ranges must stay within `[0, 1]` and be non-decreasing, because motion hands them to WAAPI, which throws otherwise.
@@ -160,7 +160,7 @@ Scroll-linked `useTransform` input ranges must stay within `[0, 1]` and be non-d
 
 The recommended host is Vercel: import the repository, set the environment variables, and attach the domain. Full steps, Resend domain verification, the rate-limit store and media caching rules are in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
-## Content still required from AUREX
+## Content still required from Coalliancex
 
 The site is built to launch without these items and fills in as each one is supplied. Until then the corresponding UI shows a neutral state. The complete list, with context, is in `docs/SOURCE_OF_TRUTH.md` §18.
 

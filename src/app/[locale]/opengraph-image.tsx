@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { MARK_ACCENT_D, MARK_BODY_D } from "@/components/brand/logo";
 import { getContent } from "@/content/repository";
 import { defaultLocale, isLocale, locales } from "@/i18n/config";
 
@@ -9,7 +10,7 @@ import { defaultLocale, isLocale, locales } from "@/i18n/config";
  * renders offline at build time. Colours mirror the tokens in globals.css.
  */
 
-export const alt = "AUREX";
+export const alt = "Coalliancex";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -23,12 +24,12 @@ const MIST = "#A9C9C6";
 const MIST_DIM = "#86ABA8";
 const ACCENT = "#8DC63F";
 
-/** The AUREX mark (see src/components/brand/logo.tsx), drawn on the 40-unit logo grid. */
+/** The Coalliancex mark (see src/components/brand/logo.tsx), drawn on the 40-unit logo grid. */
 function Mark({ width, stroke = IVORY, accent = ACCENT, weight = 2.6 }: { width: number; stroke?: string; accent?: string; weight?: number }) {
   return (
     <svg width={width} height={width} viewBox="0 0 40 40" fill="none">
-      <path d="M6.5 34 L20 6 L33.5 34" stroke={stroke} strokeWidth={weight} strokeLinejoin="miter" strokeLinecap="square" />
-      <path d="M11.4 24.2 H38.5" stroke={accent} strokeWidth={weight} strokeLinecap="square" />
+      <path d={MARK_BODY_D} stroke={stroke} strokeWidth={weight} strokeLinejoin="miter" strokeLinecap="square" />
+      <path d={MARK_ACCENT_D} stroke={accent} strokeWidth={weight} strokeLinejoin="miter" strokeLinecap="square" />
     </svg>
   );
 }
@@ -64,7 +65,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
         {/* Lockup */}
         <div style={{ display: "flex", alignItems: "center" }}>
           <Mark width={56} />
-          <div style={{ marginLeft: 22, fontSize: 30, letterSpacing: 11, lineHeight: 1 }}>{meta.siteName}</div>
+          <div style={{ marginLeft: 22, fontSize: 30, letterSpacing: 7, lineHeight: 1, textTransform: "uppercase" }}>{meta.siteName}</div>
         </div>
 
         {/* Master line + supporting line */}

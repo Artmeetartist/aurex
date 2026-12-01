@@ -2,7 +2,7 @@ import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import type { TitledText } from "@/content/types";
 import { cn } from "@/lib/cn";
 
-/** What AUREX brings: four tone-step panels in a row, on the 12-column gutter, for an ink surface. */
+/** What Coalliancex brings: four tone-step panels in a row, on the 12-column gutter, for an ink surface. */
 export function OfferGrid({ items, className }: { items: TitledText[]; className?: string }) {
   return (
     <RevealGroup as="ul" stagger={0.06} className={cn("grid gap-6 sm:grid-cols-2 xl:grid-cols-4", className)}>
