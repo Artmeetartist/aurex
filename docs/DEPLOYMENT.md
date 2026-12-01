@@ -2,7 +2,8 @@
 
 The site is a standard Next.js 16 application. Every locale × page, the Open Graph images, the sitemap, robots.txt and the manifest are pre-rendered at build time. `/api/inquiry` runs as a server function.
 
-- [Vercel (recommended)](#vercel-recommended)
+- [Live: Hostinger at coalliancex.com](#live-hostinger-at-coalliancexcom)
+- [Vercel (alternative)](#vercel-alternative)
 - [Environment variables](#environment-variables)
 - [Domain and canonical URL](#domain-and-canonical-url)
 - [Inquiry delivery](#inquiry-delivery)
@@ -11,7 +12,20 @@ The site is a standard Next.js 16 application. Every locale × page, the Open Gr
 - [Self-hosting](#self-hosting)
 - [Pre-launch checklist](#pre-launch-checklist)
 
-## Vercel (recommended)
+## Live: Hostinger at coalliancex.com
+
+Since 2026-12-02 the site runs as a Hostinger **Web App** (Node.js) on the Business plan, at `https://coalliancex.com`.
+
+- **Auto-deploy:** Hostinger is linked to `github.com/Artmeetartist/aurex`, branch **`main`**. Every push to `main` clones, builds and goes live in about 2 to 3 minutes. Other branches (including the cloud session's `claude/*` branches) never go live until they are merged into `main`.
+- **Build settings:** framework preset Next.js, Node.js 22.x, root `./`, `npm`, build `npm run build`, output `.next`.
+- **Environment variables:** `NEXT_PUBLIC_SITE_URL=https://coalliancex.com`. Add the inquiry variables below in hPanel when email delivery is set up, then redeploy (`NEXT_PUBLIC_*` values are baked in at build time).
+- **Check a deploy:** hPanel → Websites → coalliancex.com → Deployments. A failed build leaves the previous version live without warning, so confirm the newest row says *Completed*, or open the live site and look for the change.
+- **Build stability on Hostinger:**
+  - `npm run build` is `next build --webpack`. Turbopack runs PostCSS (Tailwind) in a separate Node process, and Hostinger's build machine will not start it ("node process exited before we could connect to it" on `globals.css`). Webpack runs PostCSS in-process. `npm run dev` still uses Turbopack.
+  - Keep `next` pinned at 16.4.6 or later (16.3.x failed fetching Google Fonts on Hostinger's build machine).
+  - Keep `experimental.cpus: 4` in `next.config.ts` (the build box caps threads).
+
+## Vercel (alternative)
 
 1. **Import the repository** in Vercel (*Add New → Project*). The framework preset is detected as Next.js. Keep the defaults: install `npm install`, build `npm run build`, output managed by Next.js. Use Node.js 20.x or later.
 2. **Add the environment variables** below for *Production*, and for *Preview* if previews should deliver inquiries.
