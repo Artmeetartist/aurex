@@ -143,7 +143,7 @@ Redesign, don't stack:
   - `InteractiveCard`: no tilt or spotlight.
   - `CardArrow`: a plain arrow.
   - Radii follow a 4 / 8 / 12 px scale.
-  - Footer wordmark: letter-spaced GITEX foil without the glow.
+  - Footer wordmark: letter-spaced GITEX foil without the glow. (Removed on 2026-12-02 at the client's request: the footer ends on the logo and the legal bar.)
 - **Home.** New hero (descriptive H1, "Value in Motion." signature); `TradeIndex` with a cursor preview; registers for Who we are and Why Coalliancex; partnership quadrants; Green pillars without cards; the inquiry form on a paper panel. The Green track is shorter.
 - **Trade lines.** Category catalogue, standards register (framework · reference · scope), counterparts register.
 - **Heroes.** Typographic heroes for Portfolio, Partnerships, Global Presence, Contact and Privacy; photo heroes only where the page has its own imagery.

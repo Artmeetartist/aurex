@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { BackToTop } from "@/components/layout/back-to-top";
-import { FooterWordmark } from "@/components/layout/footer-wordmark";
 import { ButtonLink } from "@/components/ui/button";
 import type { SiteContent } from "@/content/types";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
@@ -68,9 +67,7 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
           </div>
         </div>
 
-        <FooterWordmark />
-
-        <div className="mt-12 flex flex-col gap-6 text-[0.875rem] text-mist md:flex-row md:items-center md:justify-between">
+        <div className="hairline mt-20 flex flex-col gap-6 border-t pt-8 text-[0.875rem] text-mist md:mt-24 md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {meta.siteName}. {footer.rights}
           </p>
