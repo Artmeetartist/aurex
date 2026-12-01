@@ -72,7 +72,8 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
         breadcrumb={{ home: common.breadcrumbHome, homeHref: href(locale, "home"), current: nav.labels.contact }}
       />
 
-      <section className="surface-ivory section-y">
+      {/* On phones the heading starts below the first screen instead of being cut by it. */}
+      <section className="surface-ivory section-y max-md:pt-[max(4.5rem,calc(12svh+1rem))]">
         <AnchorOnLoad id="inquiry" />
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-6">
           <div className="lg:col-span-5">
@@ -90,7 +91,9 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                       <Photo photo={routePhotos[type]} sizes="(min-width: 1024px) 24rem, 60vw" />
                     </span>
                     <span className="flex flex-1 flex-col p-4 sm:p-5 md:p-6">
-                      <span className="text-[1rem] font-medium leading-snug text-ink sm:t-lead">{inquiry.types[type].label}</span>
+                      <span className="hyphens-auto break-words text-[1rem] font-medium leading-snug text-ink sm:t-lead">
+                        {inquiry.types[type].label}
+                      </span>
                       <span className="mt-1.5 hidden text-[1rem] leading-snug text-ink/85 sm:block">
                         {inquiry.types[type].description}
                       </span>

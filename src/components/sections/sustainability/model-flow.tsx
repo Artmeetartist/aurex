@@ -44,7 +44,7 @@ export function ModelFlow({ content }: { content: SiteContent }) {
           {steps.map((step, i) => (
             <li
               key={step.title}
-              className="relative grid grid-cols-[4.5rem_1fr] gap-x-6 md:grid-cols-[5.5rem_1fr] lg:block lg:pr-8"
+              className="relative grid grid-cols-[3rem_1fr] gap-x-5 md:grid-cols-[5.5rem_1fr] md:gap-x-6 lg:block lg:pr-8"
             >
               {/* Rail to the next node, through both node centres. */}
               {i < steps.length - 1 && (
@@ -52,19 +52,19 @@ export function ModelFlow({ content }: { content: SiteContent }) {
                   progress={fill}
                   index={i}
                   count={steps.length}
-                  className="bottom-[calc(-3.5rem_-_2.25rem)] left-[calc(2.25rem_-_1.5px)] top-9 w-[3px] md:bottom-[calc(-3.5rem_-_2.75rem)] md:left-[calc(2.75rem_-_1.5px)] md:top-11 lg:-right-11 lg:bottom-auto lg:left-11 lg:top-[calc(2.75rem_-_1.5px)] lg:h-[3px] lg:w-auto"
+                  className="bottom-[calc(-3.5rem_-_1.5rem)] left-[calc(1.5rem_-_1.5px)] top-6 w-[3px] md:bottom-[calc(-3.5rem_-_2.75rem)] md:left-[calc(2.75rem_-_1.5px)] md:top-11 lg:-right-11 lg:bottom-auto lg:left-11 lg:top-[calc(2.75rem_-_1.5px)] lg:h-[3px] lg:w-auto"
                 />
               )}
               <span
                 aria-hidden
                 className={cn(
-                  "relative grid h-[4.5rem] w-[4.5rem] place-items-center rounded-full transition-colors duration-700 md:h-[5.5rem] md:w-[5.5rem]",
+                  "relative grid h-12 w-12 place-items-center rounded-full transition-colors duration-700 md:h-[5.5rem] md:w-[5.5rem]",
                   reduce || i <= reached ? "bg-brass text-forest-950" : "bg-forest-900 text-cream",
                 )}
               >
-                <ModelIcon index={i} size={40} className="md:h-12 md:w-12" />
+                <ModelIcon index={i} size={28} className="md:h-12 md:w-12" />
               </span>
-              <div className="pt-4 lg:mt-10 lg:pt-0">
+              <div className="pt-2 md:pt-6 lg:mt-10 lg:pt-0">
                 <h3 className="t-display-sm text-cream">{step.title}</h3>
                 <p className="t-body mt-4 max-w-[18rem] text-cream/85">{step.text}</p>
               </div>

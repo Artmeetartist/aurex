@@ -145,10 +145,10 @@ export function GreenHero({ locale, content }: { locale: Locale; content: SiteCo
 
   return (
     <section ref={section} className="relative overflow-hidden bg-forest-950 text-cream [perspective:1400px]">
-      {/* Inset cinematic frame */}
+      {/* Inset cinematic frame; on phones it starts under the fixed bar rather than behind it. */}
       <motion.div
         style={{ scale: frameScale, borderRadius: frameRadius, rotateX: frameTilt }}
-        className="absolute inset-2 origin-top overflow-hidden bg-forest-900 will-change-transform motion-reduce:!transform-none md:inset-3"
+        className="absolute inset-x-2 bottom-2 top-[var(--header-h)] origin-top overflow-hidden bg-forest-900 will-change-transform motion-reduce:!transform-none md:inset-3"
       >
         {/* On frames taller than the 16:10 still, the cover crop is drawn wider than the viewport. */}
         <Image
@@ -203,114 +203,112 @@ export function GreenHero({ locale, content }: { locale: Locale; content: SiteCo
           </ol>
         </motion.nav>
 
-        <div className="mt-auto grid gap-12 pt-16 lg:grid-cols-12 lg:gap-x-6">
-          <div className="lg:col-span-7">
-            <MaskText as="h1" text={hero.title} delay={0.15} className="t-display-xl text-cream" />
-            <motion.p
-              data-reveal
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: EASE, delay: 0.55 }}
-              className="t-lead mt-8 max-w-[34rem] text-cream/85"
-            >
-              {hero.intro}
-            </motion.p>
-            <motion.div
-              data-reveal
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: EASE, delay: 0.7 }}
-              className="mt-10 flex flex-wrap gap-3"
-            >
-              <ButtonLink href="#pillars" onClick={toPillars} size="lg">
-                {green.primaryCta}
-              </ButtonLink>
-              <ButtonLink href={contactHref(locale, "partnership")} size="lg" variant="outline-light">
-                {green.secondaryCta}
-              </ButtonLink>
-            </motion.div>
-          </div>
-
-          {/* Tour panel: current stage, progress through the seven stages, pause. Its column
-              runs the height of the copy beside it, with the panel at the foot. */}
-          {/* Hidden with CSS under reduced motion (no tour), so server and client markup match. */}
+        <div className="mt-auto pt-16 lg:w-7/12">
+          <MaskText as="h1" text={hero.title} delay={0.15} className="t-display-xl text-cream" />
+          <motion.p
+            data-reveal
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: EASE, delay: 0.55 }}
+            className="t-lead mt-8 max-w-[34rem] text-cream/85"
+          >
+            {hero.intro}
+          </motion.p>
           <motion.div
             data-reveal
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: EASE, delay: 0.9 }}
-            className="motion-reduce:hidden lg:col-span-5 lg:flex lg:flex-col lg:justify-end"
+            transition={{ duration: 1, ease: EASE, delay: 0.7 }}
+            className="mt-10 flex flex-wrap gap-3"
           >
-            <div className="rounded-lg bg-forest-950/90 p-4 md:max-w-[26rem] md:p-5 lg:ml-auto lg:w-full">
-              <div className="flex items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => setPlaying((p) => !p)}
-                  aria-label={playing ? green.tourPause : green.tourPlay}
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream/10 text-cream transition-colors duration-300 hover:bg-cream/20"
-                >
-                  <PlayIcon playing={playing} />
-                </button>
-                <div aria-hidden className="relative h-11 min-w-0 flex-1">
-                  {stages.map((name, i) => (
-                    <div
-                      key={name}
-                      className={cn(
-                        "absolute inset-0 flex items-center transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)]",
-                        i === stage ? "translate-y-0 opacity-100" : i < stage ? "-translate-y-2 opacity-0" : "translate-y-2 opacity-0",
-                      )}
-                    >
-                      <span className="truncate text-[1.0625rem] leading-tight tracking-[-0.01em] text-cream">{name}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Progress rail with a stop per stage; the stops seek the tour on wider screens. */}
-              <div className="relative mt-3">
-                <div aria-hidden className="absolute inset-x-[1.375rem] top-1/2 h-0.5 -translate-y-1/2 bg-cream/15">
-                  <motion.div style={{ scaleX: progress }} className="h-full origin-left bg-gold" />
-                </div>
-                <ol aria-label={green.stagesLabel} className="relative hidden justify-between md:flex">
-                  {stages.map((name, i) => (
-                    <li key={name} className="flex">
-                      <button
-                        type="button"
-                        onClick={() => seek(i)}
-                        aria-label={name}
-                        aria-current={i === stage ? "step" : undefined}
-                        className="group/stop inline-flex h-11 w-11 items-center justify-center rounded-full"
-                      >
-                        <span
-                          className={cn(
-                            "h-1.5 w-1.5 rounded-full transition-[transform,background-color] duration-500",
-                            i === stage
-                              ? "scale-150 bg-gold"
-                              : i < stage
-                                ? "bg-brass group-hover/stop:bg-brass-soft"
-                                : "bg-cream/35 group-hover/stop:bg-cream",
-                          )}
-                        />
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-                <div aria-hidden className="relative flex justify-between md:hidden">
-                  {stages.map((name, i) => (
-                    <span key={name} className="flex h-8 w-11 items-center justify-center">
-                      <span
-                        className={cn(
-                          "h-1.5 w-1.5 rounded-full transition-colors duration-500",
-                          i === stage ? "bg-gold" : i < stage ? "bg-brass" : "bg-cream/35",
-                        )}
-                      />
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <ButtonLink href="#pillars" onClick={toPillars} size="lg">
+              {green.primaryCta}
+            </ButtonLink>
+            <ButtonLink href={contactHref(locale, "partnership")} size="lg" variant="outline-light">
+              {green.secondaryCta}
+            </ButtonLink>
           </motion.div>
         </div>
+
+        {/* Tour panel: current stage, progress through the seven stages, pause. Under the
+            copy on smaller screens; from lg it stands at the foot of the frame, on the right. */}
+        {/* Hidden with CSS under reduced motion (no tour), so server and client markup match. */}
+        <motion.div
+          data-reveal
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: EASE, delay: 0.9 }}
+          className="mt-12 motion-reduce:hidden md:max-w-[26rem] lg:absolute lg:bottom-16 lg:right-[clamp(1.25rem,4vw,3.5rem)] lg:mt-0 lg:w-[22rem] xl:w-[26rem]"
+        >
+          <div className="rounded-lg bg-forest-950/90 p-4 md:p-5">
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={() => setPlaying((p) => !p)}
+                aria-label={playing ? green.tourPause : green.tourPlay}
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream/10 text-cream transition-colors duration-300 hover:bg-cream/20"
+              >
+                <PlayIcon playing={playing} />
+              </button>
+              <div aria-hidden className="relative h-11 min-w-0 flex-1">
+                {stages.map((name, i) => (
+                  <div
+                    key={name}
+                    className={cn(
+                      "absolute inset-0 flex items-center transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)]",
+                      i === stage ? "translate-y-0 opacity-100" : i < stage ? "-translate-y-2 opacity-0" : "translate-y-2 opacity-0",
+                    )}
+                  >
+                    <span className="truncate text-[1.0625rem] leading-tight tracking-[-0.01em] text-cream">{name}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Progress rail with a stop per stage; the stops seek the tour on wider screens. */}
+            <div className="relative mt-3">
+              <div aria-hidden className="absolute inset-x-[1.375rem] top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-cream/15">
+                <motion.div style={{ scaleX: progress }} className="h-full origin-left bg-gold" />
+              </div>
+              <ol aria-label={green.stagesLabel} className="relative hidden justify-between md:flex">
+                {stages.map((name, i) => (
+                  <li key={name} className="flex">
+                    <button
+                      type="button"
+                      onClick={() => seek(i)}
+                      aria-label={name}
+                      aria-current={i === stage ? "step" : undefined}
+                      className="group/stop inline-flex h-11 w-11 items-center justify-center rounded-full"
+                    >
+                      <span
+                        className={cn(
+                          "h-1.5 w-1.5 rounded-full transition-[transform,background-color] duration-500",
+                          i === stage
+                            ? "scale-150 bg-gold"
+                            : i < stage
+                              ? "bg-brass group-hover/stop:bg-brass-soft"
+                              : "bg-cream/35 group-hover/stop:bg-cream",
+                        )}
+                      />
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              <div aria-hidden className="relative flex justify-between md:hidden">
+                {stages.map((name, i) => (
+                  <span key={name} className="flex h-8 w-11 items-center justify-center">
+                    <span
+                      className={cn(
+                        "h-1.5 w-1.5 rounded-full transition-colors duration-500",
+                        i === stage ? "bg-gold" : i < stage ? "bg-brass" : "bg-cream/35",
+                      )}
+                    />
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </motion.div>
     </section>
   );

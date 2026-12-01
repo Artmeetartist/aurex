@@ -1186,7 +1186,7 @@ const nl: SiteContent = {
   privacy: {
     hero: {
       eyebrow: "Juridisch",
-      title: "Privacyverklaring.",
+      title: "Privacy­verklaring.",
       intro: "Hoe wij omgaan met informatie die via deze website wordt verstrekt.",
     },
     updated: "Laatst bijgewerkt: september 2026",
@@ -1223,7 +1223,7 @@ const nl: SiteContent = {
         ],
       },
       {
-        title: "Verwerkingsverantwoordelijke",
+        title: "Verwerkings­verantwoordelijke",
         paragraphs: [
           "De identiteit en het geregistreerde adres van de verwerkingsverantwoordelijke worden op deze pagina gepubliceerd.",
         ],

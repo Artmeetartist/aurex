@@ -66,7 +66,7 @@ export function TypeOptions({
                   aria-describedby={error ? `${id}-desc ${errorId}` : `${id}-desc`}
                   className={cn(
                     "peer h-[1.125rem] w-[1.125rem] cursor-pointer appearance-none rounded-full border-2 transition-colors duration-300",
-                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current",
+                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current!",
                     tone.radio,
                   )}
                 />

@@ -239,6 +239,7 @@ export function InquiryForm({ locale, inquiry, defaultType, surface = "dark", cl
         {status === "success" ? (
           <motion.div
             key="success"
+            data-reveal
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -260,7 +261,7 @@ export function InquiryForm({ locale, inquiry, defaultType, surface = "dark", cl
               type="button"
               onClick={reset}
               variant={surface === "dark" ? "outline-light" : "outline-dark"}
-              className="mt-10"
+              className={cn("mt-10", tone.focus)}
             >
               {inquiry.success.again}
             </Button>
@@ -268,6 +269,7 @@ export function InquiryForm({ locale, inquiry, defaultType, surface = "dark", cl
         ) : (
           <motion.form
             key="form"
+            data-reveal
             ref={attachForm}
             noValidate
             onSubmit={onSubmit}
@@ -417,6 +419,7 @@ export function InquiryForm({ locale, inquiry, defaultType, surface = "dark", cl
                 {failure && (
                   <motion.p
                     key={status}
+                    data-reveal
                     role="alert"
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -434,7 +437,7 @@ export function InquiryForm({ locale, inquiry, defaultType, surface = "dark", cl
                   type="submit"
                   size="lg"
                   aria-disabled={submitting || undefined}
-                  className={cn("w-full justify-between sm:w-auto", submitting && "cursor-progress opacity-70")}
+                  className={cn("w-full justify-between sm:w-auto", tone.focus, submitting && "cursor-progress opacity-70")}
                 >
                   {submitting ? inquiry.submitting : inquiry.submit}
                 </Button>

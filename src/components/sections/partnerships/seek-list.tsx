@@ -7,11 +7,12 @@ export function SeekList({ items, className }: { items: string[]; className?: st
   return (
     <RevealGroup as="ul" className={cn("grid content-start gap-y-7 md:gap-y-9", className)}>
       {items.map((item) => (
-        <RevealItem as="li" key={item} className="flex items-start gap-5 md:gap-6">
-          <span aria-hidden className="mt-[0.45em] inline-flex shrink-0 text-mist">
-            <Check size={18} />
-          </span>
-          <p className="t-display-sm text-ivory [text-wrap:pretty]">{item}</p>
+        <RevealItem as="li" key={item}>
+          {/* The mark sits inside the line, so the statement starts on the column's edge. */}
+          <p className="t-display-sm flex items-start gap-5 text-ivory [text-wrap:pretty] md:gap-6">
+            <Check size={18} className="mt-[0.45em] shrink-0 text-mist" />
+            {item}
+          </p>
         </RevealItem>
       ))}
     </RevealGroup>

@@ -52,7 +52,7 @@ export function GreenStatement({ locale, content }: { locale: Locale; content: S
 
   return (
     <div className="container-x relative grid gap-12 pb-[clamp(4.5rem,8.5vw,7.5rem)] lg:grid-cols-12 lg:gap-x-6">
-      <div className="lg:col-span-7 lg:flex lg:flex-col lg:justify-center">
+      <div className="lg:col-span-7">
         <LitStatement text={copy.statement} className="t-display-md max-w-[24ch] text-cream" />
         <Reveal>
           <p className="t-lead mt-8 max-w-[34rem] text-cream/90 md:mt-10">{copy.statementText}</p>

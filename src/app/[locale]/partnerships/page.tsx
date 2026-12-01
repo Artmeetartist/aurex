@@ -39,18 +39,21 @@ export default async function PartnershipsPage({ params }: PageProps<"/[locale]/
         breadcrumb={{ home: common.breadcrumbHome, homeHref: href(locale, "home"), current: nav.labels.partnerships }}
       />
 
-      {/* Partnership models: the heading beside a picture of the corridors, then the four routes in. */}
-      <section className="surface-ivory section-y">
+      {/* Partnership models: the heading beside a picture of the corridors, then the four routes in.
+          On phones the heading starts below the first screen instead of being cut by it. */}
+      <section className="surface-ivory section-y max-md:pt-[max(4.5rem,calc(12svh+1rem))]">
         <div className="container-x">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-6">
             <SectionHeading
               title={partnerships.models.title}
               intro={partnerships.models.intro}
               tone="dark"
-              size="md"
-              className="lg:col-span-5"
+              className="lg:col-span-6"
             />
-            <Reveal delay={0.1} className="relative aspect-[16/9] overflow-hidden rounded-xl bg-ivory-300 lg:col-span-6 lg:col-start-7">
+            <Reveal
+              delay={0.1}
+              className="relative aspect-[16/9] overflow-hidden rounded-xl bg-ivory-300 lg:col-span-6 lg:col-start-7 lg:aspect-[2/1]"
+            >
               <Still name="still-portland" />
             </Reveal>
           </div>
@@ -65,9 +68,9 @@ export default async function PartnershipsPage({ params }: PageProps<"/[locale]/
           <OfferGrid items={partnerships.offer.items} className="mt-14 md:mt-20" />
 
           <div className="mt-24 grid gap-12 md:mt-32 lg:grid-cols-12 lg:gap-x-6">
-            <div className="lg:col-span-5">
-              <SectionHeading title={partnerships.seek.title} intro={partnerships.seek.intro} size="md" />
-              <Reveal delay={0.1} className="relative mt-10 aspect-[4/3] overflow-hidden rounded-xl bg-ink-850 md:mt-12">
+            <div className="lg:col-span-6">
+              <SectionHeading title={partnerships.seek.title} intro={partnerships.seek.intro} />
+              <Reveal delay={0.1} className="relative mt-10 aspect-[3/2] overflow-hidden rounded-xl bg-ink-850 md:mt-12">
                 <Still name="still-coast" />
               </Reveal>
             </div>
@@ -79,8 +82,8 @@ export default async function PartnershipsPage({ params }: PageProps<"/[locale]/
       {/* Process: the heading and a picture of the land routes beside the four steps. */}
       <section className="surface-ivory section-y">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-6">
-          <div className="lg:col-span-5">
-            <SectionHeading title={partnerships.process.title} intro={partnerships.process.intro} tone="dark" size="md" />
+          <div className="lg:col-span-6">
+            <SectionHeading title={partnerships.process.title} intro={partnerships.process.intro} tone="dark" />
             <Reveal delay={0.1} className="relative mt-10 aspect-[4/3] overflow-hidden rounded-xl bg-ivory-300 md:mt-12">
               <Still name="still-land" />
             </Reveal>

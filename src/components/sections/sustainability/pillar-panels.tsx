@@ -21,21 +21,22 @@ function Panel({ id, content }: { id: GreenPillarId; content: SiteContent }) {
 
   return (
     <li ref={ref} id={id} className="grid scroll-mt-24 gap-8 md:gap-10 lg:grid-cols-12 lg:gap-x-6">
-      {/* A closer view of the stage of the maquette that shows the pillar. */}
-      <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-forest-800 sm:aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[30rem]">
-        <motion.div style={{ y: imageY }} className="absolute -inset-y-[6%] inset-x-0 motion-reduce:!transform-none">
+      {/* A closer view of the stage of the maquette that shows the pillar: the still is
+          drawn a fifth larger than its frame, which also leaves room for the drift. */}
+      <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-forest-800 sm:aspect-[16/10] lg:col-span-6 lg:aspect-auto lg:min-h-[30rem]">
+        <motion.div style={{ y: imageY }} className="absolute -inset-[10%] motion-reduce:!transform-none">
           <Image
             src={stageStill(still.stage)}
             alt=""
             fill
-            sizes="(min-width: 1024px) 64vw, 125vw"
-            className="scale-[1.2] object-cover"
-            style={{ objectPosition: still.focus, transformOrigin: still.focus }}
+            sizes="(min-width: 1024px) 72vw, 150vw"
+            className="object-cover"
+            style={{ objectPosition: still.focus }}
           />
         </motion.div>
       </div>
 
-      <div className="flex flex-col justify-center lg:col-span-5 lg:py-8">
+      <div className="lg:col-span-5 lg:col-start-8">
         <Reveal y={12}>
           <PillarIcon id={id} size={44} className="text-brass-soft" />
           <h3 className="t-display-sm mt-6 text-cream">{pillar.name}</h3>
@@ -59,7 +60,7 @@ function Panel({ id, content }: { id: GreenPillarId; content: SiteContent }) {
 
 /**
  * The four pillars, one row each: a close view of the maquette beside the
- * pillar's scope and focus areas.
+ * pillar's scope and focus areas, which start on the page's split line.
  */
 export function PillarPanels({ content }: { content: SiteContent }) {
   const heading = content.sustainability.pillars;

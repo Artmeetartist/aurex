@@ -41,7 +41,7 @@ export function ModelCards({
 }) {
   const onInk = tone === "light";
   return (
-    <RevealGroup as="ul" stagger={0.06} className={cn("grid gap-2 md:grid-cols-2", className)}>
+    <RevealGroup as="ul" stagger={0.06} className={cn("grid gap-6 md:grid-cols-2", className)}>
       {partnerModels.map((id) => {
         const model = content.partnerModels[id];
         const type = inquiryFor(id);

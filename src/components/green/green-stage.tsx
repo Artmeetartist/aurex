@@ -19,14 +19,6 @@ const OUTRO = 0.865;
 
 type Phase = "intro" | "travel" | "outro";
 
-function Arrow({ className }: { className?: string }) {
-  return (
-    <svg width="22" height="8" viewBox="0 0 22 8" fill="none" aria-hidden className={className}>
-      <path d="M0 4h20.5M17.5 1l3 3-3 3" stroke="currentColor" strokeWidth="1" />
-    </svg>
-  );
-}
-
 /** One stage caption; only the current one is visible. */
 function Caption({ state, children }: { state: "active" | "past" | "future"; children: ReactNode }) {
   return (
@@ -188,7 +180,7 @@ export function GreenStage({ locale, content }: { locale: Locale; content: SiteC
               {stages.map((name, i) => {
                 const current = i === stage && phase !== "intro";
                 return (
-                  <li key={name} className="flex min-w-0 items-center gap-2">
+                  <li key={name} className="flex min-w-0">
                     <button
                       type="button"
                       onClick={() => goToStage(i)}
@@ -207,7 +199,6 @@ export function GreenStage({ locale, content }: { locale: Locale; content: SiteC
                       />
                       {name}
                     </button>
-                    {i < stages.length - 1 && <Arrow className="shrink-0 text-cream/30" />}
                   </li>
                 );
               })}
@@ -227,7 +218,7 @@ export function GreenStage({ locale, content }: { locale: Locale; content: SiteC
             ))}
           </div>
 
-          <div aria-hidden className="relative mt-4 h-0.5 bg-cream/15 md:mt-5">
+          <div aria-hidden className="relative mt-4 h-[3px] overflow-hidden rounded-full bg-cream/15 md:mt-5">
             <motion.div style={{ scaleX: travel }} className="h-full origin-left bg-gold" />
           </div>
         </div>

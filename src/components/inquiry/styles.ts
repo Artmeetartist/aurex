@@ -2,6 +2,8 @@
  * Surface-aware class sets for the inquiry form.
  * "dark" sits on ink surfaces, "light" on ivory (deep teal for focus and links, for AA contrast).
  * Option tiles are tone steps with no outline; only the text controls keep a border.
+ * Focus colours are marked important: the form's dark panel can sit inside an
+ * ivory section, whose global focus colour (deep teal) would vanish on ink.
  */
 export type Surface = "dark" | "light";
 
@@ -14,7 +16,7 @@ export const tones = {
     control:
       "border-white/25 bg-white/[0.04] text-ivory placeholder:text-ivory/60 hover:border-white/40 focus:border-gold",
     controlInvalid: "border-[#e8a292]/80 hover:border-[#e8a292]",
-    focus: "focus-visible:outline-gold",
+    focus: "focus-visible:outline-gold!",
     error: "text-[#f0ab9c]",
     alert: "bg-[#f0ab9c]/[0.12] text-[#f5c1b5]",
     option: "bg-ink-700 hover:bg-ink-600",
@@ -37,9 +39,9 @@ export const tones = {
     faint: "text-ink/75",
     label: "text-ink/90",
     control:
-      "border-ink/25 bg-white/60 text-ink placeholder:text-ink/55 hover:border-ink/40 focus:border-gold-ink",
+      "border-ink/25 bg-white/60 text-ink placeholder:text-ink/65 hover:border-ink/40 focus:border-gold-ink",
     controlInvalid: "border-[#9f3a2c]/70 hover:border-[#9f3a2c]",
-    focus: "focus-visible:outline-gold-ink",
+    focus: "focus-visible:outline-gold-ink!",
     error: "text-[#9f3a2c]",
     alert: "bg-[#9f3a2c]/[0.08] text-[#8a2f22]",
     option: "bg-ivory-200 hover:bg-ivory-300",
