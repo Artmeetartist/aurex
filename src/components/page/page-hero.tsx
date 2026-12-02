@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { Photo } from "@/components/media/photo";
 import { MaskText } from "@/components/motion/reveal";
+import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import type { Photo as PhotoData } from "@/content/media";
 import type { PageHero as PageHeroContent } from "@/content/types";
 import { cn } from "@/lib/cn";
@@ -88,6 +89,13 @@ export function PageHero({
           hasImage ? "min-h-[88svh]" : "min-h-[70svh]",
         )}
       >
+        <BreadcrumbJsonLd
+          crumbs={[
+            { name: breadcrumb.home, href: breadcrumb.homeHref },
+            ...(breadcrumb.parent ? [{ name: breadcrumb.parent.label, href: breadcrumb.parent.href }] : []),
+            { name: breadcrumb.current },
+          ]}
+        />
         <motion.nav
           aria-label="Breadcrumb"
           data-reveal

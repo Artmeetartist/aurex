@@ -15,6 +15,17 @@ import "../globals.css";
 
 export const dynamicParams = false;
 
+/**
+ * Search engine ownership tokens (meta-tag method). Optional: verifying the
+ * domain with a DNS TXT record in Google Search Console needs neither.
+ */
+const searchVerification: Metadata["verification"] = {
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+  ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+    ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } }
+    : {}),
+};
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
@@ -25,11 +36,12 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const { meta } = await getContent(locale);
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: `${meta.siteName} — ${meta.tagline}`, template: `%s — ${meta.siteName}` },
+    title: { default: `${meta.siteName} — ${meta.pages.home.title}`, template: `%s — ${meta.siteName}` },
     description: meta.description,
     applicationName: meta.siteName,
     formatDetection: { telephone: false, email: false, address: false },
-    robots: { index: true, follow: true },
+    robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    verification: searchVerification,
   };
 }
 
@@ -96,7 +108,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             <SiteFooter locale={locale} content={content} />
           </SmoothScroll>
         </MotionProvider>
-        <JsonLd locale={locale} meta={content.meta} />
+        <JsonLd locale={locale} content={content} />
       </body>
     </html>
   );

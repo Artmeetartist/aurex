@@ -42,6 +42,8 @@ All variables are listed with comments in [`.env.example`](../.env.example). Non
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Production (recommended in Preview too) | Canonical origin, e.g. `https://www.example.com`, with no trailing slash. Used for canonical URLs, `hreflang`, `sitemap.xml`, `robots.txt`, Open Graph URLs and JSON-LD. On Vercel, if it is unset, `VERCEL_PROJECT_PRODUCTION_URL` is used, which may be the `*.vercel.app` domain. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Production | Public inquiries mailbox. Leave it empty until Coalliancex confirms the address; the contact page then shows its neutral "pending" text. |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Optional | Google Search Console token for the HTML-tag method (only the `content` value). Not needed when the domain is verified with a DNS TXT record, which is the recommended route. |
+| `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Optional | Bing Webmaster Tools `msvalidate.01` token. Not needed when Bing imports the site from Search Console. |
 | `RESEND_API_KEY` | Production | Enables inquiry email. |
 | `INQUIRY_TO_EMAIL` | Production | Recipients, comma-separated. |
 | `INQUIRY_FROM_EMAIL` | Production | Sender on a Resend-verified domain, e.g. `Coalliancex Website <website@example.com>`. |
@@ -169,4 +171,18 @@ NODE_ENV=production PORT=3000 npm run start
 - [ ] `/en/does-not-exist` returns the branded 404 with status `404`
 - [ ] Lighthouse and axe pass on the home page and one inner page, on mobile and desktop
 - [ ] Rate-limit strategy chosen (in-memory, Upstash or Vercel Firewall)
-- [ ] Search Console and Bing Webmaster Tools verified; sitemap submitted
+- [ ] Search Console and Bing Webmaster Tools verified; sitemap submitted (see [Search engines](#search-engines))
+
+## Search engines
+
+What the site already provides: a canonical URL and `hreflang` set (en, pl, nl, fr, plus `x-default`) on every page, `sitemap.xml` with every page in every language, `robots.txt`, Organization, WebSite and BreadcrumbList JSON-LD, Open Graph images per language, `llms.txt` for AI assistants, and a permanent redirect from `www.` to the bare domain (derived from `NEXT_PUBLIC_SITE_URL`).
+
+To get indexed:
+
+1. **Google Search Console:** add a *Domain* property for `coalliancex.com` and verify it with the DNS TXT record Google shows (Hostinger hPanel, DNS / Nameservers). The domain property covers `www`, `http` and every path.
+2. Submit `https://coalliancex.com/sitemap.xml` under Sitemaps.
+3. URL Inspection: inspect `https://coalliancex.com/en`, run the live test, then *Request indexing*. Repeat for the trade line pages.
+4. **Bing Webmaster Tools:** import the site from Search Console (no extra verification needed). Bing also feeds ChatGPT search and Copilot.
+5. Watch *Pages* (indexing) and *Performance* in Search Console. The brand query `coalliancex` should appear first; broader terms need links and content over months.
+
+Ranking signals that need Coalliancex's own facts (never placeholders): legal name, registered office and registration number (`src/content/facts.ts`, also added to the Organization JSON-LD), a LinkedIn company page (add it as `sameAs`), leadership profiles, and the public contact email.

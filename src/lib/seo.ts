@@ -16,10 +16,16 @@ export function localizedUrl(locale: Locale, route: RouteKey) {
   return `${siteUrl}/${locale}${routes[route]}`;
 }
 
+/**
+ * hreflang alternates for a route. The homepage's x-default is the bare domain:
+ * "/" picks the visitor's language (cookie, then Accept-Language) and redirects,
+ * which is the auto-redirecting homepage case x-default is meant for. Inner
+ * pages fall back to English.
+ */
 export function languageAlternates(route: RouteKey) {
   const languages: Record<string, string> = {};
   for (const l of locales) languages[localeMeta[l].htmlLang] = localizedUrl(l, route);
-  languages["x-default"] = localizedUrl(defaultLocale, route);
+  languages["x-default"] = route === "home" ? `${siteUrl}/` : localizedUrl(defaultLocale, route);
   return languages;
 }
 
@@ -60,7 +66,7 @@ export function tradeMetadata(locale: Locale, id: TradeSlugId, content: SiteCont
   const languages: Record<string, string> = {};
   for (const l of locales) languages[localeMeta[l].htmlLang] = tradeUrl(l, id);
   languages["x-default"] = tradeUrl(defaultLocale, id);
-  const title = `${trade.name} — ${content.nav.labels.trade}`;
+  const title = content.meta.tradeTitles[id];
   return {
     title,
     description: trade.intro,
@@ -72,6 +78,7 @@ export function tradeMetadata(locale: Locale, id: TradeSlugId, content: SiteCont
       title: `${title} — ${content.meta.siteName}`,
       description: trade.intro,
       locale: localeMeta[locale].ogLocale,
+      alternateLocale: locales.filter((l) => l !== locale).map((l) => localeMeta[l].ogLocale),
     },
     twitter: { card: "summary_large_image", title: `${title} — ${content.meta.siteName}`, description: trade.intro },
   };

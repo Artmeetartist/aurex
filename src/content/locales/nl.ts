@@ -9,43 +9,44 @@ const nl: SiteContent = {
       "Coalliancex is een internationale handels-, holding- en investeringsgroep met Europese wortels, opgezet om markten, partners en kapitaal over grenzen heen en voor de lange termijn met elkaar te verbinden.",
     pages: {
       home: {
-        title: "Waarde in beweging",
+        title: "Internationale handels- en investeringsgroep",
         description:
           "Internationale handels-, holding- en investeringsgroep met Europese wortels, opgezet om markten, partners en kapitaal over grenzen heen en voor de lange termijn met elkaar te verbinden.",
       },
       about: {
-        title: "Over Coalliancex",
+        title: "Over ons: een handelsgroep met Europese wortels",
         description:
           "Een groep met Europese wortels en een mondiale horizon: internationale handel, deelnemingen en investeringen vanuit één langetermijnfilosofie.",
       },
       trade: {
-        title: "Handel",
+        title: "Internationale handelslijnen",
         description:
           "Internationale handel, gestructureerd volgens Europese standaarden: voeding, medische producten, elektronische componenten en LARP & historische goederen, van inkoop tot distributie.",
       },
       sustainability: {
-        title: "Coalliancex Green",
+        title: "Groene transitie en duurzame handel",
         description:
           "De groene transitie: de strategische focus van Coalliancex op duurzame materialen, schone technologieën, grondstofefficiënte producten en toeleveringsketens met een lagere milieu-impact.",
       },
       portfolio: {
-        title: "Portfolio & investeringen",
+        title: "Portfolio en investeringsaanpak",
         description:
           "Hoe Coalliancex is opgezet om te investeren: geduldig kapitaal, strategische afstemming en governance voorop, in zes sectoren van strategisch belang.",
       },
       presence: {
-        title: "Wereldwijde aanwezigheid",
+        title: "Handelscorridors: Europa, Golfregio, India en Afrika",
         description:
           "Europa als kern, met strategische corridors naar de Golfregio, India en Afrika. Coalliancex is gebouwd rond corridors, niet rond afzonderlijke markten.",
       },
       partnerships: {
-        title: "Partnerschappen",
+        title: "Handels- en investeringspartnerschappen",
         description:
           "Partnermodellen voor producenten, distributeurs, bedrijven, instellingen en co-investeerders wier standaarden en horizon aansluiten bij die van Coalliancex.",
       },
       contact: {
         title: "Contact",
-        description: "Partnerschaps-, investerings-, zakelijke en algemene aanvragen aan Coalliancex.",
+        description: 
+          "Neem contact op met Coalliancex, de internationale handels- en investeringsgroep met Europese wortels, voor partnerschaps-, investerings-, zakelijke en algemene aanvragen.",
       },
       privacy: {
         title: "Privacyverklaring",
@@ -63,6 +64,13 @@ const nl: SiteContent = {
         title: "Cookiebeleid",
         description: "Welke cookies de Coalliancex-website plaatst en waarom: één taalvoorkeur, geen tracking.",
       },
+    },
+    /** Search titles for the trade line pages (/trade/[slug]). */
+    tradeTitles: {
+      food: "Handel in voeding",
+      medical: "Handel in medische producten",
+      electronics: "Handel in elektronische componenten",
+      larp: "Handel in LARP & historische goederen",
     },
   },
 

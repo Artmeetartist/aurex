@@ -9,43 +9,44 @@ const en: SiteContent = {
       "Coalliancex is a European-rooted international trading, holding and investment group, built to connect markets, partners and capital across borders for the long term.",
     pages: {
       home: {
-        title: "Value in motion",
+        title: "International Trading & Investment Group",
         description:
           "A European-rooted international trading, holding and investment group, built to connect markets, partners and capital across borders for the long term.",
       },
       about: {
-        title: "About Coalliancex",
+        title: "About Us: A European-Rooted Trading Group",
         description:
           "A European-rooted group with a global horizon: international trading, holdings and investment under one long-term philosophy.",
       },
       trade: {
-        title: "Trade",
+        title: "International Trade Lines",
         description:
           "International trade structured to European standards: food, medical, electronic components and LARP & historical goods, from sourcing to distribution.",
       },
       sustainability: {
-        title: "Coalliancex Green",
+        title: "Green Transition & Sustainable Trade",
         description:
           "The Green Transition: Coalliancex's strategic focus on sustainable materials, clean technologies, resource-efficient products and lower-impact supply chains.",
       },
       portfolio: {
-        title: "Portfolio & investments",
+        title: "Portfolio & Investment Approach",
         description:
           "How Coalliancex is built to invest: patient capital, strategic alignment and governance first, across six sectors of strategic interest.",
       },
       presence: {
-        title: "Global presence",
+        title: "Trade Corridors: Europe, Gulf, India & Africa",
         description:
           "Europe at the core, with strategic corridors to the Gulf, India and Africa. Coalliancex is built around corridors, not single markets.",
       },
       partnerships: {
-        title: "Partnerships",
+        title: "Trade & Investment Partnerships",
         description:
           "Partnership models for producers, distributors, corporates, institutions and co-investors whose standards and horizon match Coalliancex's own.",
       },
       contact: {
-        title: "Contact",
-        description: "Partnership, investment, corporate and general inquiries to Coalliancex.",
+        title: "Contact Us",
+        description: 
+          "Contact Coalliancex, the European-rooted international trading and investment group, about partnership, investment, corporate and general inquiries.",
       },
       privacy: {
         title: "Privacy notice",
@@ -63,6 +64,13 @@ const en: SiteContent = {
         title: "Cookie policy",
         description: "The cookies the Coalliancex website sets and why: one language preference, no tracking.",
       },
+    },
+    /** Search titles for the trade line pages (/trade/[slug]). */
+    tradeTitles: {
+      food: "Food Trade & Sourcing",
+      medical: "Medical Supply Trade",
+      electronics: "Electronic Components Trade",
+      larp: "LARP & Historical Goods Trade",
     },
   },
 

@@ -9,43 +9,44 @@ const fr: SiteContent = {
       "Coalliancex est un groupe international de négoce, de participations et d’investissement aux racines européennes, conçu pour relier marchés, partenaires et capitaux par-delà les frontières, dans la durée.",
     pages: {
       home: {
-        title: "La valeur en mouvement",
+        title: "Groupe international de négoce et d’investissement",
         description:
           "Groupe international de négoce, de participations et d’investissement aux racines européennes, conçu pour relier marchés, partenaires et capitaux par-delà les frontières, dans la durée.",
       },
       about: {
-        title: "À propos de Coalliancex",
+        title: "À propos : un groupe de négoce aux racines européennes",
         description:
           "Un groupe aux racines européennes et à l’horizon mondial : négoce international, participations et investissement, sous une même philosophie de long terme.",
       },
       trade: {
-        title: "Négoce",
+        title: "Lignes de négoce international",
         description:
           "Un négoce international structuré selon les standards européens : alimentaire, médical, composants électroniques, LARP & objets historiques, de l’approvisionnement à la distribution.",
       },
       sustainability: {
-        title: "Coalliancex Green",
+        title: "Transition verte et commerce durable",
         description:
           "La transition verte : l’axe stratégique de Coalliancex consacré aux matériaux durables, aux technologies propres, aux produits économes en ressources et aux chaînes d’approvisionnement à moindre impact.",
       },
       portfolio: {
-        title: "Portefeuille & investissements",
+        title: "Portefeuille et approche d’investissement",
         description:
           "Comment Coalliancex entend investir : capital patient, alignement stratégique et gouvernance avant tout, dans six secteurs d’intérêt stratégique.",
       },
       presence: {
-        title: "Présence mondiale",
+        title: "Corridors commerciaux : Europe, Golfe, Inde et Afrique",
         description:
           "L’Europe au cœur, avec des corridors stratégiques vers le Golfe, l’Inde et l’Afrique. Coalliancex s’organise autour de corridors, non de marchés isolés.",
       },
       partnerships: {
-        title: "Partenariats",
+        title: "Partenariats commerciaux et d’investissement",
         description:
           "Modèles de partenariat pour producteurs, distributeurs, entreprises, institutions et co-investisseurs qui partagent les standards et l’horizon de Coalliancex.",
       },
       contact: {
         title: "Contact",
-        description: "Demandes de partenariat, d’investissement, d’entreprise et d’ordre général adressées à Coalliancex.",
+        description: 
+          "Contactez Coalliancex, groupe international de négoce et d’investissement aux racines européennes, pour toute demande de partenariat, d’investissement, d’entreprise ou d’ordre général.",
       },
       privacy: {
         title: "Politique de confidentialité",
@@ -63,6 +64,13 @@ const fr: SiteContent = {
         title: "Politique relative aux cookies",
         description: "Les cookies déposés par le site Coalliancex et leur finalité : une préférence de langue, aucun suivi.",
       },
+    },
+    /** Search titles for the trade line pages (/trade/[slug]). */
+    tradeTitles: {
+      food: "Négoce alimentaire",
+      medical: "Négoce de produits médicaux",
+      electronics: "Négoce de composants électroniques",
+      larp: "Négoce LARP & objets historiques",
     },
   },
 

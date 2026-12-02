@@ -9,43 +9,44 @@ const pl: SiteContent = {
       "Coalliancex to międzynarodowa grupa handlowa, holdingowa i inwestycyjna o europejskich korzeniach, stworzona, by długofalowo łączyć rynki, partnerów i kapitał ponad granicami.",
     pages: {
       home: {
-        title: "Wartość w ruchu",
+        title: "Międzynarodowa grupa handlowa i inwestycyjna",
         description:
           "Międzynarodowa grupa handlowa, holdingowa i inwestycyjna o europejskich korzeniach, zbudowana z myślą o długofalowym łączeniu rynków, partnerów i kapitału ponad granicami.",
       },
       about: {
-        title: "O grupie Coalliancex",
+        title: "O nas: grupa handlowa o europejskich korzeniach",
         description:
           "Grupa o europejskich korzeniach i globalnym horyzoncie: handel międzynarodowy, działalność holdingowa i inwestycje w ramach jednej długoterminowej filozofii.",
       },
       trade: {
-        title: "Handel",
+        title: "Międzynarodowe linie handlowe",
         description:
           "Handel międzynarodowy zorganizowany według europejskich standardów: żywność, produkty medyczne, komponenty elektroniczne oraz LARP i artykuły historyczne, od pozyskania towarów po dystrybucję.",
       },
       sustainability: {
-        title: "Coalliancex Green",
+        title: "Zielona transformacja i zrównoważony handel",
         description:
           "Zielona transformacja: strategiczny kierunek Coalliancex obejmujący zrównoważone materiały, czyste technologie, produkty oszczędzające zasoby i łańcuchy dostaw o mniejszym wpływie na środowisko.",
       },
       portfolio: {
-        title: "Portfel i inwestycje",
+        title: "Portfel i podejście inwestycyjne",
         description:
           "Założenia inwestycyjne Coalliancex: cierpliwy kapitał, spójność strategiczna i priorytet ładu korporacyjnego w sześciu sektorach strategicznego zainteresowania.",
       },
       presence: {
-        title: "Globalna obecność",
+        title: "Korytarze handlowe: Europa, Zatoka Perska, Indie, Afryka",
         description:
           "Europa w centrum i strategiczne korytarze do regionu Zatoki Perskiej, Indii i Afryki. Coalliancex opiera się na korytarzach, a nie na pojedynczych rynkach.",
       },
       partnerships: {
-        title: "Partnerstwa",
+        title: "Partnerstwa handlowe i inwestycyjne",
         description:
           "Modele partnerstwa dla producentów, dystrybutorów, przedsiębiorstw, instytucji i współinwestorów, których standardy i horyzont odpowiadają standardom Coalliancex.",
       },
       contact: {
         title: "Kontakt",
-        description: "Zapytania partnerskie, inwestycyjne, korporacyjne i ogólne kierowane do grupy Coalliancex.",
+        description: 
+          "Skontaktuj się z Coalliancex, międzynarodową grupą handlową i inwestycyjną o europejskich korzeniach, w sprawie partnerstwa, inwestycji, współpracy korporacyjnej lub innej.",
       },
       privacy: {
         title: "Polityka prywatności",
@@ -63,6 +64,13 @@ const pl: SiteContent = {
         title: "Polityka plików cookie",
         description: "Pliki cookie ustawiane przez stronę Coalliancex i ich cel: jedno ustawienie języka, bez śledzenia.",
       },
+    },
+    /** Search titles for the trade line pages (/trade/[slug]). */
+    tradeTitles: {
+      food: "Handel żywnością",
+      medical: "Handel produktami medycznymi",
+      electronics: "Handel komponentami elektronicznymi",
+      larp: "Handel artykułami LARP i historycznymi",
     },
   },
 

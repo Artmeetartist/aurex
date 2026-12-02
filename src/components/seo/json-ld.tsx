@@ -1,6 +1,7 @@
 import { company } from "@/content/facts";
 import type { SiteContent } from "@/content/types";
 import { localeMeta, type Locale } from "@/i18n/config";
+import { tradeIds } from "@/lib/routes";
 import { siteUrl } from "@/lib/seo";
 
 /**
@@ -10,9 +11,11 @@ import { siteUrl } from "@/lib/seo";
  * docs/SOURCE_OF_TRUTH.md). Address, phone, founders, founding date and
  * social profiles are deliberately absent until Coalliancex confirms them;
  * `legalName` and `email` appear automatically once they are set in facts.ts
- * / NEXT_PUBLIC_CONTACT_EMAIL.
+ * / NEXT_PUBLIC_CONTACT_EMAIL. `knowsAbout` lists the trade lines and the green
+ * focus the site itself presents, nothing more.
  */
-export function JsonLd({ locale, meta }: { locale: Locale; meta: SiteContent["meta"] }) {
+export function JsonLd({ locale, content }: { locale: Locale; content: SiteContent }) {
+  const { meta } = content;
   const organizationId = `${siteUrl}/#organization`;
 
   const data = {
@@ -32,6 +35,7 @@ export function JsonLd({ locale, meta }: { locale: Locale; meta: SiteContent["me
         },
         description: meta.description,
         slogan: meta.tagline,
+        knowsAbout: [...tradeIds.map((id) => content.trades[id].name), content.home.trade.greenLabel],
         ...(company.email ? { email: company.email } : {}),
       },
       {
@@ -46,6 +50,31 @@ export function JsonLd({ locale, meta }: { locale: Locale; meta: SiteContent["me
     ],
   };
 
+  return <JsonLdScript data={data} />;
+}
+
+type Crumb = { name: string; href?: string };
+
+/**
+ * BreadcrumbList for an inner page, mirroring the visible breadcrumb. Hrefs
+ * are site-relative ("/en/trade"); the last crumb is the current page and,
+ * as Google allows, carries no URL.
+ */
+export function BreadcrumbJsonLd({ crumbs }: { crumbs: Crumb[] }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      ...(c.href && i < crumbs.length - 1 ? { item: `${siteUrl}${c.href}` } : {}),
+    })),
+  };
+  return <JsonLdScript data={data} />;
+}
+
+function JsonLdScript({ data }: { data: object }) {
   return (
     <script
       type="application/ld+json"
@@ -54,3 +83,4 @@ export function JsonLd({ locale, meta }: { locale: Locale; meta: SiteContent["me
     />
   );
 }
+

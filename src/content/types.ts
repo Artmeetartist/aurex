@@ -56,6 +56,8 @@ export type SiteContent = {
     signature: string;
     description: string;
     pages: Record<RouteKey, PageMeta>;
+    /** Search titles for the trade line pages, e.g. "Food Trade & Sourcing". */
+    tradeTitles: Record<TradeId, string>;
   };
 
   nav: {

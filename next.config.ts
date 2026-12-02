@@ -24,6 +24,25 @@ const securityHeaders = [
 const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
 const isProduction = process.env.NODE_ENV === "production";
 
+/**
+ * The canonical host (NEXT_PUBLIC_SITE_URL, e.g. https://coalliancex.com).
+ * Requests for its www twin are sent there permanently, so search engines see
+ * one site instead of two copies.
+ */
+const canonicalOrigin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+const canonicalHost = canonicalOrigin ? new URL(canonicalOrigin).host : null;
+const wwwRedirect =
+  canonicalOrigin && canonicalHost && !canonicalHost.startsWith("www.")
+    ? [
+        {
+          source: "/:path*",
+          has: [{ type: "host" as const, value: `www.${canonicalHost}` }],
+          destination: `${canonicalOrigin}/:path*`,
+          permanent: true,
+        },
+      ]
+    : [];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   /**
@@ -40,6 +59,7 @@ const nextConfig: NextConfig = {
   /** Consolidated pages keep their old URLs working. */
   async redirects() {
     return [
+      ...wwwRedirect,
       { source: "/:locale(en|pl|nl|fr)/businesses", destination: "/:locale/trade", permanent: true },
       { source: "/:locale(en|pl|nl|fr)/leadership", destination: "/:locale/about#leadership", permanent: true },
       { source: "/:locale(en|pl|nl|fr)/sectors", destination: "/:locale/trade", permanent: true },
