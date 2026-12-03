@@ -5,13 +5,15 @@ import { useReducedMotion, type MotionValue } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { MarketId } from "@/content/types";
+import { SCENE_COLORS } from "@/lib/palette";
+import { usePalette } from "@/lib/use-palette";
 
 export type GlobeMarket = { id: MarketId; lat: number; lng: number; label: string };
 
 type GlobeData = { regions: string[]; stride: number; points: number[] };
 
-const ACCENT = new THREE.Color("#8dc63f");
-const TEAL = new THREE.Color("#009999");
+/** Scene colours for the active palette (src/lib/palette.ts). */
+type SceneColors = (typeof SCENE_COLORS)[keyof typeof SCENE_COLORS];
 const DEG = Math.PI / 180;
 
 /** Region indices in public/data/globe.json → markets they light up. */
@@ -47,6 +49,9 @@ const dotsVertex = /* glsl */ `
   uniform float uActiveB;
   uniform float uPixelRatio;
   uniform float uMotion;
+  uniform vec3 uLand;
+  uniform vec3 uAccent;
+  uniform vec3 uLit;
   varying float vAlpha;
   varying vec3 vColor;
   void main() {
@@ -56,10 +61,7 @@ const dotsVertex = /* glsl */ `
     float isFocus = step(0.5, aRegion);
     float isLit = (uActiveA < 0.0) ? 0.0 :
       max(1.0 - step(0.5, abs(aRegion - uActiveA)), 1.0 - step(0.5, abs(aRegion - uActiveB)));
-    vec3 land = vec3(0.42, 0.58, 0.57);
-    vec3 accent = vec3(0.553, 0.776, 0.247);
-    vec3 lit = vec3(0.86, 0.96, 0.62);
-    vColor = mix(mix(land, accent, isFocus), lit, isLit);
+    vColor = mix(mix(uLand, uAccent, isFocus), uLit, isLit);
     float twinkle = 1.0 - uMotion * 0.18 * (0.5 + 0.5 * sin(uTime * 1.2 + aSeed * 6.2831));
     vAlpha = smoothstep(-0.1, 0.4, facing) * mix(0.38, 0.95, isFocus) * twinkle;
     float size = mix(2.1, 2.9, isFocus) + isLit * 1.3;
@@ -89,12 +91,12 @@ const sphereVertex = /* glsl */ `
 `;
 const sphereFragment = /* glsl */ `
   uniform vec3 uGold;
+  uniform vec3 uBase;
   varying vec3 vNormal;
   varying vec3 vView;
   void main() {
     float rim = pow(1.0 - max(dot(vNormal, vView), 0.0), 3.0);
-    vec3 base = vec3(0.004, 0.13, 0.13);
-    gl_FragColor = vec4(base + uGold * rim * 0.35, 1.0);
+    gl_FragColor = vec4(uBase + uGold * rim * 0.35, 1.0);
   }
 `;
 const atmosphereFragment = /* glsl */ `
@@ -133,7 +135,7 @@ const arcFragment = /* glsl */ `
 `;
 
 // ── Scene pieces ─────────────────────────────────────────────────
-function Dots({ data, focus, reduced }: { data: GlobeData; focus: MarketId | null; reduced: boolean }) {
+function Dots({ data, focus, reduced, colors }: { data: GlobeData; focus: MarketId | null; reduced: boolean; colors: SceneColors }) {
   const { gl } = useThree();
   const material = useRef<THREE.ShaderMaterial>(null);
 
@@ -164,8 +166,11 @@ function Dots({ data, focus, reduced }: { data: GlobeData; focus: MarketId | nul
       uActiveB: { value: -1 },
       uPixelRatio: { value: Math.min(gl.getPixelRatio(), 2) },
       uMotion: { value: reduced ? 0 : 1 },
+      uLand: { value: new THREE.Color(colors.land) },
+      uAccent: { value: new THREE.Color(colors.accent) },
+      uLit: { value: new THREE.Color(colors.lit) },
     }),
-    [gl, reduced],
+    [gl, reduced, colors],
   );
 
   useEffect(() => {
@@ -203,12 +208,14 @@ function Arc({
   offset,
   emphasis,
   reduced,
+  colors,
 }: {
   from: GlobeMarket;
   to: GlobeMarket;
   offset: number;
   emphasis: boolean;
   reduced: boolean;
+  colors: SceneColors;
 }) {
   const geometry = useMemo(() => {
     const a = latLngToVec3(from.lat, from.lng);
@@ -232,9 +239,9 @@ function Arc({
       uTime: { value: reduced ? 0.35 : 0 },
       uOffset: { value: offset },
       uEmphasis: { value: 0 },
-      uColor: { value: ACCENT.clone().lerp(new THREE.Color("#d8f0b0"), 0.25) },
+      uColor: { value: new THREE.Color(colors.accent).lerp(new THREE.Color(colors.lit), 0.25) },
     }),
-    [offset, reduced],
+    [offset, reduced, colors],
   );
 
   useFrame((_, dt) => {
@@ -261,7 +268,7 @@ function Arc({
   );
 }
 
-function Marker({ market, active, reduced }: { market: GlobeMarket; active: boolean; reduced: boolean }) {
+function Marker({ market, active, reduced, colors }: { market: GlobeMarket; active: boolean; reduced: boolean; colors: SceneColors }) {
   const group = useRef<THREE.Group>(null);
   const ring = useRef<THREE.Mesh>(null);
   const position = useMemo(() => latLngToVec3(market.lat, market.lng, 1.006), [market]);
@@ -283,17 +290,17 @@ function Marker({ market, active, reduced }: { market: GlobeMarket; active: bool
     <group ref={group} position={position}>
       <mesh>
         <circleGeometry args={[active ? 0.019 : 0.014, 24]} />
-        <meshBasicMaterial color={active ? "#e4f5c4" : "#99cc00"} transparent opacity={0.95} depthWrite={false} />
+        <meshBasicMaterial color={active ? colors.lit : colors.bright} transparent opacity={0.95} depthWrite={false} />
       </mesh>
       <mesh ref={ring}>
         <ringGeometry args={[0.018, 0.022, 40]} />
-        <meshBasicMaterial color="#8dc63f" transparent opacity={0.6} depthWrite={false} side={THREE.DoubleSide} />
+        <meshBasicMaterial color={colors.accent} transparent opacity={0.6} depthWrite={false} side={THREE.DoubleSide} />
       </mesh>
     </group>
   );
 }
 
-function Graticule() {
+function Graticule({ color }: { color: string }) {
   const geometry = useMemo(() => {
     const pts: number[] = [];
     const r = 1.001;
@@ -317,7 +324,7 @@ function Graticule() {
   }, []);
   return (
     <lineSegments geometry={geometry}>
-      <lineBasicMaterial color="#33b3b3" transparent opacity={0.09} depthWrite={false} />
+      <lineBasicMaterial color={color} transparent opacity={0.09} depthWrite={false} />
     </lineSegments>
   );
 }
@@ -330,6 +337,7 @@ function Globe({
   scroll,
   drag,
   reduced,
+  colors,
 }: {
   data: GlobeData;
   markets: GlobeMarket[];
@@ -338,6 +346,7 @@ function Globe({
   scroll?: MotionValue<number>;
   drag: () => { dx: number; dy: number; active: boolean; lastInteraction: number };
   reduced: boolean;
+  colors: SceneColors;
 }) {
   const tilt = useRef<THREE.Group>(null);
   const spin = useRef<THREE.Group>(null);
@@ -345,6 +354,11 @@ function Globe({
   const userOffset = useRef({ x: 0, y: 0 });
   const clock = useRef(0);
   const byId = useMemo(() => Object.fromEntries(markets.map((m) => [m.id, m])) as Record<MarketId, GlobeMarket>, [markets]);
+  const sphereUniforms = useMemo(
+    () => ({ uGold: { value: new THREE.Color(colors.glow) }, uBase: { value: new THREE.Color(colors.base) } }),
+    [colors],
+  );
+  const atmosphereUniforms = useMemo(() => ({ uGold: { value: new THREE.Color(colors.glow) } }), [colors]);
 
   useFrame((_, dt) => {
     if (!tilt.current || !spin.current) return;
@@ -376,10 +390,10 @@ function Globe({
       <group ref={spin} rotation={[0, home.y, 0]}>
         <mesh>
           <sphereGeometry args={[1, 96, 96]} />
-          <shaderMaterial vertexShader={sphereVertex} fragmentShader={sphereFragment} uniforms={{ uGold: { value: TEAL } }} />
+          <shaderMaterial vertexShader={sphereVertex} fragmentShader={sphereFragment} uniforms={sphereUniforms} />
         </mesh>
-        <Graticule />
-        <Dots data={data} focus={focus} reduced={reduced} />
+        <Graticule color={colors.line} />
+        <Dots data={data} focus={focus} reduced={reduced} colors={colors} />
         {corridors.map(([a, b], i) => (
           <Arc
             key={`${a}-${b}`}
@@ -388,10 +402,11 @@ function Globe({
             offset={i * 0.37}
             emphasis={!!focus && (focus === a || focus === b || (focus === "eu" && (a === "pl" || b === "pl")))}
             reduced={reduced}
+            colors={colors}
           />
         ))}
         {markets.map((m) => (
-          <Marker key={m.id} market={m} active={focus === m.id} reduced={reduced} />
+          <Marker key={m.id} market={m} active={focus === m.id} reduced={reduced} colors={colors} />
         ))}
       </group>
       <mesh scale={1.12}>
@@ -399,7 +414,7 @@ function Globe({
         <shaderMaterial
           vertexShader={sphereVertex}
           fragmentShader={atmosphereFragment}
-          uniforms={{ uGold: { value: TEAL } }}
+          uniforms={atmosphereUniforms}
           side={THREE.BackSide}
           transparent
           depthWrite={false}
@@ -427,6 +442,8 @@ export default function GlobeScene({
 }) {
   const [data, setData] = useState<GlobeData | null>(null);
   const reduced = !!useReducedMotion();
+  // A palette change rebuilds the scene (keyed below) with that palette's colours.
+  const palette = usePalette();
   const drag = useRef({ dx: 0, dy: 0, active: false, lastInteraction: 0 });
   const last = useRef<{ x: number; y: number } | null>(null);
 
@@ -482,7 +499,17 @@ export default function GlobeScene({
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           style={{ cursor: "grab" }}
         >
-          <Globe data={data} markets={markets} corridors={corridors} focus={focus} scroll={scroll} drag={consumeDrag} reduced={reduced} />
+          <Globe
+            key={palette}
+            data={data}
+            markets={markets}
+            corridors={corridors}
+            focus={focus}
+            scroll={scroll}
+            drag={consumeDrag}
+            reduced={reduced}
+            colors={SCENE_COLORS[palette]}
+          />
         </Canvas>
       )}
     </div>

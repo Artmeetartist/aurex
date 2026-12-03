@@ -5,6 +5,10 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useReducedMotion, type MotionValue } from "motion/react";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { SCENE_COLORS } from "@/lib/palette";
+import { usePalette } from "@/lib/use-palette";
+
+type SceneColors = (typeof SCENE_COLORS)[keyof typeof SCENE_COLORS];
 
 /** Mark geometry in the logo's 40×40 SVG space → centred 3D units. */
 const S = 1 / 15;
@@ -65,7 +69,7 @@ const EXTRUDE: THREE.ExtrudeGeometryOptions = {
   curveSegments: 4,
 };
 
-function Mark({ scroll, reduced }: { scroll?: MotionValue<number>; reduced: boolean }) {
+function Mark({ scroll, reduced, colors }: { scroll?: MotionValue<number>; reduced: boolean; colors: SceneColors }) {
   const group = useRef<THREE.Group>(null);
   const pointer = useRef({ x: 0, y: 0 });
 
@@ -108,7 +112,7 @@ function Mark({ scroll, reduced }: { scroll?: MotionValue<number>; reduced: bool
     <group ref={group}>
       <mesh geometry={legs} castShadow>
         <meshPhysicalMaterial
-          color="#023b3b"
+          color={colors.metal}
           metalness={0.85}
           roughness={0.22}
           clearcoat={1}
@@ -117,13 +121,13 @@ function Mark({ scroll, reduced }: { scroll?: MotionValue<number>; reduced: bool
         />
       </mesh>
       <mesh geometry={bar}>
-        <meshPhysicalMaterial color="#8dc63f" metalness={0.75} roughness={0.2} clearcoat={0.6} envMapIntensity={1.5} />
+        <meshPhysicalMaterial color={colors.accent} metalness={0.75} roughness={0.2} clearcoat={0.6} envMapIntensity={1.5} />
       </mesh>
     </group>
   );
 }
 
-function Orbits({ reduced }: { reduced: boolean }) {
+function Orbits({ reduced, colors }: { reduced: boolean; colors: SceneColors }) {
   const a = useRef<THREE.Mesh>(null);
   const b = useRef<THREE.Mesh>(null);
   useFrame((_, dt) => {
@@ -135,11 +139,11 @@ function Orbits({ reduced }: { reduced: boolean }) {
     <>
       <mesh ref={a} rotation={[1.2, 0.2, 0]}>
         <torusGeometry args={[1.75, 0.0035, 8, 200]} />
-        <meshBasicMaterial color="#8dc63f" transparent opacity={0.55} />
+        <meshBasicMaterial color={colors.accent} transparent opacity={0.55} />
       </mesh>
       <mesh ref={b} rotation={[1.45, -0.5, 0.4]}>
         <torusGeometry args={[2.05, 0.0025, 8, 200]} />
-        <meshBasicMaterial color="#33b3b3" transparent opacity={0.4} />
+        <meshBasicMaterial color={colors.line} transparent opacity={0.4} />
       </mesh>
     </>
   );
@@ -155,6 +159,8 @@ export default function EmblemScene({
   className?: string;
 }) {
   const reduced = !!useReducedMotion();
+  const palette = usePalette();
+  const colors = SCENE_COLORS[palette];
 
   return (
     <div className={className}>
@@ -165,15 +171,15 @@ export default function EmblemScene({
         gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
       >
         <Float speed={reduced ? 0 : 1.2} rotationIntensity={0.15} floatIntensity={reduced ? 0 : 0.5}>
-          <Mark scroll={scroll} reduced={reduced} />
+          <Mark scroll={scroll} reduced={reduced} colors={colors} />
         </Float>
-        <Orbits reduced={reduced} />
-        <Environment resolution={256} frames={1}>
-          <color attach="background" args={["#011e1e"]} />
+        <Orbits reduced={reduced} colors={colors} />
+        <Environment key={palette} resolution={256} frames={1}>
+          <color attach="background" args={[colors.envBg]} />
           <Lightformer form="rect" intensity={3.2} color="#f2fffb" position={[0, 4, 2]} scale={[8, 1.4, 1]} rotation-x={Math.PI / 2} />
-          <Lightformer form="rect" intensity={2.4} color="#bfeee6" position={[-4, 0.5, 1]} scale={[1, 6, 1]} rotation-y={Math.PI / 2} />
+          <Lightformer form="rect" intensity={2.4} color={colors.envCool} position={[-4, 0.5, 1]} scale={[1, 6, 1]} rotation-y={Math.PI / 2} />
           <Lightformer form="rect" intensity={1.6} color="#ffffff" position={[4, -0.5, 1]} scale={[0.6, 6, 1]} rotation-y={-Math.PI / 2} />
-          <Lightformer form="ring" intensity={1.4} color="#009999" position={[0, 0, -6]} scale={5} />
+          <Lightformer form="ring" intensity={1.4} color={colors.glow} position={[0, 0, -6]} scale={5} />
           <Lightformer form="rect" intensity={0.8} color="#ffffff" position={[0, -3, 3]} scale={[6, 0.4, 1]} rotation-x={-Math.PI / 2} />
         </Environment>
       </Canvas>

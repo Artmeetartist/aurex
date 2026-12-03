@@ -20,7 +20,7 @@ const base =
   "group/btn inline-flex items-center justify-center gap-3 text-center rounded-[4px] sm:whitespace-nowrap font-medium tracking-[-0.005em] transition-[background-color,border-color,color] duration-300 ease-out disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  gold: "bg-gold text-ink hover:bg-[#a3d45a] active:bg-[#7fb536]",
+  gold: "bg-gold text-ink hover:bg-[color-mix(in_oklab,var(--color-gold),white_18%)] active:bg-[color-mix(in_oklab,var(--color-gold),black_10%)]",
   glass: "bg-ink-950 text-ivory hover:bg-ivory hover:text-ink",
   "outline-light": "bg-ink-700 text-ivory hover:bg-ink-600",
   "outline-dark": "bg-ivory-300 text-ink hover:bg-ink hover:text-ivory",

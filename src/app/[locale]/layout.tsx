@@ -5,9 +5,11 @@ import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
+import { DesignSwitch } from "@/components/preview/design-switch";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getContent } from "@/content/repository";
 import { isLocale, localeMeta, locales } from "@/i18n/config";
+import { DEFAULT_PALETTE, paletteScript } from "@/lib/palette";
 import { href, tradeHref, tradeIds } from "@/lib/routes";
 import { siteUrl } from "@/lib/seo";
 import { sans, serif } from "../fonts";
@@ -58,8 +60,16 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const content = await getContent(locale);
 
   return (
-    <html lang={localeMeta[locale].htmlLang} className={`${sans.variable} ${serif.variable}`}>
+    // data-palette: the colour theme. The head script swaps it for a previewer's saved choice
+    // before first paint, hence suppressHydrationWarning.
+    <html
+      lang={localeMeta[locale].htmlLang}
+      className={`${sans.variable} ${serif.variable}`}
+      data-palette={DEFAULT_PALETTE}
+      suppressHydrationWarning
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: paletteScript }} />
         {/* Without JavaScript, scroll reveals never run: show everything. */}
         <noscript>
           <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}[style*="translateY(1"]{transform:none!important}`}</style>
@@ -109,6 +119,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           </SmoothScroll>
         </MotionProvider>
         <JsonLd locale={locale} content={content} />
+        {/* Design and colour preview switch: hidden for visitors; shows in development or after opening a preview. */}
+        <DesignSwitch active="current" palettes currentHref={`/${locale}`} />
       </body>
     </html>
   );

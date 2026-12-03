@@ -62,6 +62,84 @@
   --breakpoint-3xl: 112rem;
 }
 
+/* ── Colour themes ────────────────────────────────────────────
+   Switchable palettes (src/lib/palette.ts). Each one re-points the same roles:
+   ink (dark surfaces, text on light), teal (brand mid tone for glows), gold
+   (the accent: primary buttons with ink text, accent words on dark), gold-ink
+   (accent text on light), ivory (light surfaces, text on dark), stone and
+   mist (muted text). "original" is the @theme above. Every text pairing is
+   AA or better (ink on accent ≥ 6.2:1, muted text ≥ 5.3:1). */
+html[data-palette="teal"] {
+  --color-ink-950: #002b2b;
+  --color-ink: #003a3a;
+  --color-ink-850: #004242;
+  --color-ink-800: #004c4c;
+  --color-ink-700: #005858;
+  --color-ink-600: #006767;
+  --color-teal: #00b3b3;
+  --color-teal-dark: #009999;
+  --color-teal-darker: #006666;
+  --color-gold: #8dc63f;
+  --color-gold-bright: #a3d45a;
+  --color-gold-soft: #c3e28f;
+  --color-gold-ink: #006666;
+  --color-ivory: #eef5f4;
+  --color-ivory-200: #deece9;
+  --color-ivory-300: #cbe0dc;
+  --color-stone: #4f5e5b;
+  --color-mist: #b2dad6;
+  --color-mist-dim: #8fc3be;
+}
+html[data-palette="cobalt"] {
+  --color-ink-950: #061340;
+  --color-ink: #0a1b55;
+  --color-ink-850: #0f2366;
+  --color-ink-800: #152c78;
+  --color-ink-700: #1d378b;
+  --color-ink-600: #29469e;
+  --color-teal: #2f6bff;
+  --color-teal-dark: #0b3cc1;
+  --color-teal-darker: #082c8f;
+  --color-gold: #ff7a1a;
+  --color-gold-bright: #ff8c38;
+  --color-gold-soft: #ffc08f;
+  --color-gold-ink: #0b3cc1;
+  --color-ivory: #f2f5fb;
+  --color-ivory-200: #e3e9f6;
+  --color-ivory-300: #d0daef;
+  --color-stone: #4e5872;
+  --color-mist: #b6c5ec;
+  --color-mist-dim: #91a5d8;
+}
+html[data-palette="navy"] {
+  --color-ink-950: #060c1a;
+  --color-ink: #0b1529;
+  --color-ink-850: #101d36;
+  --color-ink-800: #172744;
+  --color-ink-700: #203254;
+  --color-ink-600: #2c4168;
+  --color-teal: #3a86e0;
+  --color-teal-dark: #1d5fa8;
+  --color-teal-darker: #164680;
+  --color-gold: #f5b323;
+  --color-gold-bright: #ffc547;
+  --color-gold-soft: #fbdc94;
+  --color-gold-ink: #1d5fa8;
+  --color-ivory: #f3f5f8;
+  --color-ivory-200: #e5e9ef;
+  --color-ivory-300: #d3d9e2;
+  --color-stone: #535b69;
+  --color-mist: #b5c1d6;
+  --color-mist-dim: #8f9db6;
+}
+/* Coalliancex Green is a sub-brand: its forest surfaces keep the lime accent
+   whatever the site palette. */
+html[data-palette] [class*="bg-forest-"] {
+  --color-gold: #8dc63f;
+  --color-gold-bright: #99cc00;
+  --color-gold-soft: #c3e28f;
+}
+
 /* ── Fluid typography ─────────────────────────────────────────
    Two faces: Source Serif (display, roman) and Hanken Grotesk (text and
    figures). The scale is kept to a handful of steps:
@@ -185,15 +263,26 @@
 }
 
 /* Legibility scrims over footage and photographs: one neutral ink, alpha
-   only. These are the only gradients on the page. */
+   only. These are the only gradients on the page. They follow the palette's
+   deepest ink. */
 @utility scrim-up {
-  background-image: linear-gradient(to top, rgb(2 12 12 / 0.92), rgb(2 12 12 / 0.45) 45%, rgb(2 12 12 / 0.08));
+  background-image: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--color-ink-950) 92%, transparent),
+    color-mix(in oklab, var(--color-ink-950) 45%, transparent) 45%,
+    color-mix(in oklab, var(--color-ink-950) 8%, transparent)
+  );
 }
 @utility scrim-down {
-  background-image: linear-gradient(to bottom, rgb(2 12 12 / 0.8), rgb(2 12 12 / 0));
+  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--color-ink-950) 80%, transparent), transparent);
 }
 @utility scrim-right {
-  background-image: linear-gradient(to right, rgb(2 12 12 / 0.78), rgb(2 12 12 / 0.25) 55%, rgb(2 12 12 / 0));
+  background-image: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--color-ink-950) 78%, transparent),
+    color-mix(in oklab, var(--color-ink-950) 25%, transparent) 55%,
+    transparent
+  );
 }
 /* Retired: headlines no longer use gradient text. */
 @utility text-gold-gradient {
