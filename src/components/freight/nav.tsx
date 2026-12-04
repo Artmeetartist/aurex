@@ -12,6 +12,7 @@ import { GreenLoop, tradeIcons } from "@/components/trade/trade-icons";
 import type { TradeId } from "@/content/types";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
+import { ThemeMenu, type ThemeMenuLabels } from "./theme-menu";
 
 type LinkItem = { label: string; href: string };
 
@@ -35,6 +36,8 @@ export type FxNavProps = {
   menuLabel: string;
   closeLabel: string;
   languageLabel: string;
+  /** The theme menu's copy (design, colour theme, home hero). */
+  theme: ThemeMenuLabels;
 };
 
 /** Is `href` the current page or one of its children? */
@@ -45,12 +48,12 @@ function isCurrent(pathname: string, href: string) {
 /**
  * The site header, on every page: logo, the primary links (Trade opens a menu
  * of the four trade lines and Coalliancex Green), the language switcher and
- * one brand action to the contact page. It slides away while the reader
+ * one brand action to the contact page, plus the theme menu. It slides away while the reader
  * scrolls down and returns as soon as they scroll up. Below xl the links live
  * in a full-screen menu (a native modal dialog, so focus, Escape and the inert
  * page come for free).
  */
-export function FxNav({ locale, homeHref, label, links, trade, cta, menuLabel, closeLabel, languageLabel }: FxNavProps) {
+export function FxNav({ locale, homeHref, label, links, trade, cta, menuLabel, closeLabel, languageLabel, theme }: FxNavProps) {
   const pathname = usePathname() ?? "";
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
@@ -127,7 +130,7 @@ export function FxNav({ locale, homeHref, label, links, trade, cta, menuLabel, c
             <span className="fx-wide text-[1rem] tracking-[0.02em] xl:text-[0.9375rem] 2xl:text-[1rem]">Coalliancex</span>
           </Link>
           <nav aria-label={label} className="hidden xl:block">
-            <ul className="flex items-center gap-5 2xl:gap-7">
+            <ul className="flex items-center gap-4 2xl:gap-7">
               {links.map((l) =>
                 l.trade ? (
                   <TradeMenu key={l.href} data={trade} active={isCurrent(pathname, l.href)} />
@@ -151,6 +154,7 @@ export function FxNav({ locale, homeHref, label, links, trade, cta, menuLabel, c
             </ul>
           </nav>
           <div className="flex items-center gap-2">
+            <ThemeMenu design="freight" labels={theme} homeHref={homeHref} />
             <Suspense fallback={null}>
               <LanguageMenu locale={locale} label={languageLabel} className="hidden xl:block" />
             </Suspense>

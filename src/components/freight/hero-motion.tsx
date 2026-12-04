@@ -10,7 +10,7 @@ import { useScrollRange } from "./scroll";
 import { useReducedMotionSafe } from "./use-media";
 
 /**
- * Motion: the yard on film (previewer-only; the film and its posters can have
+ * Motion: the yard on film (a visitor's choice in the theme menu; the film and its posters can have
  * a version per theme, see theme-media.ts). A looping background video, rendered from the
  * 3D scene in tools/hero-film: the reach stacker lifts a Coalliancex container
  * off the stack, turns, lowers it onto a waiting truck, and the truck drives

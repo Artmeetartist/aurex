@@ -25,6 +25,17 @@ const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, imm
 const isProduction = process.env.NODE_ENV === "production";
 
 /**
+ * Pages (HTML and their RSC payloads) must not be stored by a shared cache.
+ * The same URL answers in two designs: Freight, or Classic for a previewer
+ * with the cookie cx_design=classic (src/proxy.ts). Hostinger's CDN keys its
+ * cache on the URL alone, so with Next's default `s-maxage` for static pages
+ * it handed the cached Freight page to Classic previewers. `private` keeps
+ * the CDN out; the browser still keeps a copy and revalidates it by ETag.
+ * The pages stay prerendered, so the server answers from its own cache.
+ */
+const pageCache = [{ key: "Cache-Control", value: "private, no-cache, max-age=0, must-revalidate" }];
+
+/**
  * The canonical host (NEXT_PUBLIC_SITE_URL, e.g. https://coalliancex.com).
  * Requests for its www twin are sent there permanently, so search engines see
  * one site instead of two copies.
@@ -75,6 +86,9 @@ const nextConfig: NextConfig = {
         ? [
             { source: "/media/:path*", headers: immutable },
             { source: "/data/:path*", headers: immutable },
+            // Every locale page; the per-locale share images keep Next's caching.
+            { source: "/:locale(en|pl|nl|fr)", headers: pageCache },
+            { source: "/:locale(en|pl|nl|fr)/:path((?!opengraph-image$).*)", headers: pageCache },
           ]
         : []),
     ];

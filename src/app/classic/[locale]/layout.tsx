@@ -5,11 +5,10 @@ import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
-import { ThemeSwitch } from "@/components/freight/theme-switch";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getContent } from "@/content/repository";
 import { isLocale, localeMeta } from "@/i18n/config";
-import { DEFAULT_PALETTE, paletteScript } from "@/lib/palette";
+import { DEFAULT_PALETTE, paletteScript, swatchCss } from "@/lib/palette";
 import { href, tradeHref, tradeIds } from "@/lib/routes";
 import { siteUrl } from "@/lib/seo";
 import { sans } from "../../fonts";
@@ -21,8 +20,8 @@ import "../../globals.css";
  * Do not migrate these pages to the Freight kit; they deliberately use the
  * original design's components (src/components/layout, home, page, sections,
  * trade, ui …). src/proxy.ts serves this tree at the normal URLs to a
- * previewer whose cookie cx_design=classic (set by the design switch or a
- * ?design=classic link); everyone else gets the Freight pages.
+ * visitor whose cookie cx_design=classic (set by the theme menu in the header
+ * or a ?design=classic link); everyone else gets the Freight pages.
  *
  * Rendered per request: the response is private and never stored by a shared
  * cache, so it can never be served to someone who did not choose it.
@@ -50,7 +49,7 @@ export async function generateMetadata({ params }: LayoutProps<"/classic/[locale
     description: meta.description,
     applicationName: meta.siteName,
     formatDetection: { telephone: false, email: false, address: false },
-    // Previewers only: never indexed (search engines always get the Freight pages).
+    // A visitor's choice: never indexed (search engines always get the Freight pages).
     robots: { index: false, follow: false },
     verification: searchVerification,
   };
@@ -69,7 +68,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/c
   const content = await getContent(locale);
 
   return (
-    // data-palette: the colour theme. The head script swaps it for a previewer's saved choice
+    // data-palette: the colour theme. The head script swaps it for the visitor's saved choice
     // before first paint, hence suppressHydrationWarning.
     <html
       lang={localeMeta[locale].htmlLang}
@@ -79,6 +78,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/c
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: paletteScript }} />
+        {/* The theme menu's current swatch, per colour theme. */}
+        <style dangerouslySetInnerHTML={{ __html: swatchCss }} />
         {/* Without JavaScript, scroll reveals never run: show everything. */}
         <noscript>
           <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}[style*="translateY(1"]{transform:none!important}`}</style>
@@ -103,6 +104,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/c
                 close: content.nav.close,
                 language: content.nav.language,
                 primaryLabel: content.nav.primaryLabel,
+                theme: content.nav.theme,
                 trade: {
                   label: content.nav.labels.trade,
                   hubHref: href(locale, "trade"),
@@ -128,8 +130,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/c
           </SmoothScroll>
         </MotionProvider>
         <JsonLd locale={locale} content={content} />
-        {/* Design and colour switch: previewers only (shows in development or after any ?palette= / ?design= link). */}
-        <ThemeSwitch design="classic" />
       </body>
     </html>
   );

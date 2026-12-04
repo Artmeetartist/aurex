@@ -2,8 +2,8 @@ import { match } from "@formatjs/intl-localematcher";
 import Negotiator from "negotiator";
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, isLocale, LOCALE_COOKIE, locales } from "@/i18n/config";
+import { HERO_COOKIE, isHeroId } from "@/components/freight/hero-ids";
 import { CLASSIC_PREFIX, DESIGN_COOKIE, isDesignId } from "@/lib/design";
-import { PREVIEW_COOKIE } from "@/lib/palette";
 import { routes, tradeSlugs } from "@/lib/routes";
 
 function preferredLocale(request: NextRequest) {
@@ -42,13 +42,15 @@ const knownPaths = new Set(
  */
 const shareImagePaths = new Set(locales.map((l) => `/${l}/opengraph-image`));
 
-/** Saves a design choice (and marks the visitor as a previewer) on a redirect response. */
+/** Saves a design choice on a redirect response. Freight is the default, so it clears the cookie. */
 function withDesign(response: NextResponse, design: "freight" | "classic") {
   if (design === "classic") response.cookies.set(DESIGN_COOKIE, "classic", cookieOptions);
   else response.cookies.delete(DESIGN_COOKIE);
-  response.cookies.set(PREVIEW_COOKIE, "1", cookieOptions);
   return response;
 }
+
+/** Internal route of the home with a chosen hero (src/app/[locale]/hero/[hero]). */
+const HERO_ROUTE = "/hero";
 
 export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
@@ -59,6 +61,17 @@ export function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.searchParams.delete("design");
     return withDesign(NextResponse.redirect(url), asked);
+  }
+
+  // A hero link (?hero=night, ?hero=motion, ?hero=day): save the choice, then load the clean URL.
+  const hero = searchParams.get("hero");
+  if (isHeroId(hero)) {
+    const url = request.nextUrl.clone();
+    url.searchParams.delete("hero");
+    const response = NextResponse.redirect(url);
+    if (hero === "day") response.cookies.delete(HERO_COOKIE);
+    else response.cookies.set(HERO_COOKIE, hero, cookieOptions);
+    return response;
   }
 
   // The classic tree is internal: a direct /classic/... URL switches to Classic and opens the real address.
@@ -78,12 +91,21 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // A previewer who chose Classic gets the first website at the same URL. Its
-  // pages render per request (private, never stored by a shared cache), so
-  // everyone else keeps getting the static Freight page.
+  // A visitor who chose Classic gets the first website at the same URL. Its
+  // pages render per request; no page is stored by a shared cache (the
+  // Cache-Control header in next.config.ts), so nobody gets another's design.
   if (request.cookies.get(DESIGN_COOKIE)?.value === "classic") {
     const url = request.nextUrl.clone();
     url.pathname = `${CLASSIC_PREFIX}${pathname}`;
+    return NextResponse.rewrite(url);
+  }
+
+  // A visitor who chose the Night or Motion hero gets the home with it, at the home's URL.
+  const homeLocale = locales.find((l) => pathname === `/${l}` || pathname === `/${l}/`);
+  const savedHero = request.cookies.get(HERO_COOKIE)?.value;
+  if (homeLocale && isHeroId(savedHero) && savedHero !== "day") {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${homeLocale}${HERO_ROUTE}/${savedHero}`;
     return NextResponse.rewrite(url);
   }
 

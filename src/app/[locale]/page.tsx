@@ -12,9 +12,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 }
 
 /**
- * The home, in the Freight design. Statically rendered per locale: no cookies or
- * search params here. The hero version (Day by default) is a previewer-only
- * choice applied on the client (see FxHeroes).
+ * The home, in the Freight design, with the Day hero. Statically rendered per
+ * locale: no cookies or search params here. A visitor who picked Night or
+ * Motion in the theme menu gets ./hero/[hero] at this same address instead
+ * (src/proxy.ts).
  */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;

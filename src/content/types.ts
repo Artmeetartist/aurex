@@ -68,6 +68,16 @@ export type SiteContent = {
     language: string;
     skipToContent: string;
     primaryLabel: string;
+    /** The theme menu in the header: the design, the colour theme and the home page's opening. */
+    theme: {
+      button: string;
+      design: string;
+      designs: { freight: { label: string; note: string }; classic: { label: string; note: string } };
+      colour: string;
+      palettes: { original: string; teal: string; cobalt: string; navy: string };
+      hero: string;
+      heroes: { day: string; night: string; motion: string };
+    };
   };
 
   common: {

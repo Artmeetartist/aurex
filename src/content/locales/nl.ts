@@ -95,6 +95,18 @@ const nl: SiteContent = {
     language: "Taal",
     skipToContent: "Naar de inhoud",
     primaryLabel: "Hoofdmenu",
+    theme: {
+      button: "Thema",
+      design: "Ontwerp",
+      designs: {
+        freight: { label: "Freight", note: "De nieuwe site" },
+        classic: { label: "Klassiek", note: "De eerste site" },
+      },
+      colour: "Kleuren",
+      palettes: { original: "Origineel", teal: "Petrol", cobalt: "Kobalt", navy: "Marine" },
+      hero: "Startpagina",
+      heroes: { day: "Dag", night: "Nacht", motion: "Beweging" },
+    },
   },
 
   common: {

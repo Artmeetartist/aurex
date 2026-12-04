@@ -8,7 +8,7 @@ are all a page builder needs.
 
 - Tokens and themes: `src/app/freight.css` (Tailwind exposure in `src/app/globals.css`, `@theme inline`)
 - Theme list (labels, swatches, browser colour, WebGL colours): `src/lib/palette.ts`
-- Shell: `src/app/[locale]/layout.tsx` (FxNav, `<main id="main">`, FxFooter, ThemeSwitch)
+- Shell: `src/app/[locale]/layout.tsx` (FxNav with the theme menu, `<main id="main">`, FxFooter)
 - Page kit: `src/components/freight/kit/` (import from `@/components/freight/kit`)
 - Theme pictures: `src/components/freight/theme-media.ts`
 - Home only: `src/components/freight/freight-home.tsx` and its scenes
@@ -107,12 +107,11 @@ Themes: `original` (default for every visitor: teal-black bands, lime),
 `teal` (brand teal bands, bright lime), `cobalt` (cobalt and orange), `navy`
 (deep navy and amber).
 
-- Open any page with `?palette=original|teal|cobalt|navy`. The link saves the
-  theme (cookie `cx_palette`) and marks you as a previewer (`cx_preview=1`),
-  which shows the floating theme switch (bottom right). In development the
-  switch always shows.
-- Ordinary visitors never see the switch and always get Original. A head
-  script applies a saved theme before first paint (no flash).
+- Every visitor picks a theme in the header's **theme menu**
+  (`src/components/freight/theme-menu.tsx`, section 8), saved in the cookie
+  `cx_palette` for 180 days. A link with `?palette=original|teal|cobalt|navy`
+  does the same. A first visit gets Original. A head script applies a saved
+  theme before first paint (no flash).
 - Switching cross-fades (View Transitions) and fires `cx:palette` so WebGL
   scenes recolour (`SCENE_COLORS` in palette.ts; read the theme with
   `usePalette()` from `@/lib/use-palette`).
@@ -223,13 +222,12 @@ on purpose: a react-dom `preload()` called in a **server** component becomes a
 hint in the page's RSC payload, and React applies it wherever that payload
 arrives, including the prefetch of a linked page, so every page that links to
 Contact would download the Contact truck at high priority. Never call
-`preload()` for a themed picture from a server component. A previewer on
-another theme sees Chrome's "preloaded but not used" notice for that file;
-ordinary visitors always get the default.
+`preload()` for a themed picture from a server component. A visitor on
+another theme than Original sees Chrome's "preloaded but not used" notice for
+that file (harmless).
 
 The Motion hero films are in `THEME_FILMS` (videos cannot come from CSS; the
-Motion hero only renders for previewers, after hydration, and picks the film
-from `usePalette()`). `sea.jpg`, `sky.jpg` and the aerial stills
+Motion hero picks the film from `usePalette()`). `sea.jpg`, `sky.jpg` and the aerial stills
 (`/media/stills/still-*.webp`) are natural photographs re-tinted to the theme
 by `.fx-water-tint` (an overlay in `mix-blend-mode: color` of `--fx-sea`, see
 FxStill); they need no variants. The cargo photographs (`/media/freight/cargo-*.jpg`),
@@ -530,9 +528,21 @@ home; inner pages stay calm.
 - `FxFooter` (every page): statement, contact action, group / trade /
   inquiry links, rights line with the signature, legal links, languages, back
   to top. Company details appear only once set in `src/content/facts.ts`.
-- `ThemeSwitch`: previewer-only (section 3).
-- The home's hero version (Day default; Night, Motion) is previewer-only too:
-  `?hero=night|motion|day` or the in-hero switch (cookie `cx_fx_hero`).
+- `ThemeMenu` (`src/components/freight/theme-menu.tsx`), in the header of
+  both designs, for every visitor: a button (the current theme's swatch, plus
+  "Theme" where there is room; swatch only from xl to 2xl, where the six
+  links need the space) opening a panel with three groups: **Design**
+  (Freight, Classic), **Colour** (the four themes) and, on the Freight home
+  only, **Home page** (the hero: Day, Night, Motion). Colour and hero apply at
+  once and the panel stays open to compare; a design change reloads. On phones
+  the panel spans the screen under the header. Copy: `nav.theme` in the
+  content model. Escape and an outside click close it.
+- The home's hero (Day default; Night, Motion): cookie `cx_fx_hero`, set by
+  the menu (`src/components/freight/hero-store.ts`) or a `?hero=` link (the
+  proxy saves it and redirects). The proxy serves a saved Night or Motion from
+  `src/app/[locale]/hero/[hero]` at the home's URL (rendered per request, so
+  the first paint is already the right hero); `/<locale>/hero/...` itself
+  answers 404.
 
 ## 9. Responsive and accessibility
 
@@ -567,8 +577,8 @@ home; inner pages stay calm.
 
 ## 10. Classic: the first website, kept behind the design switch
 
-Freight is the site everyone gets. The first Coalliancex website ("Classic")
-is kept, complete and unchanged, so previewers can compare the two designs.
+Freight is the default. The first Coalliancex website ("Classic") is kept,
+complete and unchanged, and every visitor can switch to it in the theme menu.
 
 - **Where:** `src/app/classic/[locale]/` is its own root layout (the original
   shell: SiteHeader, SiteFooter, Lenis, serif display face, the original
@@ -579,16 +589,23 @@ is kept, complete and unchanged, so previewers can compare the two designs.
   not delete those components while Classic exists.**
 - **How it is served:** `src/proxy.ts` rewrites every locale URL to
   `/classic/<same path>` when the cookie `cx_design=classic` is set, so Classic
-  shows at the normal addresses. The classic layout is `force-dynamic`: its
-  responses are `no-store`, so no shared cache can hand Classic to someone who
-  did not choose it, and the Freight pages stay static.
-- **How to switch:** the design row of the preview switch
-  (`src/components/freight/theme-switch.tsx`, `design` prop; `setDesign` in
+  shows at the normal addresses. The classic layout is `force-dynamic`, and the
+  Freight pages stay static (prerendered).
+- **Caching:** one URL answers in two designs, so no shared cache may store a
+  page. Hostinger's CDN keys on the URL alone and caches anything with Next's
+  default `s-maxage`, which handed the cached Freight page to visitors who
+  chose Classic (seen live on 2026-12-04). The same goes for the home's hero. `next.config.ts` therefore sends
+  `Cache-Control: private, no-cache, max-age=0, must-revalidate` on every
+  locale page in production (the share images keep Next's caching). The
+  server still answers from its prerender cache, and browsers revalidate by
+  ETag. Never remove this header while Classic exists.
+- **How to switch:** the Design group of the theme menu (`ThemeMenu` with
+  `design="classic"` in Classic's SiteHeader; `setDesign` in
   `src/lib/design.ts` saves the cookie and reloads), or a link with
   `?design=classic` / `?design=freight`, or any `/classic/...` URL (the proxy
-  sets the cookie and redirects to the real address). All of them mark the
-  visitor as a previewer. The colour theme (`cx_palette`) is shared: Classic
-  uses its own original palette overrides for the same four theme ids.
+  sets the cookie and redirects to the real address). The colour theme
+  (`cx_palette`) is shared: Classic uses its own original palette overrides
+  for the same four theme ids. Classic has no hero choice.
 - **SEO:** search engines never send the cookie, so they only ever get
   Freight. Classic pages are additionally `noindex`, and `/classic/...` URLs
   only redirect. The sitemap lists Freight URLs only.

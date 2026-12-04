@@ -3,13 +3,12 @@ import { notFound } from "next/navigation";
 import { FxFooter } from "@/components/freight/footer";
 import { FxNav } from "@/components/freight/nav";
 import { themeImageCss } from "@/components/freight/theme-media";
-import { ThemeSwitch } from "@/components/freight/theme-switch";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getContent } from "@/content/repository";
 import { isLocale, localeMeta, locales } from "@/i18n/config";
-import { DEFAULT_PALETTE, PALETTES, paletteScript } from "@/lib/palette";
+import { DEFAULT_PALETTE, PALETTES, paletteScript, swatchCss } from "@/lib/palette";
 import { contactHref, href, navRoutes, tradeHref, tradeIds } from "@/lib/routes";
 import { siteUrl } from "@/lib/seo";
 import { sans, wide } from "../fonts";
@@ -49,7 +48,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 }
 
 export const viewport: Viewport = {
-  // The default theme's brand band; the head script swaps it for a previewer's theme.
+  // The default theme's brand band; the head script swaps it for the visitor's saved theme.
   themeColor: PALETTES.find((p) => p.id === DEFAULT_PALETTE)?.themeColor,
   colorScheme: "light",
   width: "device-width",
@@ -63,7 +62,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   return (
     // The whole site is the Freight design (html.fx, src/app/freight.css). data-palette is the
-    // colour theme: the head script swaps it for a previewer's saved choice before first paint,
+    // colour theme: the head script swaps it for the visitor's saved choice before first paint,
     // hence suppressHydrationWarning.
     <html
       lang={localeMeta[locale].htmlLang}
@@ -74,7 +73,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <head>
         <script dangerouslySetInnerHTML={{ __html: paletteScript }} />
         {/* Theme-specific pictures (src/components/freight/theme-media.ts): one CSS variable per image and theme. */}
-        <style dangerouslySetInnerHTML={{ __html: themeImageCss() }} />
+        <style dangerouslySetInnerHTML={{ __html: themeImageCss() + swatchCss }} />
         {/* Without JavaScript, scroll reveals never run: show everything. */}
         <noscript>
           <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}[style*="translateY(1"]{transform:none!important}`}</style>
@@ -114,6 +113,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
               menuLabel={content.nav.menu}
               closeLabel={content.nav.close}
               languageLabel={content.nav.language}
+              theme={content.nav.theme}
             />
             <main id="main" tabIndex={-1} className="outline-none">
               {children}
@@ -122,8 +122,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           </SmoothScroll>
         </MotionProvider>
         <JsonLd locale={locale} content={content} />
-        {/* Colour theme switch: hidden for visitors; shows in development or for a previewer (?palette= link). */}
-        <ThemeSwitch />
       </body>
     </html>
   );

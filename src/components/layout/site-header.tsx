@@ -8,6 +8,7 @@ import { Logo } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { Close, Menu } from "@/components/ui/icons";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
+import { ThemeMenu, type ThemeMenuLabels } from "@/components/freight/theme-menu";
 import { cn } from "@/lib/cn";
 import { contactHref, href, navRoutes, type RouteKey } from "@/lib/routes";
 import { LanguageSwitcher, rememberLocale, useLocalizedPath } from "./language-switcher";
@@ -20,6 +21,8 @@ type HeaderLabels = {
   close: string;
   language: string;
   primaryLabel: string;
+  /** The theme menu's copy (design and colour theme). */
+  theme: ThemeMenuLabels;
   trade: TradeMenuData;
 };
 
@@ -124,6 +127,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
           </nav>
 
           <div className="relative z-10 flex shrink-0 items-center gap-2.5">
+            <ThemeMenu design="classic" labels={nav.theme} homeHref={href(locale, "home")} />
             <Suspense>
               <LanguageSwitcher locale={locale} label={nav.language} className="hidden xl:block" />
             </Suspense>

@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/config";
 import { href, tradeHref } from "@/lib/routes";
 import { FxContact } from "./close";
 import { FxCorridors } from "./corridors";
+import type { HeroId } from "./hero-ids";
 import { FxHeroes } from "./heroes";
 import { FxJourney } from "./journey";
 import { FxOcean } from "./ocean";
@@ -24,7 +25,7 @@ import { FxWho } from "./who";
  * The header and footer come from the [locale] layout; the journey rail is the
  * home's own.
  */
-export function FreightHome({ locale: L, content }: { locale: Locale; content: SiteContent }) {
+export function FreightHome({ locale: L, content, hero = "day" }: { locale: Locale; content: SiteContent; hero?: HeroId }) {
   const { home, nav, trades, markets } = content;
   const [lead, rest] = splitAtLastComma(home.hero.title);
   const [reachLead, reachRest] = splitSentences(home.reach.title);
@@ -66,6 +67,7 @@ export function FreightHome({ locale: L, content }: { locale: Locale; content: S
   return (
     <>
       <FxHeroes
+        hero={hero}
         title={home.hero.signature}
         accent={home.hero.accent}
         intro={home.hero.intro}

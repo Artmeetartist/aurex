@@ -1,0 +1,255 @@
+"use client";
+
+import { CaretDown, Check } from "@phosphor-icons/react/dist/ssr";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import type { SiteContent } from "@/content/types";
+import { cn } from "@/lib/cn";
+import { DESIGNS, setDesign, type DesignId } from "@/lib/design";
+import { PALETTES } from "@/lib/palette";
+import { setPalette, usePalette } from "@/lib/use-palette";
+import { HERO_IDS } from "./hero-ids";
+import { setHero, useHero } from "./hero-store";
+
+export type ThemeMenuLabels = SiteContent["nav"]["theme"];
+
+/**
+ * Each design dresses the menu in its own materials: Freight's paper panel and
+ * --fx tokens, or the first website's ink panel and gold (the classic tree has
+ * no --fx tokens, hence two looks).
+ */
+const LOOKS = {
+  freight: {
+    // Where the phone panel starts: under the header.
+    wrap: "[--cx-menu-top:4.5rem]",
+    // xl to 2xl the header also holds the six links: the button shrinks to its swatch.
+    label: "hidden sm:inline xl:hidden 2xl:inline",
+    caret: "xl:hidden 2xl:block",
+    trigger:
+      "fx-label h-11 rounded-[6px] px-2.5 text-[0.75rem] text-fx-ink ring-1 ring-fx-line hover:bg-fx-soft aria-expanded:bg-fx-soft",
+    panel:
+      "rounded-[14px] bg-fx-paper text-fx-ink shadow-[0_30px_60px_-30px_color-mix(in_oklab,var(--fx-ink)_55%,transparent)] ring-1 ring-fx-line",
+    heading: "fx-label text-[0.6875rem] text-fx-mute",
+    option: "rounded-[10px] ring-1 ring-fx-line hover:bg-fx-soft",
+    on: "bg-fx-soft ring-2 ring-fx-brand",
+    name: "fx-label text-[0.75rem] text-fx-ink",
+    note: "text-fx-mute",
+    tileOn: "font-medium text-fx-ink",
+    check: "text-fx-brand",
+    swatch: "rounded-[4px]",
+    tile: "rounded-[4px]",
+    segment: "rounded-[8px] bg-fx-soft p-1",
+    segmentOn: "bg-fx-brand text-white shadow-sm",
+    segmentOff: "text-fx-ink hover:bg-fx-paper",
+    focus: "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fx-brand",
+    rule: "border-fx-line",
+  },
+  classic: {
+    wrap: "[--cx-menu-top:var(--header-h)]",
+    label: "hidden sm:inline xl:hidden 2xl:inline",
+    caret: "xl:hidden 2xl:block",
+    trigger: "h-11 rounded-[4px] bg-ink-700 px-3 text-[0.875rem] font-medium text-ivory hover:bg-ink-700/80",
+    panel: "rounded-[6px] bg-ink-950 text-ivory shadow-[0_30px_60px_-24px_rgb(0_0_0/0.6)] ring-1 ring-white/12",
+    heading: "text-[0.8125rem] font-medium text-mist",
+    option: "rounded-[4px] ring-1 ring-white/14 hover:bg-white/6",
+    on: "bg-white/8 ring-2 ring-gold",
+    name: "text-[0.875rem] font-medium text-ivory",
+    note: "text-ivory/60",
+    tileOn: "font-medium text-ivory",
+    check: "text-gold",
+    swatch: "rounded-full",
+    tile: "rounded-[3px]",
+    segment: "rounded-[4px] bg-white/6 p-1",
+    segmentOn: "bg-gold text-ink",
+    segmentOff: "text-ivory/85 hover:bg-white/8",
+    focus: "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
+    rule: "border-white/10",
+  },
+} as const;
+
+type Look = (typeof LOOKS)[DesignId];
+
+/**
+ * The theme menu in the header, for every visitor, in both designs: a button
+ * that opens a panel with the design (Freight or Classic), the colour theme
+ * (Original, Teal, Cobalt, Navy) and, on the Freight home, the hero (Day,
+ * Night, Motion). A colour or hero change shows at once and the panel stays
+ * open so themes can be compared; a design change reloads the page, since the
+ * server sends the other design for the same URL. Every choice is saved for
+ * 180 days. The button's swatch is coloured in CSS (`swatchCss`), so it is
+ * right before any script runs.
+ */
+export function ThemeMenu({ design, labels, homeHref }: { design: DesignId; labels: ThemeMenuLabels; homeHref: string }) {
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
+  const pathname = usePathname() ?? "";
+  const palette = usePalette();
+  const hero = useHero();
+  const look = LOOKS[design];
+  const showHero = design === "freight" && pathname === homeHref;
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      // Focus inside the panel would fall to <body> when it hides: hand it back to the button.
+      if (wrap.current?.contains(document.activeElement)) toggle.current?.focus();
+      setOpen(false);
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
+  // A new page closes the panel (derived during render, no effect).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+
+  const current = `${labels.designs[design].label}, ${labels.palettes[palette]}`;
+
+  return (
+    // Phones: the panel spans the screen under the header. From sm it hangs from the button.
+    <div
+      ref={wrap}
+      className={cn("sm:relative", look.wrap)}
+      onBlur={(e) => {
+        if (e.relatedTarget && !wrap.current?.contains(e.relatedTarget as Node)) setOpen(false);
+      }}
+    >
+      <button
+        ref={toggle}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-label={`${labels.button}: ${current}`}
+        // Where the button shows only its swatch, a mouse hover still names it.
+        title={labels.button}
+        onClick={() => setOpen((v) => !v)}
+        className={cn("inline-flex items-center gap-2 transition-colors duration-200 active:scale-[0.97]", look.trigger, look.focus)}
+      >
+        <span aria-hidden className={cn("cx-swatch-now block size-[18px] shrink-0 ring-1 ring-black/10", look.swatch)} />
+        <span className={look.label}>{labels.button}</span>
+        <CaretDown size={10} weight="bold" aria-hidden className={cn("transition-transform duration-200", look.caret, open && "rotate-180")} />
+      </button>
+
+      {/* Closed = hidden, so the panel is out of the tab order. */}
+      <div
+        id={panelId}
+        hidden={!open}
+        data-lenis-prevent
+        className={cn(
+          "cx-pop fixed inset-x-4 top-[calc(var(--cx-menu-top,4.5rem)+0.5rem)] z-10 max-h-[calc(100dvh-var(--cx-menu-top,4.5rem)-1.5rem)] overflow-y-auto overscroll-contain p-4 sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+0.6rem)] sm:w-[23rem]",
+          look.panel,
+        )}
+      >
+        <Group title={labels.design} look={look}>
+          <div className="grid grid-cols-2 gap-2">
+            {DESIGNS.map((d) => {
+              const on = d.id === design;
+              return (
+                <button
+                  key={d.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => {
+                    if (!on) setDesign(d.id);
+                  }}
+                  className={cn(
+                    "relative flex min-h-16 flex-col items-start justify-center gap-1 px-3.5 py-3 text-left transition-[background-color,box-shadow] duration-200 active:scale-[0.98]",
+                    look.option,
+                    look.focus,
+                    on && look.on,
+                  )}
+                >
+                  <span className={look.name}>{labels.designs[d.id].label}</span>
+                  <span className={cn("text-[0.8125rem] leading-snug", look.note)}>{labels.designs[d.id].note}</span>
+                  {on && <Check size={14} weight="bold" aria-hidden className={cn("absolute right-2.5 top-2.5", look.check)} />}
+                </button>
+              );
+            })}
+          </div>
+        </Group>
+
+        <Group title={labels.colour} look={look}>
+          <div className="grid grid-cols-4 gap-2">
+            {PALETTES.map((p) => {
+              const on = p.id === palette;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setPalette(p.id)}
+                  className={cn(
+                    "flex min-w-0 flex-col items-center gap-2 px-1.5 pb-2 pt-2.5 transition-[background-color,box-shadow] duration-200 active:scale-[0.97]",
+                    look.option,
+                    look.focus,
+                    on && look.on,
+                  )}
+                >
+                  <span
+                    aria-hidden
+                    className={cn("block h-8 w-full max-w-12 ring-1 ring-black/10", look.tile)}
+                    // Each theme's own colours, whichever theme is active.
+                    style={{ background: `linear-gradient(135deg, ${p.swatch.surface} 55%, ${p.swatch.accent} 55%)` }}
+                  />
+                  <span className={cn("block max-w-full truncate text-[0.75rem] leading-tight", on ? look.tileOn : look.note)}>
+                    {labels.palettes[p.id]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </Group>
+
+        {showHero && (
+          <Group title={labels.hero} look={look}>
+            <div className={cn("grid grid-cols-3 gap-1", look.segment)}>
+              {HERO_IDS.map((id) => {
+                const on = id === hero;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setHero(id)}
+                    className={cn(
+                      "inline-flex min-h-10 items-center justify-center rounded-[6px] px-2 text-[0.8125rem] font-medium transition-colors duration-200 active:scale-[0.97]",
+                      look.focus,
+                      on ? look.segmentOn : look.segmentOff,
+                    )}
+                  >
+                    {labels.heroes[id]}
+                  </button>
+                );
+              })}
+            </div>
+          </Group>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Group({ title, look, children }: { title: string; look: Look; children: ReactNode }) {
+  const id = useId();
+  return (
+    <div role="group" aria-labelledby={id} className={cn("mt-4 border-t pt-4 first:mt-0 first:border-t-0 first:pt-0", look.rule)}>
+      <p id={id} className={cn("mb-2.5", look.heading)}>
+        {title}
+      </p>
+      {children}
+    </div>
+  );
+}

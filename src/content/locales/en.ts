@@ -95,6 +95,18 @@ const en: SiteContent = {
     language: "Language",
     skipToContent: "Skip to content",
     primaryLabel: "Primary",
+    theme: {
+      button: "Theme",
+      design: "Design",
+      designs: {
+        freight: { label: "Freight", note: "The new site" },
+        classic: { label: "Classic", note: "The first site" },
+      },
+      colour: "Colour",
+      palettes: { original: "Original", teal: "Teal", cobalt: "Cobalt", navy: "Navy" },
+      hero: "Home page",
+      heroes: { day: "Day", night: "Night", motion: "Motion" },
+    },
   },
 
   common: {

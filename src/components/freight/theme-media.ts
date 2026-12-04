@@ -63,8 +63,7 @@ type ThemeImage = {
  * The Motion hero film per theme (the cobalt yard is the rendered original; the
  * others are recoloured frame by frame with `scripts/recolor-livery.py --profile film`,
  * matching the posters above). A video cannot come from CSS, so the hero picks
- * the source on the client from the active theme (the Motion hero only ever
- * renders for previewers, after hydration).
+ * the source on the client from the active theme (usePalette).
  */
 const film = (suffix: string) => ({
   wide: `/media/freight/motion-16x9${suffix}.mp4`,

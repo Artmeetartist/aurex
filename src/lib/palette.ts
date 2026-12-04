@@ -3,10 +3,10 @@
  * src/app/freight.css (`html.fx[data-palette="…"]`); "original" is the default
  * block on `html.fx`. Every surface, band, button, border, map and illustration
  * reads those tokens, so switching re-colours the whole site, not just text.
- * A previewer picks one with the theme switch (cookie `cx_palette`) or a link
- * with `?palette=cobalt`; everyone else always sees DEFAULT_PALETTE.
+ * Every visitor can pick one in the header's theme menu (cookie `cx_palette`),
+ * or open a link with `?palette=cobalt`; a first visit gets DEFAULT_PALETTE.
  *
- * `swatch` is the theme's brand band and accent (shown in the switch);
+ * `swatch` is the theme's brand band and accent (shown in the theme menu);
  * `themeColor` is the browser UI colour (the brand band).
  *
  * Plain module (no "use client") so server layouts can import the values.
@@ -46,8 +46,6 @@ export type PaletteId = (typeof PALETTES)[number]["id"];
 
 export const DEFAULT_PALETTE: PaletteId = "original";
 export const PALETTE_COOKIE = "cx_palette";
-/** Marks a previewer: shows the theme and hero switches. Set by any ?palette= or ?hero= link. */
-export const PREVIEW_COOKIE = "cx_preview";
 /** Fired on window when the palette changes, so WebGL scenes can recolour. */
 export const PALETTE_EVENT = "cx:palette";
 
@@ -111,7 +109,17 @@ export const SCENE_COLORS: Record<
 
 /**
  * Runs in <head> before first paint: applies the saved palette (or a
- * `?palette=` link, which is also saved and marks the visitor as a previewer)
- * so the page never flashes the default colours.
+ * `?palette=` link, which is also saved) so the page never flashes the
+ * default colours.
  */
-export const paletteScript = `(function(){try{var ids=${JSON.stringify(IDS)};var d=document.documentElement;var q=new URLSearchParams(location.search).get("palette");var age="; path=/; max-age=15552000; samesite=lax";if(ids.indexOf(q)>-1){document.cookie="${PALETTE_COOKIE}="+q+age;document.cookie="${PREVIEW_COOKIE}=1"+age}var m=document.cookie.match(/(?:^|; )${PALETTE_COOKIE}=([^;]+)/);var p=m&&ids.indexOf(m[1])>-1?m[1]:null;if(p){d.setAttribute("data-palette",p);var t=${JSON.stringify(Object.fromEntries(PALETTES.map((p) => [p.id, p.themeColor])))}[p];var mt=document.querySelector('meta[name="theme-color"]');if(mt&&t)mt.setAttribute("content",t)}}catch(e){}})();`;
+export const paletteScript = `(function(){try{var ids=${JSON.stringify(IDS)};var d=document.documentElement;var q=new URLSearchParams(location.search).get("palette");var age="; path=/; max-age=15552000; samesite=lax";if(ids.indexOf(q)>-1){document.cookie="${PALETTE_COOKIE}="+q+age}var m=document.cookie.match(/(?:^|; )${PALETTE_COOKIE}=([^;]+)/);var p=m&&ids.indexOf(m[1])>-1?m[1]:null;if(p){d.setAttribute("data-palette",p);var t=${JSON.stringify(Object.fromEntries(PALETTES.map((p) => [p.id, p.themeColor])))}[p];var mt=document.querySelector('meta[name="theme-color"]');if(mt&&t)mt.setAttribute("content",t)}}catch(e){}})();`;
+
+/**
+ * The theme menu's "current theme" swatch (`.cx-swatch-now`), coloured from
+ * <html data-palette> in CSS, so it is right from the first paint, before any
+ * script runs. Rendered in the <head> of both designs.
+ */
+export const swatchCss = PALETTES.map(
+  (p) =>
+    `html[data-palette="${p.id}"] .cx-swatch-now{background:linear-gradient(135deg,${p.swatch.surface} 55%,${p.swatch.accent} 55%)}`,
+).join("");
