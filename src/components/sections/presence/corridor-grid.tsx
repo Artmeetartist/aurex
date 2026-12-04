@@ -5,10 +5,10 @@ import { cn } from "@/lib/cn";
 
 /** A still of trade in motion for each corridor, in content order (sea, coast, land, connected). */
 const stills = [
-  "/media/stills/still-sea",
-  "/media/stills/still-coast",
-  "/media/stills/still-land",
-  "/media/stills/still-connected",
+  "/media/photos/still-sea",
+  "/media/photos/still-coast",
+  "/media/photos/still-land",
+  "/media/photos/still-connected",
 ];
 
 /**

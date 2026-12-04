@@ -16,7 +16,7 @@ export const generateMetadata = metadataFor("partnerships");
 function Still({ name, eager = false }: { name: string; eager?: boolean }) {
   return (
     <Image
-      src={`/media/stills/${name}.webp`}
+      src={`/media/photos/${name}.webp`}
       alt=""
       fill
       unoptimized

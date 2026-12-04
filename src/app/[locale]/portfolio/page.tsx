@@ -93,7 +93,7 @@ export default async function PortfolioPage({ params }: PageProps<"/[locale]/por
             </div>
           </div>
           <Reveal delay={0.1} className="min-w-0 lg:order-1 lg:col-span-5">
-            <FxStill src="/media/stills/still-portland.webp" ratio="4 / 5" position="58% 50%" sizes="(min-width: 1024px) 38vw, 100vw" />
+            <FxStill src="/media/photos/still-portland.webp" ratio="4 / 5" position="58% 50%" sizes="(min-width: 1024px) 38vw, 100vw" />
           </Reveal>
         </div>
       </FxSection>

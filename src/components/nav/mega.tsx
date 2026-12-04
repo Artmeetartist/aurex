@@ -34,13 +34,13 @@ export type NavPhoto = { src: string; alt?: string; contain?: boolean };
 /** One photograph per section (header panels and the phone menu). */
 export const NAV_PHOTOS: Partial<Record<RouteKey, NavPhoto>> = {
   home: { src: "/media/hero/poster.webp" },
-  about: { src: "/media/stills/still-portland.webp" },
-  trade: { src: "/media/stills/still-land.webp" },
+  about: { src: "/media/photos/still-portland.webp" },
+  trade: { src: "/media/photos/still-land.webp" },
   sustainability: { src: photos.sustainability.src },
   portfolio: { src: photos.property.src },
-  presence: { src: "/media/stills/still-connected.webp" },
-  partnerships: { src: "/media/stills/still-sea.webp" },
-  contact: { src: "/media/stills/still-air.webp" },
+  presence: { src: "/media/photos/still-connected.webp" },
+  partnerships: { src: "/media/photos/still-sea.webp" },
+  contact: { src: "/media/photos/still-air.webp" },
 };
 
 /** The cargo photographed for each trade line, on white (shown whole, never cropped). */

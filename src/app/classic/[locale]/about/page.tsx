@@ -22,7 +22,7 @@ export default async function AboutPage({ params }: PageProps<"/classic/[locale]
     <>
       <PageHero
         hero={about.hero}
-        image="/media/stills/still-portland"
+        image="/media/photos/still-portland"
         breadcrumb={{ home: common.breadcrumbHome, homeHref: href(locale, "home"), current: nav.labels.about }}
       />
 
@@ -36,7 +36,7 @@ export default async function AboutPage({ params }: PageProps<"/classic/[locale]
               <SectionHeading title={about.story.title} tone="dark" />
               <Reveal delay={0.15} className="relative mt-10 aspect-[4/3] max-w-xl overflow-hidden rounded-xl bg-ivory-200">
                 <Image
-                  src="/media/stills/still-air.webp"
+                  src="/media/photos/still-air.webp"
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 48rem, 133vw"

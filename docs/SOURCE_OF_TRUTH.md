@@ -516,7 +516,7 @@ Reject: the green sustainability sub-palette and WhatsApp green (`teal`). The na
 
 ### 14.6 Imagery
 
-- No AUREX-owned photography exists. `gold` and `teal` hotlinked Unsplash stock. `cms`/`db` used procedurally generated abstract placeholder art (`seed/imageArt.ts`). The current build uses its own stills (`/media/stills/still-sea`, `still-coast`, `still-land`, `still-connected`).
+- No AUREX-owned photography exists. `gold` and `teal` hotlinked Unsplash stock. `cms`/`db` used procedurally generated abstract placeholder art (`seed/imageArt.ts`). The current build uses its own stills (`/media/photos/still-sea`, `still-coast`, `still-land`, `still-connected`).
 - Imagery must not imply owned assets, offices, fleets, warehouses or specific projects. Use no identifiable buildings presented as "ours" and no vessels or trucks carrying branding.
 - Show logistics subjects (ports, containers, ships) sparingly and in an abstract, premium treatment (desaturated, grain, low opacity, teal-tinted grading), to avoid a cheap-logistics feel.
 - Grading (from `gold`†, re-tinted): content and sector images at grayscale(.3) brightness(.85), full colour on hover. Page banners at grayscale(.4) brightness(.5) under a deep-teal gradient (`#012626` → `#013333`). A hero photo may sit at about 14 % opacity with `mix-blend-mode: luminosity` over the deep-teal gradient and a teal radial glow.

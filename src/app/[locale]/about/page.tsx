@@ -61,7 +61,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         media={
           <FxMedia ratio="4 / 3" className="bg-fx-ocean lg:!aspect-[4/5]">
             <Image
-              src="/media/stills/still-coast.webp"
+              src="/media/photos/still-coast.webp"
               alt=""
               fill
               preload

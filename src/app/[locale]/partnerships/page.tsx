@@ -56,7 +56,7 @@ export default async function PartnershipsPage({ params }: PageProps<"/[locale]/
               hero's actions: two long buttons (nl, fr) reach across into these columns. */}
           <div className="relative z-[1] min-w-0 lg:col-span-7 lg:-mt-[calc(clamp(4.5rem,9vw,7.5rem)_+_clamp(3.5rem,8vw,6.5rem)_-_1.75rem)]">
             <FxStill
-              src="/media/stills/still-connected.webp"
+              src="/media/photos/still-connected.webp"
               ratio="16 / 9"
               preload
               sizes="(min-width: 1024px) 55vw, 100vw"

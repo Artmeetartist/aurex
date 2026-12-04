@@ -9,7 +9,7 @@ import { FxMedia } from "./card";
  * ships are never re-tinted. Decorative (alt=""). For pictures with the
  * group's livery baked in, use FxThemeImage instead.
  *
- * `src` (e.g. "/media/stills/still-connected.webp"), `ratio` (CSS
+ * `src` (e.g. "/media/photos/still-connected.webp"), `ratio` (CSS
  * aspect-ratio), `sizes` (next/image), `preload` for a first-screen picture,
  * `position` (object-position). `children` are layered on top (markers, a
  * cut-out).
