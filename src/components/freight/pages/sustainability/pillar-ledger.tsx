@@ -59,7 +59,7 @@ export function PillarLedger({
               </Reveal>
 
               <Reveal y={14} delay={0.14} className="min-w-0 md:col-span-7 md:col-start-6 lg:col-span-3 lg:col-start-auto">
-                <div className="relative aspect-[16/9] overflow-hidden rounded-[14px] bg-fx-sea md:aspect-[2/1] lg:aspect-[4/3]">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-[14px] bg-fx-ocean md:aspect-[2/1] lg:aspect-[4/3]">
                   <Image
                     src={stageStill(still.stage)}
                     alt=""

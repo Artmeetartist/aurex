@@ -10,8 +10,9 @@ import { useScrollRange } from "./scroll";
 import { useReducedMotionSafe } from "./use-media";
 
 /**
- * Motion: the yard on film (a visitor's choice in the theme menu; the film and its posters can have
- * a version per theme, see theme-media.ts). A looping background video, rendered from the
+ * Motion: the yard on film (a visitor's choice in the theme menu; the film and its posters have
+ * a version per theme, see theme-media.ts: the containers and machines take the theme's colours,
+ * the blue sky and ground stay real in every theme). A looping background video, rendered from the
  * 3D scene in tools/hero-film: the reach stacker lifts a Coalliancex container
  * off the stack, turns, lowers it onto a waiting truck, and the truck drives
  * away (after the Details.so scroll-animation reference). Phones get a
@@ -62,7 +63,7 @@ export function FxHeroMotion({
     <section
       ref={ref}
       aria-labelledby="fx-hero-title"
-      className="fx-dark relative flex min-h-[100svh] flex-col overflow-hidden bg-fx-brand bg-[image:var(--fx-img-poster-tall)] bg-cover bg-center pt-[4.5rem] text-white [@media(min-aspect-ratio:4/5)]:bg-[image:var(--fx-img-poster-wide)] lg:bg-[78%_50%]"
+      className="fx-dark relative flex min-h-[100svh] flex-col overflow-hidden bg-fx-sky bg-[image:var(--fx-img-poster-tall)] bg-cover bg-center pt-[4.5rem] text-white [@media(min-aspect-ratio:4/5)]:bg-[image:var(--fx-img-poster-wide)] lg:bg-[78%_50%]"
     >
       <motion.video
         // A new theme's film replaces the element, so its sources load afresh.
@@ -83,7 +84,7 @@ export function FxHeroMotion({
         <source src={film.tall} type="video/mp4" media="(max-aspect-ratio: 4/5)" />
         <source src={film.wide} type="video/mp4" />
       </motion.video>
-      {/* Legibility: the copy side darkens toward the theme's ink (left on wide screens, top on phones). */}
+      {/* Legibility: the copy side darkens toward deep sky blue, the same in every theme (left on wide screens, top on phones). */}
       <div aria-hidden className="fx-scrim-film absolute inset-0" />
 
       <div className="fx-container relative z-10 flex flex-1 items-start pt-[clamp(4.5rem,12vh,8rem)] lg:items-center lg:pt-0">

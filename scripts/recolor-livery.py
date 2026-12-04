@@ -10,9 +10,12 @@ Profiles:
                     faint blue of its glass) takes the theme's livery; the white
                     fuselage and its shading stay as they are. Alpha is kept.
   film              The Motion hero film and its posters (cobalt yard): the blue
-                    world (sky, ground, haze) becomes the theme's band colour,
-                    the navy containers its deep livery, the orange machines and
-                    salmon containers its accent. Works on a picture (.jpg/.png/
+                    world (sky, ground, haze) stays exactly as rendered in every
+                    theme (a real sky); only the navy containers take the
+                    theme's deep livery and the orange machines and salmon
+                    containers its accent. The world and the navy containers
+                    share a hue, so they are told apart by brightness: the world
+                    is bright (max channel >= 0.85), the containers dark (< 0.72). Works on a picture (.jpg/.png/
                     .webp) or on the film itself (.mp4, needs a local ffmpeg).
 
 Usage:
@@ -129,13 +132,16 @@ def ramp(lo,v0=0.62,v1=0.86):
 def chroma_transform(p,bands):
     """Recolour p (...,3, 0..1). Each band: hue `center`±`width` (+`soft` falloff) moves
     to hue `target` (offsets inside the band kept x`spread`), chroma x`kc`, floor minus
-    `kf`*chroma, then x`floor` (a number or a function of value). Returns (out, confidence):
+    `kf`*chroma, then x`floor` (a number or a function of value). Optional `above`/`below`
+    (v0, v1) gate a band by value (max channel), so two bands can share a hue. Returns (out, confidence):
     confidence is 1 inside a band or for near-greys, lower for hues between the bands."""
     h,c,m,V=decompose(p)
     gate=smooth(c,0.006,0.04)  # pure greys keep their floor
     dh=np.zeros_like(h); kc=np.ones_like(h); kf=np.zeros_like(h); fm=np.ones_like(h); conf=np.zeros_like(h)
     for b in bands:
         w=band_w(h,b["center"],b["width"],b["soft"])
+        if "above" in b: w=w*smooth(V,*b["above"])
+        if "below" in b: w=w*(1-smooth(V,*b["below"]))
         conf=np.maximum(conf,w)
         dh+=w*(wrap(b["target"]-b["center"])+(b.get("spread",1)-1)*wrap(h-b["center"]))
         kc*=1+w*(b["kc"]-1)
@@ -157,16 +163,20 @@ PLANE={
   "navy":[dict(FIN,target=0.607,kc=0.50,kf=-0.12,floor=ramp(0.7,0.5,0.8))],
 }
 
-# Film: the yard's blue world (hue ~0.62) and its orange machines/containers (hue ~0.06).
+# Film: the yard's blue world and its navy containers (both hue ~0.62, told apart by value)
+# and its orange machines/containers (hue ~0.06).
 BLUE=dict(center=0.62,width=0.07,soft=0.05)
+SPLIT=(0.72,0.84)  # value: below = navy and grey-blue containers, cab glass; above = sky, ground, haze
+WORLD=dict(BLUE,target=BLUE["center"],kc=1.0,above=SPLIT)  # identity: the real blue sky in every theme
+NAVY=dict(BLUE,below=SPLIT)
 ORANGE=dict(center=0.06,width=0.06,soft=0.04)
 FILM={
-  # Original: deep sea-teal world (#004d4d), teal-black containers, lime machines (#8dc63f).
-  "original":[dict(BLUE,target=0.50,kc=0.33,kf=0.23,floor=ramp(0.5)),dict(ORANGE,target=0.237,spread=0.6,kc=0.72,floor=1.0)],
-  # Teal: brand teal world (#006666 to #0b7a7a), deep teal containers, bright lime (#a3d45a).
-  "teal":[dict(BLUE,target=0.50,kc=0.50,kf=0.26,floor=ramp(0.55)),dict(ORANGE,target=0.234,spread=0.6,kc=0.62,floor=1.3)],
-  # Navy: navy world (#172744 lifted), deep navy containers, amber machines (#f5b323).
-  "navy":[dict(BLUE,target=0.607,kc=0.38,kf=0.18,floor=ramp(0.5)),dict(ORANGE,target=0.114,spread=0.6,kc=1.08,floor=0.55)],
+  # Original: teal-black containers, lime machines (#8dc63f).
+  "original":[WORLD,dict(NAVY,target=0.50,kc=0.33,kf=0.23,floor=ramp(0.5)),dict(ORANGE,target=0.237,spread=0.6,kc=0.72,floor=1.0)],
+  # Teal: deep teal containers, bright lime (#a3d45a).
+  "teal":[WORLD,dict(NAVY,target=0.50,kc=0.50,kf=0.26,floor=ramp(0.55)),dict(ORANGE,target=0.234,spread=0.6,kc=0.62,floor=1.3)],
+  # Navy: deep navy containers, amber machines (#f5b323).
+  "navy":[WORLD,dict(NAVY,target=0.607,kc=0.38,kf=0.18,floor=ramp(0.5)),dict(ORANGE,target=0.114,spread=0.6,kc=1.08,floor=0.55)],
 }
 # The film's own materials (k-means centres of its frames), for rebuilding orange/blue edges.
 FILM_MATERIALS={

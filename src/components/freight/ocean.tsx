@@ -16,7 +16,9 @@ type Pillar = { title: string; text: string };
 const ICONS: ComponentType<IconProps>[] = [SealCheck, Eye, GlobeHemisphereEast, Hourglass];
 
 /**
- * Sea. Deep water seen from above; the container ship sails up through the
+ * Sea. Deep water seen from above (real colours in every theme: the photo,
+ * the ship and the deep-water scrims never take the theme's hue); the
+ * container ship sails up through the
  * plate as the reader scrolls (pinned on large screens), the water slipping
  * past beneath it, and the four commitments surface two by two as the bow
  * passes their row. On phones the stage is not pinned: the ship crosses the
@@ -38,13 +40,12 @@ export function FxOcean({ title, pillars, link }: { title: string; pillars: Pill
       ref={ref}
       aria-labelledby="fx-ocean-title"
       data-journey="sea"
-      className={cn("fx-dark relative bg-fx-sea text-white", !reduced && "lg:h-[300vh]")}
+      className={cn("fx-dark relative bg-fx-ocean text-white", !reduced && "lg:h-[300vh]")}
     >
       <div className={cn("relative overflow-hidden", !reduced && "lg:sticky lg:top-0 lg:h-[100svh]")}>
         <motion.div aria-hidden style={{ y: seaY }} className="absolute inset-[-7%_0]">
+          {/* Real water in every theme: the photograph keeps its own colours. */}
           <Image src="/media/freight/sea.jpg" alt="" fill sizes="100vw" className="object-cover" />
-          {/* The photograph's water takes the theme's sea colour (light and waves kept). */}
-          <div className="fx-water-tint absolute inset-0" />
         </motion.div>
         <motion.div
           aria-hidden
@@ -56,7 +57,7 @@ export function FxOcean({ title, pillars, link }: { title: string; pillars: Pill
 
         {/* Legibility: the outer columns darken toward the edges; the title and the link sit on darker bands. */}
         <div aria-hidden className="fx-scrim-sea-edges absolute inset-0 hidden lg:block" />
-        <div aria-hidden className="absolute inset-0 bg-fx-deep/66 lg:hidden" />
+        <div aria-hidden className="absolute inset-0 bg-fx-ocean-deep/66 lg:hidden" />
         <div aria-hidden className="fx-scrim-sea-ends absolute inset-0" />
 
         <div className="fx-container relative flex flex-col py-[clamp(5rem,11vw,8rem)] lg:h-full lg:justify-between lg:py-[9vh]">
@@ -84,7 +85,7 @@ export function FxOcean({ title, pillars, link }: { title: string; pillars: Pill
           </ul>
 
           <div className="mt-14 flex justify-center lg:mt-0">
-            <Link href={link.href} className="fx-pill border border-white/45 bg-fx-deep/55 text-white backdrop-blur-sm hover:bg-white/15">
+            <Link href={link.href} className="fx-pill border border-white/45 bg-fx-ocean-deep/55 text-white backdrop-blur-sm hover:bg-white/15">
               {link.label}
               <ArrowUpRight size={14} weight="bold" aria-hidden />
             </Link>

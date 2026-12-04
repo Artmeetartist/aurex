@@ -53,8 +53,10 @@ are `html.fx[data-palette="teal|cobalt|navy"]`).
 | `--fx-grey` | `fx-grey` | Light neutral of the theme: second-level fills, the seam's written word. |
 | `--fx-mute` | `fx-mute` | Muted text on paper/soft (AA). |
 | `--fx-mute-dark` | `fx-mute-dark` | Muted text on brand/ink/sea (AA). |
-| `--fx-sea` | `fx-sea` | Deep water: the sea tone, re-tints blue photographs (`.fx-water-tint`). |
-| `--fx-deep` | `fx-deep` | Derived: sea mixed into ink-2. Scrims over sea and sky plates. |
+| `--fx-sea` | `fx-sea` | The sea tone of the theme (bands, cards). Never tints a photograph. |
+| `--fx-deep` | `fx-deep` | Derived: sea mixed into ink-2 (the Night hero's ground). |
+| `--fx-ocean` | `fx-ocean` | Real open water, the SAME in every theme: the sea and sky stages' background, photo frames while loading. |
+| `--fx-ocean-deep` | `fx-ocean-deep` | Real deepest water, the same in every theme: legibility scrims over the sea and sky photographs, the plane's shadow. |
 | `--fx-accent` | `fx-accent` | The one bright accent: primary action on dark, icons, markers, accent words on dark. Never body text on white. |
 | `--fx-accent-hover` | `fx-accent-hover` | Hover of accent fills. |
 | `--fx-accent-ink` | `fx-accent-ink` | Accent words on white. **Large text only** (cobalt's is 3.8:1). |
@@ -173,13 +175,15 @@ Registered in `THEME_IMAGES` (`src/components/freight/theme-media.ts`):
 | `stacker` | stacker-brand-original.jpg / -teal / stacker-brand.jpg / -navy | home Day hero, Portfolio approach plate |
 | `stackerCut` | stacker-cut-original.webp / -teal / stacker-cut.webp / -navy | home Night hero |
 | `truck` | truck-brand-original.jpg / -teal / truck-brand.jpg / -navy | home seam, About story road, Contact hero, 404 |
-| `ship` | ship-cut-original.webp / -teal / ship-cut.webp / -navy | home sea, Global presence hero |
+| `ship` | ship-cut.webp in every theme (real colours, not themed) | home sea, Global presence hero |
 | `plane` | plane-original.webp / -teal / plane.webp / -navy | home air (and its shadow) |
-| `posterWide` | motion-16x9-original.jpg / -teal / motion-16x9.jpg / -navy | Motion hero poster (landscape) |
-| `posterTall` | motion-9x16-original.jpg / -teal / motion-9x16.jpg / -navy | Motion hero poster (portrait) |
+| `posterWide` | motion-16x9-sky-original.jpg / -sky-teal / motion-16x9.jpg / -sky-navy | Motion hero poster (landscape) |
+| `posterTall` | motion-9x16-sky-original.jpg / -sky-teal / motion-9x16.jpg / -sky-navy | Motion hero poster (portrait) |
 
-Films (`THEME_FILMS`, not CSS): motion-16x9-original.mp4 / -teal / motion-16x9.mp4 /
--navy, and the same for motion-9x16.
+Films (`THEME_FILMS`, not CSS): motion-16x9-sky-original.mp4 / -sky-teal / motion-16x9.mp4 /
+-sky-navy, and the same for motion-9x16. In every theme the film's sky and ground stay the
+rendered blue (a real sky); only its containers and machines change. Its scrim
+(`.fx-scrim-film`) is the fixed `--fx-ocean-deep` and its placeholder the fixed `--fx-sky`.
 
 All in `/media/freight/`. Every variant is recoloured from the cobalt original
 (the rendered or photographed file, which cobalt keeps untouched) by
@@ -189,7 +193,7 @@ All in `/media/freight/`. Every variant is recoloured from the cobalt original
 | --- | --- | --- |
 | `livery` (default) | stacker, stackerCut, truck, ship | soft hue masks: the blue containers take the theme's livery, the orange machines and containers its accent; shading, white logos and the white studio background are untouched |
 | `plane` | plane | only the blue tail fin (and the faint blue of its glass) takes the livery; fuselage, shading and alpha kept |
-| `film` | the two Motion posters and the two films | the blue yard becomes the theme's band colour, navy containers its deep livery, orange machines and salmon containers its accent; works on .jpg/.png/.webp and on .mp4 (every frame through one fixed colour table, re-encoded H.264 High, CRF 25 landscape / 26 portrait, +faststart, no audio) |
+| `film` | the two Motion posters and the two films | the blue world (sky, ground, haze) stays as rendered in every theme; navy and grey-blue containers (told apart from the sky by brightness: dark < 0.72, sky > 0.85) take the theme's deep livery, orange machines and salmon containers its accent; works on .jpg/.png/.webp and on .mp4 (every frame through one fixed colour table, re-encoded H.264 High, CRF 25 landscape / 26 portrait, +faststart, no audio) |
 
 Theme looks: original = deep teal and lime, teal = brand teal and bright
 lime, cobalt = the originals (cobalt and orange), navy = navy and amber.
@@ -228,9 +232,9 @@ that file (harmless).
 
 The Motion hero films are in `THEME_FILMS` (videos cannot come from CSS; the
 Motion hero picks the film from `usePalette()`). `sea.jpg`, `sky.jpg` and the aerial stills
-(`/media/stills/still-*.webp`) are natural photographs re-tinted to the theme
-by `.fx-water-tint` (an overlay in `mix-blend-mode: color` of `--fx-sea`, see
-FxStill); they need no variants. The cargo photographs (`/media/freight/cargo-*.jpg`),
+(`/media/stills/still-*.webp`) are natural photographs shown in their real
+colours in every theme: water, sky and ships are never re-tinted (the scrims
+over them use the fixed `--fx-ocean-deep`, see FxStill). They need no variants. The cargo photographs (`/media/freight/cargo-*.jpg`),
 the LARP pictures and the Coalliancex Green stage renders carry no livery and
 are the same in every theme. Not for reuse: `globe/poster.webp` (teal-black
 and lime baked in, Classic only) and the unbranded legacy
@@ -470,10 +474,10 @@ titles size themselves to the whole word.
 ```tsx
 <FxStill src="/media/stills/still-connected.webp" ratio="16 / 9" sizes="(min-width: 1024px) 55vw, 100vw" preload />
 ```
-A natural photograph framed like FxMedia and re-tinted to the theme's water
-(`.fx-water-tint`), so it changes with every theme. Props: `src`, `ratio`,
-`sizes`, `preload` (first-screen pictures), `position` (object-position),
-`tint` (default true), `className`, `children` (layered on top). Decorative.
+A natural photograph framed like FxMedia, in its real colours in every theme
+(water, sky and ships are never re-tinted). Props: `src`, `ratio`, `sizes`,
+`preload` (first-screen pictures), `position` (object-position), `className`,
+`children` (layered on top). Decorative.
 For pictures with the livery baked in use FxThemeImage.
 
 ### FxTopTruck
@@ -624,10 +628,10 @@ content model lacks live in `src/content/freight/<page>.ts` (all four locales).
 | `/about` | hero (brand) with the coast still · the name (paper) · our story (soft) ending on the road with the themed truck · principles ledger (brand) · group structure with divisions and trade lines (paper, `#structure`) · leadership and governance (ink, `#leadership`) · CTA (brand) | FxPageHero, FxFitTitle, FxHeading, FxItems, FxFacts, FxStatement, FxThemeImage (truck), FxCtaBand | about-name, about-story (+ truck-arrival), about-principles, about-structure, about-leadership; copy in content/freight/about.ts |
 | `/trade` | hero (brand) with the line index · trade rack (paper, `#lines`) · four business areas ledger (ink, division anchors) · the model road (paper) · Coalliancex Green (green) · CTA (soft) | FxPageHero, FxHeading, FxNote, FxList, FxButton, FxCtaBand, FxTopTruck | hub (LineIndex, DivisionLedger, GreenBand), rack (TradeRack, Upright, Beam), route (RouteDiagram), cargo.ts |
 | `/trade/[slug]` (food, medical, electronic-components, larp-historical-goods) | hero (paper) with the cargo on the ground strip · overview (brand; LARP adds the mail weave) · approach (brand) · LARP only: mail showcase (soft, `#in-focus`) · categories manifest (paper, `#categories`) · how goods move + markets (soft) · standards register (paper) · counterparts (ink) · other trade lines rack (paper) · CTA (brand) | FxPageHero, FxHeading, FxItems (columns 4), FxCtaBand, FxTopTruck | line (PalletStage, OverviewBand, ApproachBand, CategoryManifest, StandardsRegister, MarketsRow, StatusLine), mail-showcase, mail-weave, icons, rack, route |
-| `/sustainability` (Coalliancex Green) | hero (green band) with the green cargo plate · intro and pillar index (paper) · the model chain (brand) · ecosystem road (soft) · pillars ledger + note (green ink, `#pillars`) · principles with a toned photo (paper) · close (green band) | FxPageHero `green`, FxFitTitle, FxHeading, FxNote, FxButton, FxTopTruck | intro, model-chain, ecosystem-route, pillar-ledger, principles (+ toned-photo, Unsplash with local fallback), closing, hero-plate, shared (stills, pillar glyphs); copy in content/freight/sustainability.ts |
+| `/sustainability` (Coalliancex Green) | hero (green band) with the green cargo plate · intro and pillar index (paper) · the model chain (brand) · ecosystem road (soft) · pillars ledger + note (green ink, `#pillars`) · principles with a field photo (paper) · close (green band) | FxPageHero `green`, FxFitTitle, FxHeading, FxNote, FxButton, FxTopTruck | intro, model-chain, ecosystem-route, pillar-ledger, principles (+ remote-photo, Unsplash with local fallback, real colours), closing, hero-plate, shared (stills, pillar glyphs); copy in content/freight/sustainability.ts |
 | `/partnerships` | hero (brand) · four partner models as an interchange off the main road (paper, `#models`) with the corridors still · what we bring / what we look for (sea) · process (soft) · route board CTA (brand, `#routes`) | FxPageHero, FxFitTitle, FxStill, FxSteps, FxTopTruck, FxButton, FxArrowLabel | routes-in, exchange, route-board, inquiry.ts |
 | `/portfolio` | hero (brand) · investment approach as defined terms under the themed stacker plate (paper) · criteria checklist beside the port still (soft) · sectors register (ink) · holdings register (paper, only when facts.ts lists a holding) · CTA (brand) | FxPageHero, FxFitTitle, FxStill, FxThemeImage + FxThemeImagePreload (stacker), FxCtaBand, FxArrowLabel, longestWordEm | terms, stacker-plate, criteria-list, sector-register (fitted names), holdings-register; labels in content/freight/portfolio.ts |
-| `/global-presence` | hero (brand) with the themed ship on a toned sea · markets of focus map + register + footnote (paper, `#markets`) · strategic corridors route board (ink, `#corridors`; place names fitted) · office register (only when facts.ts lists an office) · CTA (brand) | FxPageHero, FxHeading, FxNote, FxThemeImage + FxThemeImagePreload (ship), FxCtaBand, longestWordEm | hero-plate, atlas (+ geometry, arrival, truck), route-board, office-register; copy in content/freight/presence.ts |
+| `/global-presence` | hero (brand) with the ship on the sea, both in real colours · markets of focus map + register + footnote (paper, `#markets`) · strategic corridors route board (ink, `#corridors`; place names fitted) · office register (only when facts.ts lists an office) · CTA (brand) | FxPageHero, FxHeading, FxNote, FxThemeImage + FxThemeImagePreload (ship), FxCtaBand, longestWordEm | hero-plate, atlas (+ geometry, arrival, truck), route-board, office-register; copy in content/freight/presence.ts |
 | `/contact` | hero (paper, `fit="container"`: the title runs across, the truck stands low) with the themed truck on the ground strip · inquiry routes (brand) · inquiry desk with the form (ink, `#inquiry`) | FxPageHero, FxHeading, FxThemeImage + FxThemeImagePreload (truck) | hero-truck, inquiry-routes, inquiry-desk (live InquiryForm re-toned by `.fx-form`); copy in content/freight/contact.ts |
 | `/legal`, `/privacy`, `/terms`, `/cookies` | hero (paper; the four share one title size per language via `fitEm`) · document tabs (brand) · numbered text with sticky contents (paper) · next document (brand) | FxPageHero, FxButton, FxRise, Reveal, longestWordEm | legal-document, contents, register (operator facts, cookie table); labels in content/freight/legal.ts |
 | unknown path (404) | yard with the giant 404 and the departing themed truck · localized message and three links (brand) | FxThemeImage (truck) | errors/not-found-view, errors/truck. `src/proxy.ts` rewrites every address it does not know (`knownPaths`: the routes and trade lines per locale) to the static `[locale]/page-not-found` page with status 404, so the branded 404 is in the server HTML in the visitor's language at the address they typed. `[locale]/not-found.tsx` (via the `[...rest]` catch-all) stays as the fallback for what the proxy does not see. A new page route must be added to `routes` in `src/lib/routes.ts`, or the proxy answers 404 for it. |

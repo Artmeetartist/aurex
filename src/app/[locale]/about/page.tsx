@@ -59,7 +59,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           </FxActions>
         }
         media={
-          <FxMedia ratio="4 / 3" className="bg-fx-sea lg:!aspect-[4/5]">
+          <FxMedia ratio="4 / 3" className="bg-fx-ocean lg:!aspect-[4/5]">
             <Image
               src="/media/stills/still-coast.webp"
               alt=""
@@ -68,8 +68,6 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               sizes="(min-width: 1024px) 38vw, 100vw"
               className="object-cover object-[38%_50%]"
             />
-            {/* The photograph's water and sky take the hue of the theme's sea (light, detail and the photograph's own saturation kept). */}
-            <div aria-hidden className="absolute inset-0 bg-fx-sea mix-blend-hue" />
           </FxMedia>
         }
       />

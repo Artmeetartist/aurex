@@ -8,19 +8,17 @@ const SHIP_MASK = {
 } as const;
 
 /**
- * The Global presence hero's picture: deep water in the theme's sea colour and
- * the group's container ship (in the theme's livery) seen from above, sailing
- * east, the way the corridors run from Europe. Ahead of the bow, the route
+ * The Global presence hero's picture: deep water and the group's container
+ * ship seen from above, in their real colours in every theme, sailing east,
+ * the way the corridors run from Europe. Ahead of the bow, the route
  * continues as a dashed lane to an accent marker. Decorative.
  */
 export function PresenceHeroPlate() {
   return (
-    <FxMedia ratio="5 / 4" className="bg-fx-sea">
-      {/* The ship is a CSS background (it changes with the theme): fetch the default theme's file early. */}
+    <FxMedia ratio="5 / 4" className="bg-fx-ocean">
+      {/* The ship is a CSS background: fetch it early. */}
       <FxThemeImagePreload image="ship" />
       <Image src="/media/freight/sea.jpg" alt="" fill preload sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-      {/* The photograph's water takes the theme's sea colour. */}
-      <div aria-hidden className="fx-water-tint absolute inset-0" />
       {/* The route ahead: a dashed lane from the bow to a marker. */}
       <div aria-hidden className="absolute left-[71%] right-[9%] top-1/2 h-[2px] -translate-y-1/2">
         <div className="fx-lane-x absolute inset-0 [background-size:1.4rem_2px]" />

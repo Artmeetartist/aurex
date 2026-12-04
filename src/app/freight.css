@@ -12,6 +12,8 @@
    (bg-fx-brand, text-fx-mute, border-fx-line, bg-fx-ink/40), or
    color-mix(in oklab, var(--fx-x) N%, transparent). Pure white
    (#fff / white) that must stay white in every theme is allowed.
+   Photographs are never re-tinted: water, sky and ships keep their
+   real colours in every theme (--fx-ocean, --fx-ocean-deep).
 
    Reference: docs/design/freight-system.md
    ────────────────────────────────────────────────────────────── */
@@ -34,6 +36,17 @@ html.fx {
   --fx-road: #1d2b2a;
   /* Container livery in drawn illustrations (must stand out on --fx-road). */
   --fx-livery: #006666;
+
+  /* Real water, the SAME in every theme (no theme block re-points these):
+     photographs keep their own colours, so the sea and the sky, and anything
+     drawn over or behind them, stay real. Sampled from the sea photographs.
+     --fx-ocean: open water (stage backgrounds, photo frames while loading).
+     --fx-ocean-deep: deepest water and sky (legibility scrims over the sea
+     and sky photographs and the Motion film).
+     --fx-sky: the Motion film's blue sky (its placeholder before the poster). */
+  --fx-ocean: #04245f;
+  --fx-ocean-deep: #031a4a;
+  --fx-sky: #2f63ee;
 }
 
 /* ── Theme: Teal. Brand teal bands and bright lime. ── */
@@ -248,6 +261,9 @@ html.fx ::selection {
       [class~="bg-fx-ink-2"],
       [class~="bg-fx-sea"],
       [class~="bg-fx-deep"],
+      [class~="bg-fx-ocean"],
+      [class~="bg-fx-ocean-deep"],
+      [class~="bg-fx-sky"],
       [class~="bg-fx-road"],
       [class~="bg-ink"],
       [class~="bg-ink-950"],
@@ -483,53 +499,53 @@ html.fx ::selection {
   .fx-scrim-film {
     background: linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--fx-ink-2) 82%, transparent),
-      color-mix(in oklab, var(--fx-ink-2) 62%, transparent) 42%,
+      color-mix(in oklab, var(--fx-ocean-deep) 82%, transparent),
+      color-mix(in oklab, var(--fx-ocean-deep) 62%, transparent) 42%,
       transparent 66%
     );
   }
   .fx-scrim-sky {
     background: linear-gradient(
       to top,
-      color-mix(in oklab, var(--fx-deep) 88%, transparent),
-      color-mix(in oklab, var(--fx-deep) 55%, transparent) 32%,
+      color-mix(in oklab, var(--fx-ocean-deep) 88%, transparent),
+      color-mix(in oklab, var(--fx-ocean-deep) 55%, transparent) 32%,
       transparent 62%
     );
   }
   .fx-scrim-sea-edges {
     background: linear-gradient(
       to right,
-      color-mix(in oklab, var(--fx-deep) 78%, transparent),
-      color-mix(in oklab, var(--fx-deep) 20%, transparent) 30%,
+      color-mix(in oklab, var(--fx-ocean-deep) 78%, transparent),
+      color-mix(in oklab, var(--fx-ocean-deep) 20%, transparent) 30%,
       transparent 42%,
       transparent 58%,
-      color-mix(in oklab, var(--fx-deep) 20%, transparent) 70%,
-      color-mix(in oklab, var(--fx-deep) 78%, transparent)
+      color-mix(in oklab, var(--fx-ocean-deep) 20%, transparent) 70%,
+      color-mix(in oklab, var(--fx-ocean-deep) 78%, transparent)
     );
   }
   .fx-scrim-sea-ends {
     background: linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--fx-deep) 90%, transparent),
+      color-mix(in oklab, var(--fx-ocean-deep) 90%, transparent),
       transparent 30%,
       transparent 74%,
-      color-mix(in oklab, var(--fx-deep) 85%, transparent)
+      color-mix(in oklab, var(--fx-ocean-deep) 85%, transparent)
     );
   }
   @media (min-width: 1024px) {
     .fx-scrim-film {
       background: linear-gradient(
         to right,
-        color-mix(in oklab, var(--fx-ink-2) 90%, transparent),
-        color-mix(in oklab, var(--fx-ink-2) 66%, transparent) 34%,
+        color-mix(in oklab, var(--fx-ocean-deep) 90%, transparent),
+        color-mix(in oklab, var(--fx-ocean-deep) 66%, transparent) 34%,
         transparent 60%
       );
     }
     .fx-scrim-sky {
       background: linear-gradient(
         to right,
-        color-mix(in oklab, var(--fx-deep) 86%, transparent),
-        color-mix(in oklab, var(--fx-deep) 55%, transparent) 34%,
+        color-mix(in oklab, var(--fx-ocean-deep) 86%, transparent),
+        color-mix(in oklab, var(--fx-ocean-deep) 55%, transparent) 34%,
         transparent 58%
       );
     }
@@ -547,12 +563,6 @@ html.fx ::selection {
     );
   }
 
-  /* Re-tints a blue photograph (sea, sky) to the theme's water: keeps the
-     picture's light and shade, takes the hue of --fx-sea. White stays white. */
-  .fx-water-tint {
-    background: var(--fx-sea);
-    mix-blend-mode: color;
-  }
 }
 
 /* The cargo label over the truck hovers: a slow float, as if lifted by the truck's draught. */

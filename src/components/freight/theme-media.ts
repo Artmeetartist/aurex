@@ -16,9 +16,11 @@ import { PALETTES, type PaletteId } from "@/lib/palette";
  * recoloured from the cobalt originals with scripts/recolor-livery.py (blue
  * containers take the theme's livery, orange machines take its accent):
  * original = deep teal and lime, teal = brand teal and bright lime, cobalt =
- * the originals, navy = navy and amber. The plane (`--profile plane`: only its
+ * the originals, navy = navy and amber. The ship is NOT themed: water, sky
+ * and the ship keep their real colours in every theme. The plane (`--profile plane`: only its
  * tail fin changes) and the Motion posters and films (`--profile film`: the
- * blue yard becomes the theme's band colour) use the same script.
+ * containers and machines change, the blue sky and ground stay as rendered)
+ * use the same script.
  *
  * To plug in a variant: put the file in public/media/freight/ (same pixel size
  * as the original, a new file name, never overwrite: media is cached as
@@ -33,6 +35,16 @@ const variants = (name: string, ext: string) => ({
   },
 });
 
+/** The Motion yard: cobalt is the rendered original; the others are "<name>-sky-<theme>" (real sky kept). */
+const skyVariants = (name: string, ext: string) => ({
+  src: `/media/freight/${name}-sky-original.${ext}`,
+  themes: {
+    teal: `/media/freight/${name}-sky-teal.${ext}`,
+    cobalt: `/media/freight/${name}.${ext}`,
+    navy: `/media/freight/${name}-sky-navy.${ext}`,
+  },
+});
+
 export const THEME_IMAGES = {
   /** Day hero: the branded reach stacker lifting a container (white studio background, multiply). */
   stacker: { ...variants("stacker-brand", "jpg"), width: 1536, height: 1024 },
@@ -40,11 +52,17 @@ export const THEME_IMAGES = {
   stackerCut: { ...variants("stacker-cut", "webp"), width: 1445, height: 910 },
   /** The seam: the branded container truck (white studio background, multiply). */
   truck: { ...variants("truck-brand", "jpg"), width: 1536, height: 1024 },
-  /** Sea: the container ship from above, in the theme's livery (transparent WebP). */
-  ship: { ...variants("ship-cut", "webp"), width: 730, height: 941 },
-  /** Motion hero posters: the yard in the theme's colours (the films themselves are in THEME_FILMS). */
-  posterWide: { ...variants("motion-16x9", "jpg"), width: 1920, height: 1080 },
-  posterTall: { ...variants("motion-9x16", "jpg"), width: 720, height: 1280 },
+  /**
+   * Sea: the container ship from above, cut from the photograph with a patch of
+   * its own water (transparent WebP). Real colours: the same file in every theme.
+   */
+  ship: { src: "/media/freight/ship-cut.webp", themes: {}, width: 730, height: 941 },
+  /**
+   * Motion hero posters: the yard's containers and machines in the theme's colours under the
+   * real blue sky (the films themselves are in THEME_FILMS).
+   */
+  posterWide: { ...skyVariants("motion-16x9", "jpg"), width: 1920, height: 1080 },
+  posterTall: { ...skyVariants("motion-9x16", "jpg"), width: 720, height: 1280 },
   /** Air: the freighter from above (white, its tail fin in the theme's livery; transparent WebP). */
   plane: { ...variants("plane", "webp"), width: 1198, height: 1176 },
 } satisfies Record<string, ThemeImage>;
@@ -62,7 +80,8 @@ type ThemeImage = {
 /**
  * The Motion hero film per theme (the cobalt yard is the rendered original; the
  * others are recoloured frame by frame with `scripts/recolor-livery.py --profile film`,
- * matching the posters above). A video cannot come from CSS, so the hero picks
+ * matching the posters above: containers and machines in the theme's colours, the
+ * blue sky and ground as rendered). A video cannot come from CSS, so the hero picks
  * the source on the client from the active theme (usePalette).
  */
 const film = (suffix: string) => ({
@@ -70,10 +89,10 @@ const film = (suffix: string) => ({
   tall: `/media/freight/motion-9x16${suffix}.mp4`,
 });
 export const THEME_FILMS: Record<PaletteId, { wide: string; tall: string }> = {
-  original: film("-original"),
-  teal: film("-teal"),
+  original: film("-sky-original"),
+  teal: film("-sky-teal"),
   cobalt: film(""),
-  navy: film("-navy"),
+  navy: film("-sky-navy"),
 };
 
 /** CSS variable name for an image. */

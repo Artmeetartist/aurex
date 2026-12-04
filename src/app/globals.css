@@ -80,6 +80,9 @@
   --color-fx-mute-dark: var(--fx-mute-dark);
   --color-fx-sea: var(--fx-sea);
   --color-fx-deep: var(--fx-deep);
+  --color-fx-ocean: var(--fx-ocean);
+  --color-fx-ocean-deep: var(--fx-ocean-deep);
+  --color-fx-sky: var(--fx-sky);
   --color-fx-accent: var(--fx-accent);
   --color-fx-accent-hover: var(--fx-accent-hover);
   --color-fx-accent-ink: var(--fx-accent-ink);

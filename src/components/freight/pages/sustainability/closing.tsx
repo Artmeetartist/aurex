@@ -32,7 +32,7 @@ export function GreenClosing({
         </Reveal>
       </div>
 
-      <Reveal y={24} delay={0.1} className="relative mt-[clamp(3rem,6vw,4.5rem)] aspect-[16/10] overflow-hidden rounded-[14px] bg-fx-sea sm:aspect-[2/1] lg:aspect-[12/5]">
+      <Reveal y={24} delay={0.1} className="relative mt-[clamp(3rem,6vw,4.5rem)] aspect-[16/10] overflow-hidden rounded-[14px] bg-fx-ocean sm:aspect-[2/1] lg:aspect-[12/5]">
         <Image src={WIDE_STILL} alt="" fill sizes="(min-width: 1536px) 92rem, 94vw" className="object-cover object-[62%_45%]" />
       </Reveal>
     </FxSection>
