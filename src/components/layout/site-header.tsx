@@ -3,16 +3,26 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useId, useState } from "react";
 import { Logo } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { Close, Menu } from "@/components/ui/icons";
+import { MegaDim, MegaPanel, MenuThumb, NAV_PHOTOS, TRADE_PHOTOS, useMega, type MegaItem } from "@/components/nav/mega";
+import type { TradeId } from "@/content/types";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
 import { ThemeMenu, type ThemeMenuLabels } from "@/components/freight/theme-menu";
 import { cn } from "@/lib/cn";
 import { contactHref, href, navRoutes, type RouteKey } from "@/lib/routes";
 import { LanguageSwitcher, rememberLocale, useLocalizedPath } from "./language-switcher";
-import { TradeMenu, type TradeMenuData } from "./trade-menu";
+
+/** The Trade section's lines and Coalliancex Green, for its mega menu panel and the phone menu. */
+export type TradeMenuData = {
+  label: string;
+  hubHref: string;
+  allLabel: string;
+  items: { id: TradeId; name: string; title: string; href: string }[];
+  green: { eyebrow: string; title: string; href: string };
+};
 
 type HeaderLabels = {
   labels: Record<RouteKey, string>;
@@ -24,6 +34,10 @@ type HeaderLabels = {
   /** The theme menu's copy (design and colour theme). */
   theme: ThemeMenuLabels;
   trade: TradeMenuData;
+  /** Each page's title and description (content.meta.pages), for the mega menu panels. */
+  pages: Record<RouteKey, { title: string; description: string }>;
+  /** The panels' link to each section ("Read more"). */
+  readMore: string;
 };
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -83,6 +97,23 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
 
   const isActive = (route: RouteKey) => pathname === href(locale, route) || pathname.startsWith(`${href(locale, route)}/`);
 
+  // The corporate mega menu (src/components/nav/mega.tsx), in the first website's ink and lime.
+  const mega = useMega();
+  const megaId = useId();
+  const tiles = [
+    ...nav.trade.items.map((t) => ({ id: t.id, name: t.name, title: t.title, href: t.href })),
+    { id: "green" as const, name: nav.trade.green.eyebrow, title: nav.trade.green.title, href: nav.trade.green.href },
+  ];
+  const items: MegaItem[] = navRoutes.map((route) => ({
+    route,
+    label: nav.labels[route],
+    href: href(locale, route),
+    description: nav.pages[route].description,
+    caption: nav.pages[route].title,
+    ...(route === "trade" ? { tiles, allLabel: nav.trade.allLabel } : {}),
+  }));
+  const megaLabels = { readMore: nav.readMore, cta: nav.cta, ctaHref: contactHref(locale) };
+
   return (
     <>
       <motion.header
@@ -94,7 +125,8 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
         <div
           className={cn(
             "absolute inset-0 transition-[background-color] duration-500",
-            scrolled && !open ? "bg-ink-950" : "bg-transparent",
+            // Solid once scrolled or while a panel is open; at the top a soft ink veil keeps the links readable on any photo.
+            (scrolled || mega.open) && !open ? "bg-ink-950" : open ? "bg-transparent" : "bg-gradient-to-b from-ink-950/70 to-transparent",
           )}
         />
         <div className="container-x relative flex h-[var(--header-h)] items-center justify-between gap-6">
@@ -104,25 +136,53 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
 
           <nav aria-label={nav.primaryLabel} className="hidden min-w-0 flex-1 justify-center xl:flex">
             <ul className="flex h-11 items-center gap-0.5 2xl:gap-1.5">
-              {navRoutes.map((route) =>
-                route === "trade" ? (
-                  <TradeMenu key={route} data={nav.trade} active={isActive(route)} />
-                ) : (
-                  <li key={route}>
+              {items.map((item) => {
+                const active = isActive(item.route);
+                const shown = mega.open === item.route;
+                const panelId = `${megaId}-${item.route}`;
+                return (
+                  <li key={item.route} className="flex items-center" {...mega.hover(item.route)}>
                     <Link
-                      href={href(locale, route)}
-                      aria-current={isActive(route) ? "page" : undefined}
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => mega.hide()}
                       className={cn(
                         "relative inline-flex h-11 items-center whitespace-nowrap px-2 text-[0.875rem] transition-colors duration-300 2xl:px-3",
                         "before:absolute before:inset-x-2 before:bottom-2 before:h-px before:origin-left before:bg-current before:transition-transform before:duration-300 before:content-[''] 2xl:before:inset-x-3",
-                        isActive(route) ? "text-ivory before:scale-x-100" : "text-ivory/75 before:scale-x-0 hover:text-ivory hover:before:scale-x-100",
+                        active || shown ? "text-ivory before:scale-x-100" : "text-ivory/80 before:scale-x-0 hover:text-ivory hover:before:scale-x-100",
+                        item.tiles && "pr-1 2xl:pr-1.5",
                       )}
                     >
-                      {nav.labels[route]}
+                      {item.label}
                     </Link>
+                    {/* Trade's panel holds links of its own: its caret opens it for the keyboard and touch. */}
+                    {item.tiles && (
+                      <button
+                        type="button"
+                        data-mega-trigger={item.route}
+                        aria-expanded={shown}
+                        aria-controls={panelId}
+                        aria-label={`${item.label}: ${nav.menu}`}
+                        onClick={() => mega.toggle(item.route)}
+                        className="mr-1 inline-flex h-11 w-6 items-center justify-center text-ivory/80 transition-colors duration-300 hover:text-ivory focus-visible:outline-2 focus-visible:outline-gold"
+                      >
+                        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden className={cn("transition-transform duration-300", shown && "rotate-180")}>
+                          <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </button>
+                    )}
+                    <MegaPanel
+                      id={panelId}
+                      item={item}
+                      labels={megaLabels}
+                      look="classic"
+                      open={shown}
+                      instant={mega.instant}
+                      onNavigate={() => mega.hide()}
+                    />
                   </li>
-                ),
-              )}
+                );
+              })}
             </ul>
           </nav>
 
@@ -146,6 +206,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
             </button>
           </div>
         </div>
+        <MegaDim open={mega.open !== null} look="classic" onClose={() => mega.hide()} />
       </motion.header>
 
       <AnimatePresence>
@@ -173,19 +234,21 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
                     <Link
                       href={route === "contact" ? contactHref(locale) : href(locale, route)}
                       onClick={() => setOpen(false)}
-                      className="flex items-baseline justify-between py-3 font-serif text-[2rem] leading-tight tracking-[-0.015em] text-ivory [font-variation-settings:'opsz'_48]"
+                      className="flex items-center gap-4 py-2.5 font-serif text-[2rem] leading-tight tracking-[-0.015em] text-ivory [font-variation-settings:'opsz'_48]"
                     >
-                      {nav.labels[route]}
+                      <MenuThumb photo={NAV_PHOTOS[route]} className="size-11 rounded-[4px]" />
+                      <span className="min-w-0 [overflow-wrap:anywhere]">{nav.labels[route]}</span>
                     </Link>
                     {route === "trade" && (
-                      <ul className="-mt-1 mb-4 grid grid-cols-1 gap-1 pl-1 sm:grid-cols-2">
-                        {nav.trade.items.map((item) => (
+                      <ul className="-mt-1 mb-4 grid grid-cols-1 gap-1 pl-[3.75rem] sm:grid-cols-2">
+                        {tiles.map((item) => (
                           <li key={item.id}>
                             <Link
                               href={item.href}
                               onClick={() => setOpen(false)}
-                              className="flex min-h-11 items-center text-[1rem] text-ivory/75 hover:text-ivory"
+                              className="flex min-h-11 items-center gap-3 text-[1rem] text-ivory/75 hover:text-ivory"
                             >
+                              <MenuThumb photo={TRADE_PHOTOS[item.id]} className="size-8 rounded-[3px]" />
                               {item.name}
                             </Link>
                           </li>

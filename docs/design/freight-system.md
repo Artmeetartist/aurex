@@ -518,12 +518,26 @@ home; inner pages stay calm.
 ## 8. Shell (already done, do not rebuild per page)
 
 - `FxNav` (every page): logo → `/{locale}`, primary links from `navRoutes`
-  with `aria-current="page"`, the Trade menu (four trade lines + Coalliancex
-  Green + all trade lines), language switcher (keeps the path and query,
-  remembers the choice in `COALLIANCEX_LOCALE`), CTA to `contactHref(locale)`.
-  Links show from xl (1280px); below that a full-screen dialog menu (it
-  closes itself if the window grows past xl while open). Escape in the Trade
-  panel or the language list returns focus to its toggle.
+  with `aria-current="page"`, the theme menu, the language switcher (keeps
+  the path and query, remembers the choice in `COALLIANCEX_LOCALE`) and the
+  one call to action, "Start a conversation" (`fx-pill-accent`, short label
+  "Contact" from xl to 2xl) to `contactHref(locale)`. Links show from xl
+  (1280px); below that a full-screen dialog menu with a photograph at the end
+  of each section's row and the trade lines as small cargo photos (it closes
+  itself if the window grows past xl while open).
+  **Mega menu** (`src/components/nav/mega.tsx`, shared with Classic): each
+  link opens a full-width panel under the header with the section's name,
+  its page description (`meta.pages[route].description`), "Read more" and the
+  call to action, and a photograph captioned with the page title; Trade shows
+  its four lines and Coalliancex Green as cargo photo tiles. A mouse opens a
+  panel after a 120ms hover, panels swap at once while browsing, and the page
+  under them dims. Trade's caret opens its panel for the keyboard and touch
+  (the other panels repeat their link). Escape (focus returns to the caret),
+  a click outside, a new page or scrolling close it. Photos: `NAV_PHOTOS` and
+  `TRADE_PHOTOS` (the site's stills and cargo photos plus the Unsplash photos
+  in `src/content/media.ts`); hidden panels load no images. From xl the theme
+  and language buttons drop their labels and carets so the six links fit in
+  every language (checked at 1280 to 1920px in en, pl, nl and fr).
   The header is fixed, 4.5rem tall, and hides on scroll down (it comes back
   whenever keyboard focus is inside it): give anchored sections
   `scroll-mt-[4.5rem]` (FxSection does). Smooth scrolling (Lenis,
@@ -534,8 +548,8 @@ home; inner pages stay calm.
   to top. Company details appear only once set in `src/content/facts.ts`.
 - `ThemeMenu` (`src/components/freight/theme-menu.tsx`), in the header of
   both designs, for every visitor: a button (the current theme's swatch, plus
-  "Theme" where there is room; swatch only from xl to 2xl, where the six
-  links need the space) opening a panel with three groups: **Design**
+  "Theme" where there is room; swatch only from xl, where the six links and
+  the call to action need the space) opening a panel with three groups: **Design**
   (Freight, Classic), **Colour** (the four themes) and, on the Freight home
   only, **Home page** (the hero: Day, Night, Motion). Colour and hero apply at
   once and the panel stays open to compare; a design change reloads. On phones
@@ -640,7 +654,7 @@ content model lacks live in `src/content/freight/<page>.ts` (all four locales).
 The old design's components (`src/components/page`, `sections`, `home`,
 `trade`, `green`, `three`, `ui/section-heading`, `ui/eyebrow`,
 `ui/card-arrow`, `motion/scroll-text`, `media`, `legal`, `layout/site-*`,
-`layout/trade-menu`, `layout/back-to-top`, `layout/scroll-progress` …) are
+`layout/back-to-top`, `layout/scroll-progress` …) are
 used only by Classic (section 10). `ui/interactive-card.tsx` is imported by
 nothing at all. Freight still
 shares a few live pieces: the inquiry form (`src/components/inquiry`, with

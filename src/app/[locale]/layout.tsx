@@ -92,7 +92,15 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
               locale={locale}
               homeHref={href(locale, "home")}
               label={content.nav.primaryLabel}
-              links={navRoutes.map((route) => ({ label: content.nav.labels[route], href: href(locale, route), trade: route === "trade" }))}
+              links={navRoutes.map((route) => ({
+                route,
+                label: content.nav.labels[route],
+                href: href(locale, route),
+                description: content.meta.pages[route].description,
+                caption: content.meta.pages[route].title,
+                trade: route === "trade",
+              }))}
+              readMore={content.common.readMore}
               trade={{
                 label: content.nav.labels.trade,
                 hubHref: href(locale, "trade"),

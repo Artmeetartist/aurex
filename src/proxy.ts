@@ -25,6 +25,13 @@ const cookieOptions = { path: "/", maxAge: 60 * 60 * 24 * 180, sameSite: "lax" }
 const NOT_FOUND_PAGE = "/page-not-found";
 
 /**
+ * The client's design review page (src/app/[locale]/review): unlisted (not in
+ * the navigation or the sitemap, noindex) and always in Freight, whichever
+ * design the visitor is trying out, since it is where they compare them.
+ */
+const REVIEW_PATH = "/review";
+
+/**
  * Every Freight page address, per locale (pages and trade lines). The 404
  * page's own address is left out on purpose, so it too answers 404.
  */
@@ -32,6 +39,7 @@ const knownPaths = new Set(
   locales.flatMap((l) => [
     ...Object.values(routes).map((r) => `/${l}${r}`),
     ...Object.values(tradeSlugs).map((slug) => `/${l}${routes.trade}/${slug}`),
+    `/${l}${REVIEW_PATH}`,
   ]),
 );
 
@@ -94,7 +102,8 @@ export function proxy(request: NextRequest) {
   // A visitor who chose Classic gets the first website at the same URL. Its
   // pages render per request; no page is stored by a shared cache (the
   // Cache-Control header in next.config.ts), so nobody gets another's design.
-  if (request.cookies.get(DESIGN_COOKIE)?.value === "classic") {
+  const isReview = locales.some((l) => pathname === `/${l}${REVIEW_PATH}` || pathname === `/${l}${REVIEW_PATH}/`);
+  if (request.cookies.get(DESIGN_COOKIE)?.value === "classic" && !isReview) {
     const url = request.nextUrl.clone();
     url.pathname = `${CLASSIC_PREFIX}${pathname}`;
     return NextResponse.rewrite(url);

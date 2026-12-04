@@ -22,9 +22,9 @@ const LOOKS = {
   freight: {
     // Where the phone panel starts: under the header.
     wrap: "[--cx-menu-top:4.5rem]",
-    // xl to 2xl the header also holds the six links: the button shrinks to its swatch.
-    label: "hidden sm:inline xl:hidden 2xl:inline",
-    caret: "xl:hidden 2xl:block",
+    // From xl the header also holds the six links and the call to action: the button shrinks to its swatch.
+    label: "hidden sm:inline xl:hidden",
+    caret: "xl:hidden",
     trigger:
       "fx-label h-11 rounded-[6px] px-2.5 text-[0.75rem] text-fx-ink ring-1 ring-fx-line hover:bg-fx-soft aria-expanded:bg-fx-soft",
     panel:

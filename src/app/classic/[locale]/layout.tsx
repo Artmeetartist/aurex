@@ -121,6 +121,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/c
                     href: href(locale, "sustainability"),
                   },
                 },
+                pages: content.meta.pages,
+                readMore: content.common.readMore,
               }}
             />
             <main id="main" tabIndex={-1} className="outline-none">
