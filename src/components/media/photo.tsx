@@ -35,13 +35,14 @@ export function Photo({
     <>
       <Image
         src={`${photo.fallback}.webp`}
-        alt=""
+        // A local-only photo (no remote source) carries the description itself.
+        alt={!photo.src && !decorative ? photo.subject : ""}
         fill
         sizes={sizes}
         {...priority}
         className={cn("object-cover transition-opacity duration-700", loaded && "opacity-0", className)}
       />
-      {!failed && (
+      {photo.src && !failed && (
         <Image
           loader={unsplashLoader}
           src={photo.src}

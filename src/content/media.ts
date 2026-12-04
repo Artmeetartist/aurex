@@ -11,7 +11,7 @@
  */
 
 export type Photo = {
-  /** Remote source (no query string; Next.js requests the right size). */
+  /** Remote source (no query string; Next.js requests the right size). Empty for a local-only photo. */
   src: string;
   /** Local fallback still, path without extension (webp). */
   fallback: string;
@@ -48,9 +48,11 @@ export const photos = {
     subject: "Warehouse and supply",
   },
   larp: {
-    src: unsplash("photo-1509824227185-9c5a01ceba0d"),
-    fallback: "/media/photos/still-coast",
-    subject: "Costumes and historical goods",
+    // Margrex's own armoury photograph (the user's medieval craft brand), shown locally:
+    // the earlier Unsplash photo was a concert crowd, not historical goods.
+    src: "",
+    fallback: "/media/photos/larp-armoury",
+    subject: "Armour, chainmail, helmets and shields in an armourer's workshop",
   },
   containerShip: {
     src: unsplash("photo-1494412574643-ff11b0a5c1c3"),

@@ -26,7 +26,7 @@ export function RemotePhoto({ photo, sizes, className }: { photo: Photo; sizes: 
         sizes={sizes}
         className={cn("object-cover transition-opacity duration-700", loaded && "opacity-0")}
       />
-      {!failed && (
+      {photo.src && !failed && (
         <Image
           loader={unsplashLoader}
           src={photo.src}
