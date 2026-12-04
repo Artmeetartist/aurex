@@ -1,19 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { ScrollProgress } from "@/components/layout/scroll-progress";
-import { SiteHeader } from "@/components/layout/site-header";
+import { FxFooter } from "@/components/freight/footer";
+import { FxNav } from "@/components/freight/nav";
+import { themeImageCss } from "@/components/freight/theme-media";
+import { ThemeSwitch } from "@/components/freight/theme-switch";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
-import { DesignSwitch } from "@/components/preview/design-switch";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getContent } from "@/content/repository";
 import { isLocale, localeMeta, locales } from "@/i18n/config";
-import { DEFAULT_PALETTE, paletteScript } from "@/lib/palette";
-import { href, tradeHref, tradeIds } from "@/lib/routes";
+import { DEFAULT_PALETTE, PALETTES, paletteScript } from "@/lib/palette";
+import { contactHref, href, navRoutes, tradeHref, tradeIds } from "@/lib/routes";
 import { siteUrl } from "@/lib/seo";
-import { sans, serif } from "../fonts";
+import { sans, wide } from "../fonts";
 import "../globals.css";
+import "../freight.css";
 
 export const dynamicParams = false;
 
@@ -48,8 +49,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 }
 
 export const viewport: Viewport = {
-  themeColor: "#051616",
-  colorScheme: "dark",
+  // The default theme's brand band; the head script swaps it for a previewer's theme.
+  themeColor: PALETTES.find((p) => p.id === DEFAULT_PALETTE)?.themeColor,
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -60,67 +62,68 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const content = await getContent(locale);
 
   return (
-    // data-palette: the colour theme. The head script swaps it for a previewer's saved choice
-    // before first paint, hence suppressHydrationWarning.
+    // The whole site is the Freight design (html.fx, src/app/freight.css). data-palette is the
+    // colour theme: the head script swaps it for a previewer's saved choice before first paint,
+    // hence suppressHydrationWarning.
     <html
       lang={localeMeta[locale].htmlLang}
-      className={`${sans.variable} ${serif.variable}`}
+      className={`fx ${sans.variable} ${wide.variable}`}
       data-palette={DEFAULT_PALETTE}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: paletteScript }} />
+        {/* Theme-specific pictures (src/components/freight/theme-media.ts): one CSS variable per image and theme. */}
+        <style dangerouslySetInnerHTML={{ __html: themeImageCss() }} />
         {/* Without JavaScript, scroll reveals never run: show everything. */}
         <noscript>
           <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}[style*="translateY(1"]{transform:none!important}`}</style>
         </noscript>
       </head>
-      <body className="grain">
+      <body>
         <a
           href="#main"
-          className="t-eyebrow fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-gold px-5 py-3 text-ink transition-transform focus:translate-y-0 focus:transition-none"
+          className="fx-pill fx-pill-accent fixed left-4 top-4 z-[300] -translate-y-24 focus:translate-y-0 focus:transition-none"
         >
           {content.nav.skipToContent}
         </a>
         <MotionProvider>
-          <SmoothScroll>
-            <ScrollProgress />
-            <SiteHeader
+          <SmoothScroll anchorOffset={0}>
+            <FxNav
               locale={locale}
-              nav={{
-                labels: content.nav.labels,
-                cta: content.nav.cta,
-                menu: content.nav.menu,
-                close: content.nav.close,
-                language: content.nav.language,
-                primaryLabel: content.nav.primaryLabel,
-                trade: {
-                  label: content.nav.labels.trade,
-                  hubHref: href(locale, "trade"),
-                  allLabel: content.tradePage.allTrade,
-                  items: tradeIds.map((id) => ({
-                    id,
-                    name: content.trades[id].name,
-                    title: content.trades[id].title,
-                    href: tradeHref(locale, id),
-                  })),
-                  green: {
-                    eyebrow: content.home.green.eyebrow,
-                    title: content.home.trade.greenLabel,
-                    href: href(locale, "sustainability"),
-                  },
+              homeHref={href(locale, "home")}
+              label={content.nav.primaryLabel}
+              links={navRoutes.map((route) => ({ label: content.nav.labels[route], href: href(locale, route), trade: route === "trade" }))}
+              trade={{
+                label: content.nav.labels.trade,
+                hubHref: href(locale, "trade"),
+                allLabel: content.tradePage.allTrade,
+                items: tradeIds.map((id) => ({
+                  id,
+                  name: content.trades[id].name,
+                  title: content.trades[id].title,
+                  href: tradeHref(locale, id),
+                })),
+                green: {
+                  eyebrow: content.home.green.eyebrow,
+                  title: content.home.trade.greenLabel,
+                  href: href(locale, "sustainability"),
                 },
               }}
+              cta={{ label: content.nav.cta, short: content.nav.labels.contact, href: contactHref(locale) }}
+              menuLabel={content.nav.menu}
+              closeLabel={content.nav.close}
+              languageLabel={content.nav.language}
             />
             <main id="main" tabIndex={-1} className="outline-none">
               {children}
             </main>
-            <SiteFooter locale={locale} content={content} />
+            <FxFooter locale={locale} content={content} />
           </SmoothScroll>
         </MotionProvider>
         <JsonLd locale={locale} content={content} />
-        {/* Design and colour preview switch: hidden for visitors; shows in development or after opening a preview. */}
-        <DesignSwitch active="current" palettes currentHref={`/${locale}`} />
+        {/* Colour theme switch: hidden for visitors; shows in development or for a previewer (?palette= link). */}
+        <ThemeSwitch />
       </body>
     </html>
   );

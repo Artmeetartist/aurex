@@ -1,101 +1,109 @@
-import Image from "next/image";
-import { Reveal } from "@/components/motion/reveal";
-import { CtaBand } from "@/components/page/cta-band";
-import { PageHero } from "@/components/page/page-hero";
-import { ModelCards } from "@/components/sections/partnerships/model-cards";
-import { OfferGrid } from "@/components/sections/partnerships/offer-grid";
-import { ProcessSteps } from "@/components/sections/partnerships/process-steps";
-import { SeekList } from "@/components/sections/partnerships/seek-list";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { FxActions, FxButton, FxFitTitle, FxPageHero, FxSection, FxSteps, FxStill, Reveal } from "@/components/freight/kit";
+import { Exchange } from "@/components/freight/pages/partnerships/exchange";
+import { inquiryFor, inquiryLabel } from "@/components/freight/pages/partnerships/inquiry";
+import { RouteBoard } from "@/components/freight/pages/partnerships/route-board";
+import { RoutesIn } from "@/components/freight/pages/partnerships/routes-in";
+import { partnerModels } from "@/content/facts";
 import { loadPage, metadataFor } from "@/lib/page";
-import { contactHref, href } from "@/lib/routes";
+import { contactHref, href, inquiryTypes } from "@/lib/routes";
 
 export const generateMetadata = metadataFor("partnerships");
 
-/** A still of the trade corridors, shown at its own resolution so it is never blown up. */
-function Still({ name, eager = false }: { name: string; eager?: boolean }) {
-  return (
-    <Image
-      src={`/media/stills/${name}.webp`}
-      alt=""
-      fill
-      unoptimized
-      sizes="100vw"
-      {...(eager ? { loading: "eager", fetchPriority: "high" } : {})}
-      className="object-cover"
-    />
-  );
-}
-
+/**
+ * Partnerships, in Freight. One idea runs through the page: the ways in.
+ * The four partner models hang off the group's main road as an interchange
+ * (each one link to its inquiry route), the two sides of a partnership face
+ * each other on the sea band, the process is an ordered sequence, and the
+ * page closes on a route board with every inquiry route of the contact form.
+ */
 export default async function PartnershipsPage({ params }: PageProps<"/[locale]/partnerships">) {
   const { locale, content } = await loadPage(params);
-  const { partnerships, nav, common } = content;
+  const { partnerships, nav, common, inquiry } = content;
+  const primary = { label: partnerships.cta.primary, href: contactHref(locale, "partnership") };
 
   return (
     <>
-      <PageHero
-        hero={partnerships.hero}
-        backdrop={<Still name="still-connected" eager />}
-        breadcrumb={{ home: common.breadcrumbHome, homeHref: href(locale, "home"), current: nav.labels.partnerships }}
+      <FxPageHero
+        breadcrumb={{
+          label: common.breadcrumb,
+          items: [{ label: common.breadcrumbHome, href: href(locale, "home") }, { label: nav.labels.partnerships }],
+        }}
+        title={partnerships.hero.title}
+        accent={partnerships.hero.accent}
+        intro={partnerships.hero.intro}
+        actions={
+          <FxActions>
+            <FxButton href={primary.href} variant="accent" arrow="right">
+              {primary.label}
+            </FxButton>
+            <FxButton href="#routes" variant="line">
+              {content.contact.routes.title.replace(/[.!]$/, "")}
+            </FxButton>
+          </FxActions>
+        }
       />
 
-      {/* Partnership models: the heading beside a picture of the corridors, then the four routes in.
-          On phones the heading starts below the first screen instead of being cut by it. */}
-      <section className="surface-ivory section-y max-md:pt-[max(4.5rem,calc(12svh+1rem))]">
-        <div className="container-x">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-6">
-            <SectionHeading
-              title={partnerships.models.title}
-              intro={partnerships.models.intro}
-              tone="dark"
-              className="lg:col-span-6"
+      {/* The four ways in: the corridors in a picture that rises into the band, then an interchange off the group's main road. */}
+      <FxSection tone="paper" id="models" labelledBy="models-title" className="overflow-x-clip">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <Reveal className="min-w-0 lg:col-span-5">
+            <FxFitTitle id="models-title" title={partnerships.models.title} accent={partnerships.models.accent} size="clamp(1.9rem,min(3.4vw,6vh),3.25rem)" />
+            {partnerships.models.intro && (
+              <p className="mt-5 max-w-[34rem] text-[clamp(1rem,1.15vw,1.125rem)] leading-relaxed text-fx-mute">{partnerships.models.intro}</p>
+            )}
+          </Reveal>
+          {/* Rises through this section's top padding into the hero's bottom padding, stopping 1.75rem short of the
+              hero's actions: two long buttons (nl, fr) reach across into these columns. */}
+          <div className="relative z-[1] min-w-0 lg:col-span-7 lg:-mt-[calc(clamp(4.5rem,9vw,7.5rem)_+_clamp(3.5rem,8vw,6.5rem)_-_1.75rem)]">
+            <FxStill
+              src="/media/stills/still-connected.webp"
+              ratio="16 / 9"
+              preload
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className="shadow-[0_30px_60px_-32px_color-mix(in_oklab,var(--fx-ink)_55%,transparent)]"
             />
-            <Reveal
-              delay={0.1}
-              className="relative aspect-[16/9] overflow-hidden rounded-xl bg-ivory-300 lg:col-span-6 lg:col-start-7 lg:aspect-[2/1]"
-            >
-              <Still name="still-portland" />
-            </Reveal>
-          </div>
-          <ModelCards locale={locale} content={content} className="mt-14 md:mt-20" />
-        </div>
-      </section>
-
-      {/* What Coalliancex brings, then what it looks for beside a picture of the sea lanes. */}
-      <section className="surface-ink section-y">
-        <div className="container-x">
-          <SectionHeading title={partnerships.offer.title} intro={partnerships.offer.intro} />
-          <OfferGrid items={partnerships.offer.items} className="mt-14 md:mt-20" />
-
-          <div className="mt-24 grid gap-12 md:mt-32 lg:grid-cols-12 lg:gap-x-6">
-            <div className="lg:col-span-6">
-              <SectionHeading title={partnerships.seek.title} intro={partnerships.seek.intro} />
-              <Reveal delay={0.1} className="relative mt-10 aspect-[3/2] overflow-hidden rounded-xl bg-ink-850 md:mt-12">
-                <Still name="still-coast" />
-              </Reveal>
-            </div>
-            <SeekList items={partnerships.seek.items} className="lg:col-span-6 lg:col-start-7" />
           </div>
         </div>
-      </section>
+        <RoutesIn
+          ways={partnerModels.map((id) => {
+            const model = content.partnerModels[id];
+            const type = inquiryFor(id);
+            return { id, name: model.name, summary: model.summary, examples: model.examples, href: contactHref(locale, type), cta: inquiryLabel(content, type) };
+          })}
+        />
+      </FxSection>
 
-      {/* Process: the heading and a picture of the land routes beside the four steps. */}
-      <section className="surface-ivory section-y">
-        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-6">
-          <div className="lg:col-span-6">
-            <SectionHeading title={partnerships.process.title} intro={partnerships.process.intro} tone="dark" />
-            <Reveal delay={0.1} className="relative mt-10 aspect-[4/3] overflow-hidden rounded-xl bg-ivory-300 md:mt-12">
-              <Still name="still-land" />
-            </Reveal>
-          </div>
-          <ProcessSteps steps={partnerships.process.steps} className="lg:col-span-6 lg:col-start-7" />
-        </div>
-      </section>
+      {/* What Coalliancex brings and what it looks for, facing each other. */}
+      <FxSection tone="sea" labelledBy="offer-title seek-title">
+        <Exchange
+          offer={{ label: partnerships.offer.eyebrow, title: partnerships.offer.title, accent: partnerships.offer.accent, intro: partnerships.offer.intro, items: partnerships.offer.items }}
+          seek={{ label: partnerships.seek.eyebrow, title: partnerships.seek.title, accent: partnerships.seek.accent, intro: partnerships.seek.intro, items: partnerships.seek.items }}
+        />
+      </FxSection>
 
-      <CtaBand
+      {/* The process, in order. */}
+      <FxSection tone="soft" labelledBy="process-title">
+        <Reveal>
+          <FxFitTitle id="process-title" title={partnerships.process.title} accent={partnerships.process.accent} size="lg" innerClassName="max-w-[22ch]" />
+          {partnerships.process.intro && (
+            <p className="mt-5 max-w-[36rem] text-[clamp(1rem,1.15vw,1.125rem)] leading-relaxed text-fx-mute">{partnerships.process.intro}</p>
+          )}
+        </Reveal>
+        <FxSteps steps={partnerships.process.steps} className="mt-[clamp(3rem,6vw,4.5rem)]" />
+      </FxSection>
+
+      <RouteBoard
         title={partnerships.cta.title}
+        accent={partnerships.cta.accent}
         intro={partnerships.cta.intro}
-        primary={{ label: partnerships.cta.primary, href: contactHref(locale, "partnership") }}
+        primary={primary}
+        boardLabel={content.contact.routes.eyebrow}
+        routes={inquiryTypes.map((type) => ({
+          type,
+          label: inquiry.types[type].label,
+          description: inquiry.types[type].description,
+          href: contactHref(locale, type),
+        }))}
       />
     </>
   );

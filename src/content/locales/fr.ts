@@ -100,6 +100,7 @@ const fr: SiteContent = {
   common: {
     readMore: "En savoir plus",
     breadcrumbHome: "Accueil",
+    breadcrumb: "Fil d’Ariane",
     status: { core: "Cœur de métier", strategic: "Axe stratégique" },
     marketsFootnote:
       "Les marchés prioritaires indiquent une orientation stratégique. Ils ne désignent ni bureaux ni filiales.",
@@ -185,6 +186,7 @@ const fr: SiteContent = {
         "Des filières de négoce spécialisées, chacune abordée avec discernement, aux côtés de partenaires qualifiés et selon ses propres mérites.",
       link: "Découvrir nos filières",
       greenLabel: "Produits et technologies durables",
+      word: "Filières",
     },
     green: {
       eyebrow: "Coalliancex Green",

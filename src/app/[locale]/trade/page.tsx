@@ -1,135 +1,102 @@
-import Image from "next/image";
-import Link from "next/link";
+import { FxActions, FxButton, FxCtaBand, FxHeading, FxNote, FxPageHero, FxSection } from "@/components/freight/kit";
+import { rackBays } from "@/components/freight/pages/trade/cargo";
+import { DivisionLedger, GreenBand, LineIndex } from "@/components/freight/pages/trade/hub";
+import { TradeRack } from "@/components/freight/pages/trade/rack";
+import { RouteDiagram } from "@/components/freight/pages/trade/route";
 import { AnchorOnLoad } from "@/components/inquiry/anchor-on-load";
-import { Reveal } from "@/components/motion/reveal";
-import { CtaBand } from "@/components/page/cta-band";
-import { PageHero } from "@/components/page/page-hero";
-import { ConnectionSequence } from "@/components/sections/trade/connection-sequence";
-import { DivisionIndex } from "@/components/sections/trade/division-index";
-import { DivisionRow } from "@/components/sections/trade/division-row";
-import { FlowFilm } from "@/components/trade/flow-film";
-import { TradeIndex } from "@/components/trade/trade-index";
-import { ArrowUpRight } from "@/components/ui/icons";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { divisions } from "@/content/facts";
-import { photos } from "@/content/media";
 import { loadPage, metadataFor } from "@/lib/page";
-import { contactHref, href, tradeHref, tradeIds } from "@/lib/routes";
+import { contactHref, href } from "@/lib/routes";
 
 export const generateMetadata = metadataFor("trade");
 
+/**
+ * The trade hub, in Freight: the brand band with an index of every trade line,
+ * the lines themselves as a pallet rack (brand uprights, accent beams), how
+ * Coalliancex trades as a ledger of its four business areas on ink (each keeps
+ * its division anchor), the Coalliancex model drawn as the home's road with the
+ * truck in the theme's livery, Coalliancex Green in its own scope, and the
+ * partnership call.
+ */
 export default async function TradePage({ params }: PageProps<"/[locale]/trade">) {
   const { locale, content } = await loadPage(params);
-  const { tradeHub, nav, common } = content;
+  const { tradeHub, nav, common, home } = content;
+  const lines = rackBays(locale, content);
 
   return (
     <>
-      <PageHero
-        hero={tradeHub.hero}
-        photo={photos.containerShip}
-        breadcrumb={{ home: common.breadcrumbHome, homeHref: href(locale, "home"), current: nav.labels.trade }}
+      <FxPageHero
+        breadcrumb={{
+          label: common.breadcrumb,
+          items: [{ label: common.breadcrumbHome, href: href(locale, "home") }, { label: nav.labels.trade }],
+        }}
+        title={tradeHub.hero.title}
+        accent={tradeHub.hero.accent}
+        intro={tradeHub.hero.intro}
+        actions={
+          <FxActions>
+            <FxButton href={contactHref(locale, "partnership")} variant="accent" arrow="right">
+              {tradeHub.cta.primary}
+            </FxButton>
+          </FxActions>
+        }
       >
-        <DivisionIndex
-          label={tradeHub.lines.eyebrow}
-          items={tradeIds.map((id) => ({ id: `line-${id}`, name: content.trades[id].name, href: tradeHref(locale, id) }))}
-        />
-      </PageHero>
+        <LineIndex label={tradeHub.lines.eyebrow} bays={rackBays(locale, content, { green: true })} />
+      </FxPageHero>
       {divisions.map((d) => (
         <AnchorOnLoad key={d.id} id={d.id} />
       ))}
+      <AnchorOnLoad id="lines" />
 
-      {/* Trade lines, each with its own page */}
-      <section id="lines" className="surface-ivory section-y scroll-mt-24">
-        <div className="container-x">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <SectionHeading
-              title={tradeHub.lines.title}
-              intro={tradeHub.lines.intro}
-              tone="dark"
-              size="md"
-              className="lg:col-span-7"
-            />
-            <Reveal delay={0.2} className="lg:col-span-4 lg:col-start-9">
-              <p className="text-[1rem] leading-relaxed text-ink/80">{tradeHub.lines.note}</p>
-            </Reveal>
-          </div>
-          <TradeIndex locale={locale} content={content} green={false} className="mt-14 md:mt-20" />
-        </div>
-      </section>
+      {/* Trade lines, each with its own page: the rack. */}
+      <FxSection id="lines" tone="paper" labelledBy="lines-title">
+        <FxHeading id="lines-title" title={tradeHub.lines.title} accent={tradeHub.lines.accent} intro={tradeHub.lines.intro} layout="split" />
+        <TradeRack bays={lines} readMore={common.readMore} className="mt-[clamp(3rem,6vw,4.5rem)]" />
+        <FxNote className="mt-10">{tradeHub.lines.note}</FxNote>
+      </FxSection>
 
-      {/* How Coalliancex trades: the four disciplines */}
-      <section className="surface-ink section-y">
-        <div className="container-x">
-          <SectionHeading title={tradeHub.core.title} />
-          <div className="mt-16 space-y-20 md:mt-24 md:space-y-28 lg:space-y-32">
-            {divisions.map((d, i) => {
-              const division = content.divisions[d.id];
-              return (
-                <DivisionRow
-                  key={d.id}
-                  id={d.id}
-                  name={division.name}
-                  summary={division.summary}
-                  scope={division.scope}
-                  scopeLabel={tradeHub.scopeLabel}
-                  image={d.image}
-                  reverse={i % 2 === 1}
-                  tone="dark"
-                />
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* How Coalliancex trades: the four core business areas. */}
+      <FxSection tone="ink" labelledBy="core-title">
+        <FxHeading id="core-title" title={tradeHub.core.title} accent={tradeHub.core.accent} intro={tradeHub.core.intro} />
+        <DivisionLedger
+          scopeLabel={tradeHub.scopeLabel}
+          rows={divisions.map((d) => ({
+            id: d.id,
+            mode: d.mode,
+            modeLabel: home.hero.modes[d.mode],
+            name: content.divisions[d.id].name,
+            summary: content.divisions[d.id].summary,
+            scope: content.divisions[d.id].scope,
+          }))}
+        />
+      </FxSection>
 
-      {/* The Coalliancex model, with footage of goods on the move */}
-      <section className="surface-ink-deep section-y">
-        <div className="container-x">
-          <SectionHeading title={tradeHub.connection.title} intro={tradeHub.connection.intro} size="md" />
-          <FlowFilm
-            labels={{ play: content.home.hero.play, pause: content.home.hero.pause }}
-            className="mt-12 aspect-[4/3] sm:aspect-[16/9] md:mt-16 lg:aspect-[21/9]"
-          />
-          <div className="mt-14 md:mt-20">
-            <ConnectionSequence steps={tradeHub.connection.steps} />
-          </div>
-        </div>
-      </section>
+      {/* The Coalliancex model: source, trade, distribute, invest. */}
+      <FxSection tone="paper" labelledBy="model-title">
+        <FxHeading id="model-title" title={tradeHub.connection.title} accent={tradeHub.connection.accent} intro={tradeHub.connection.intro} />
+        <RouteDiagram steps={tradeHub.connection.steps} className="mt-[clamp(3rem,6vw,4.5rem)]" />
+      </FxSection>
 
-      {/* Coalliancex Green, previewed by a still of its own scene */}
-      <section className="section-y bg-forest-950 text-cream">
-        <div className="container-x">
-          <Link
-            href={href(locale, "sustainability")}
-            className="group grid overflow-hidden rounded-xl bg-forest-900 transition-colors duration-700 hover:bg-forest-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass lg:grid-cols-12"
-          >
-            <div className="flex flex-col p-6 md:p-14 lg:col-span-6">
-              <h2 className="t-display-md max-w-[22ch] text-cream">{tradeHub.green.title}</h2>
-              <p className="t-lead mt-6 max-w-xl text-cream/85">{tradeHub.green.text}</p>
-              <span className="mt-10 inline-flex items-center gap-3 self-start text-[1rem] font-medium lg:mt-auto lg:pt-12">
-                {tradeHub.green.link}
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-forest-700 transition-[background-color,color,transform] duration-500 ease-[var(--ease-out-expo)] group-hover:rotate-45 group-hover:bg-brass group-hover:text-forest-950">
-                  <ArrowUpRight size={16} />
-                </span>
-              </span>
-            </div>
-            <div className="relative min-h-[18rem] overflow-hidden md:min-h-[24rem] lg:col-span-6 lg:min-h-[30rem]">
-              <Image
-                src="/media/green/stage-6.webp"
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover transition-transform duration-1000 ease-[var(--ease-out-expo)] group-hover:scale-[1.03] motion-reduce:transform-none"
-              />
-            </div>
-          </Link>
-        </div>
-      </section>
+      <GreenBand
+        title={tradeHub.green.title}
+        accent={tradeHub.green.accent ?? []}
+        text={tradeHub.green.text}
+        pillars={content.greenPillars ? Object.values(content.greenPillars).map((p) => p.name) : []}
+        link={{
+          label: tradeHub.green.link,
+          href: href(locale, "sustainability"),
+        }}
+      />
 
-      <CtaBand
+      <FxCtaBand
+        tone="soft"
         title={tradeHub.cta.title}
+        accent={tradeHub.cta.accent}
         intro={tradeHub.cta.intro}
-        primary={{ label: tradeHub.cta.primary, href: contactHref(locale, "partnership") }}
+        primary={{
+          label: tradeHub.cta.primary,
+          href: contactHref(locale, "partnership"),
+        }}
       />
     </>
   );

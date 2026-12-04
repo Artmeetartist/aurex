@@ -73,6 +73,8 @@ export type SiteContent = {
   common: {
     readMore: string;
     breadcrumbHome: string;
+    /** Accessible name of the breadcrumb trail on inner pages. */
+    breadcrumb: string;
     status: { core: string; strategic: string };
     marketsFootnote: string;
     comingSoon: string;
@@ -111,7 +113,8 @@ export type SiteContent = {
       chapters: { mode: string; division: DivisionId; title: string; text: string }[];
       link: string;
     };
-    trade: Heading & { link: string; greenLabel: string };
+    /** `word`: the short name of the trade lines, set as the giant word the home's truck writes. */
+    trade: Heading & { link: string; greenLabel: string; word: string };
     green: {
       eyebrow: string;
       title: string;

@@ -100,6 +100,7 @@ const pl: SiteContent = {
   common: {
     readMore: "Więcej",
     breadcrumbHome: "Strona główna",
+    breadcrumb: "Ścieżka nawigacji",
     status: { core: "Kluczowy obszar działalności", strategic: "Kierunek strategiczny" },
     marketsFootnote: "Rynki priorytetowe wskazują strategiczne ukierunkowanie. Nie oznaczają biur ani spółek zależnych.",
     comingSoon: "Zostanie opublikowane",
@@ -185,6 +186,7 @@ const pl: SiteContent = {
         "Wyspecjalizowane obszary handlowe. Do każdego z nich podchodzimy z rozwagą, wspólnie ze sprawdzonymi partnerami i po indywidualnej ocenie.",
       link: "Więcej o handlu",
       greenLabel: "Zrównoważone produkty i technologie",
+      word: "Obszary handlowe",
     },
     green: {
       eyebrow: "Coalliancex Green",

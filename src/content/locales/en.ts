@@ -100,6 +100,7 @@ const en: SiteContent = {
   common: {
     readMore: "Read more",
     breadcrumbHome: "Home",
+    breadcrumb: "Breadcrumb",
     status: { core: "Core business area", strategic: "Strategic focus" },
     marketsFootnote: "Markets of focus indicate strategic orientation. They do not denote offices or subsidiaries.",
     comingSoon: "To be published",
@@ -184,6 +185,7 @@ const en: SiteContent = {
         "Specialist trade lines, each approached deliberately, with qualified partners and on its own merits.",
       link: "Explore trade",
       greenLabel: "Sustainable products and technologies",
+      word: "Trade lines",
     },
     green: {
       eyebrow: "Coalliancex Green",

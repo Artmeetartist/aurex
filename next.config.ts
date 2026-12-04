@@ -56,13 +56,16 @@ const nextConfig: NextConfig = {
     // Free Unsplash photography (see src/content/media.ts).
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-**" }],
   },
-  /** Consolidated pages keep their old URLs working. */
+  /** Consolidated pages and retired previews keep their old URLs working. */
   async redirects() {
     return [
       ...wwwRedirect,
       { source: "/:locale(en|pl|nl|fr)/businesses", destination: "/:locale/trade", permanent: true },
       { source: "/:locale(en|pl|nl|fr)/leadership", destination: "/:locale/about#leadership", permanent: true },
       { source: "/:locale(en|pl|nl|fr)/sectors", destination: "/:locale/trade", permanent: true },
+      // The Freight design preview became the site: its old preview URLs open the home.
+      { source: "/preview", destination: "/", permanent: true },
+      { source: "/preview/:path*", destination: "/", permanent: true },
     ];
   },
   async headers() {

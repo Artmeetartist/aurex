@@ -1,4 +1,4 @@
-import { Hanken_Grotesk, Source_Serif_4 } from "next/font/google";
+import { Archivo, Hanken_Grotesk } from "next/font/google";
 
 /** Text and interface: a neutral grotesk with a little more character than the usual defaults. */
 export const sans = Hanken_Grotesk({
@@ -7,10 +7,14 @@ export const sans = Hanken_Grotesk({
   display: "swap",
 });
 
-/** Display: Source Serif at its display optical size. Headlines are set roman, never as accent italics. */
-export const serif = Source_Serif_4({
+/**
+ * Freight display face: Archivo, a variable grotesk with a width axis. Set wide
+ * and heavy (wdth 125, weight 800) by `.fx-wide` for the industrial uppercase
+ * headlines; `.fx-label` and `.fx-title` use narrower widths of the same face.
+ */
+export const wide = Archivo({
   subsets: ["latin", "latin-ext"],
-  axes: ["opsz"],
-  variable: "--font-display",
+  axes: ["wdth"],
+  variable: "--font-wide",
   display: "swap",
 });

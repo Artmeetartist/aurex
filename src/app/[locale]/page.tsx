@@ -1,12 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { GlobalReach } from "@/components/home/global-reach";
-import { GreenTransition } from "@/components/home/green-transition";
-import { Hero } from "@/components/home/hero";
-import { Principles } from "@/components/home/principles";
-import { TradeLines } from "@/components/home/trade-lines";
-import { WhoWeAre } from "@/components/home/who-we-are";
-import { WorkWithUs } from "@/components/home/work-with-us";
+import { FreightHome } from "@/components/freight/freight-home";
 import { getContent } from "@/content/repository";
 import { isLocale } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo";
@@ -17,27 +11,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return pageMetadata(locale, "home", await getContent(locale));
 }
 
+/**
+ * The home, in the Freight design. Statically rendered per locale: no cookies or
+ * search params here. The hero version (Day by default) is a previewer-only
+ * choice applied on the client (see FxHeroes).
+ */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const content = await getContent(locale);
-  const { reach } = content.home;
-
-  return (
-    <>
-      <Hero locale={locale} content={content} />
-      <WhoWeAre locale={locale} content={content} />
-      <GlobalReach
-        locale={locale}
-        content={content}
-        heading={{ title: reach.title, intro: reach.intro }}
-        footnote={reach.footnote}
-        link={{ label: reach.link, route: "presence" }}
-      />
-      <TradeLines locale={locale} content={content} />
-      <GreenTransition locale={locale} content={content} />
-      <Principles locale={locale} content={content} />
-      <WorkWithUs locale={locale} content={content} />
-    </>
-  );
+  return <FreightHome locale={locale} content={content} />;
 }

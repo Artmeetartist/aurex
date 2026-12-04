@@ -1,8 +1,13 @@
 /**
- * Colour themes for the live design. Each theme is a set of token overrides in
- * globals.css (`html[data-palette="…"]`); "original" is the @theme default.
- * A previewer picks one with the design switch (cookie `cx_palette`) or a link
- * with `?palette=cobalt`; everyone else sees DEFAULT_PALETTE.
+ * Colour themes. Each theme is a full set of Freight tokens (`--fx-*`) in
+ * src/app/freight.css (`html.fx[data-palette="…"]`); "original" is the default
+ * block on `html.fx`. Every surface, band, button, border, map and illustration
+ * reads those tokens, so switching re-colours the whole site, not just text.
+ * A previewer picks one with the theme switch (cookie `cx_palette`) or a link
+ * with `?palette=cobalt`; everyone else always sees DEFAULT_PALETTE.
+ *
+ * `swatch` is the theme's brand band and accent (shown in the switch);
+ * `themeColor` is the browser UI colour (the brand band).
  *
  * Plain module (no "use client") so server layouts can import the values.
  */
@@ -10,30 +15,30 @@ export const PALETTES = [
   {
     id: "original",
     label: "Original",
-    note: "Teal black and lime",
-    swatch: { surface: "#051616", accent: "#8dc63f" },
-    themeColor: "#051616",
+    note: "Teal black bands and lime, the brand's own colours",
+    swatch: { surface: "#0f2a2a", accent: "#8dc63f" },
+    themeColor: "#0f2a2a",
   },
   {
     id: "teal",
     label: "Teal",
-    note: "Brand teal and lime, brighter",
-    swatch: { surface: "#004c4c", accent: "#8dc63f" },
-    themeColor: "#003a3a",
+    note: "Brand teal bands and bright lime",
+    swatch: { surface: "#006666", accent: "#a3d45a" },
+    themeColor: "#006666",
   },
   {
     id: "cobalt",
     label: "Cobalt",
-    note: "Cobalt blue and orange",
-    swatch: { surface: "#0f2a8f", accent: "#ff7a1a" },
-    themeColor: "#0a1b55",
+    note: "Cobalt blue bands and orange",
+    swatch: { surface: "#0b3cc1", accent: "#ff7a1a" },
+    themeColor: "#0b3cc1",
   },
   {
     id: "navy",
     label: "Navy",
-    note: "Deep navy and amber",
+    note: "Deep navy bands and amber",
     swatch: { surface: "#172744", accent: "#f5b323" },
-    themeColor: "#0b1529",
+    themeColor: "#172744",
   },
 ] as const;
 
@@ -41,13 +46,15 @@ export type PaletteId = (typeof PALETTES)[number]["id"];
 
 export const DEFAULT_PALETTE: PaletteId = "original";
 export const PALETTE_COOKIE = "cx_palette";
+/** Marks a previewer: shows the theme and hero switches. Set by any ?palette= or ?hero= link. */
+export const PREVIEW_COOKIE = "cx_preview";
 /** Fired on window when the palette changes, so WebGL scenes can recolour. */
 export const PALETTE_EVENT = "cx:palette";
 
 const IDS = PALETTES.map((p) => p.id) as readonly string[];
 export const isPaletteId = (value: unknown): value is PaletteId => typeof value === "string" && IDS.includes(value);
 
-/** Colours for the WebGL scenes (globe, emblem), tuned per theme. */
+/** Colours for the WebGL scenes (globe, emblem), tuned per theme to sit with its Freight tokens. */
 export const SCENE_COLORS: Record<
   PaletteId,
   { accent: string; bright: string; lit: string; land: string; base: string; glow: string; line: string; metal: string; envBg: string; envCool: string }
@@ -65,8 +72,8 @@ export const SCENE_COLORS: Record<
     envCool: "#bfeee6",
   },
   teal: {
-    accent: "#8dc63f",
-    bright: "#a3d45a",
+    accent: "#a3d45a",
+    bright: "#b5e06f",
     lit: "#e0f7b0",
     land: "#7fb3ae",
     base: "#013a3a",
@@ -107,4 +114,4 @@ export const SCENE_COLORS: Record<
  * `?palette=` link, which is also saved and marks the visitor as a previewer)
  * so the page never flashes the default colours.
  */
-export const paletteScript = `(function(){try{var ids=${JSON.stringify(IDS)};var d=document.documentElement;var q=new URLSearchParams(location.search).get("palette");var age="; path=/; max-age=15552000; samesite=lax";if(ids.indexOf(q)>-1){document.cookie="${PALETTE_COOKIE}="+q+age;document.cookie="cx_preview=1"+age}var m=document.cookie.match(/(?:^|; )${PALETTE_COOKIE}=([^;]+)/);var p=m&&ids.indexOf(m[1])>-1?m[1]:null;if(p){d.setAttribute("data-palette",p);var t=${JSON.stringify(Object.fromEntries(PALETTES.map((p) => [p.id, p.themeColor])))}[p];var mt=document.querySelector('meta[name="theme-color"]');if(mt&&t)mt.setAttribute("content",t)}}catch(e){}})();`;
+export const paletteScript = `(function(){try{var ids=${JSON.stringify(IDS)};var d=document.documentElement;var q=new URLSearchParams(location.search).get("palette");var age="; path=/; max-age=15552000; samesite=lax";if(ids.indexOf(q)>-1){document.cookie="${PALETTE_COOKIE}="+q+age;document.cookie="${PREVIEW_COOKIE}=1"+age}var m=document.cookie.match(/(?:^|; )${PALETTE_COOKIE}=([^;]+)/);var p=m&&ids.indexOf(m[1])>-1?m[1]:null;if(p){d.setAttribute("data-palette",p);var t=${JSON.stringify(Object.fromEntries(PALETTES.map((p) => [p.id, p.themeColor])))}[p];var mt=document.querySelector('meta[name="theme-color"]');if(mt&&t)mt.setAttribute("content",t)}}catch(e){}})();`;

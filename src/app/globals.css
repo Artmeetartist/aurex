@@ -62,6 +62,38 @@
   --breakpoint-3xl: 112rem;
 }
 
+/* ── Freight tokens as Tailwind colours ────────────────────────
+   The values live in src/app/freight.css (one block per theme on html.fx).
+   "inline" makes each utility read the variable on the element itself, so a
+   scope that changes the tokens (.fx-green, the "on" colours of a tone) is
+   honoured: bg-fx-brand, text-fx-mute, border-fx-line, bg-fx-ink/40,
+   text-fx-on-mute, from-fx-sea/80 … See docs/design/freight-system.md. */
+@theme inline {
+  --color-fx-paper: var(--fx-paper);
+  --color-fx-soft: var(--fx-soft);
+  --color-fx-ink: var(--fx-ink);
+  --color-fx-ink-2: var(--fx-ink-2);
+  --color-fx-brand: var(--fx-brand);
+  --color-fx-brand-hover: var(--fx-brand-hover);
+  --color-fx-grey: var(--fx-grey);
+  --color-fx-mute: var(--fx-mute);
+  --color-fx-mute-dark: var(--fx-mute-dark);
+  --color-fx-sea: var(--fx-sea);
+  --color-fx-deep: var(--fx-deep);
+  --color-fx-accent: var(--fx-accent);
+  --color-fx-accent-hover: var(--fx-accent-hover);
+  --color-fx-accent-ink: var(--fx-accent-ink);
+  --color-fx-road: var(--fx-road);
+  --color-fx-livery: var(--fx-livery);
+  --color-fx-line: var(--fx-line);
+  --color-fx-line-dark: var(--fx-line-dark);
+  --color-fx-on: var(--fx-on);
+  --color-fx-on-mute: var(--fx-on-mute);
+  --color-fx-on-accent: var(--fx-on-accent);
+  --color-fx-on-line: var(--fx-on-line);
+  --color-fx-on-link: var(--fx-on-link);
+}
+
 /* ── Colour themes ────────────────────────────────────────────
    Switchable palettes (src/lib/palette.ts). Each one re-points the same roles:
    ink (dark surfaces, text on light), teal (brand mid tone for glows), gold
@@ -399,9 +431,13 @@ html.lenis body {
   100% { background-position: 200% 0; }
 }
 
-/* Focus ring stays visible on light surfaces (lime is 1.9:1 on ivory) */
-.surface-ivory :focus-visible,
-.bg-ivory :focus-visible,
-.bg-cream :focus-visible {
-  outline-color: var(--color-gold-ink);
+/* Focus ring stays visible on light surfaces (lime is 1.9:1 on ivory). In the
+   base layer so a component's own focus-visible:outline-* utility wins; under
+   html.fx the surface-aware ring in freight.css (--fx-focus) takes over. */
+@layer base {
+  .surface-ivory :focus-visible,
+  .bg-ivory :focus-visible,
+  .bg-cream :focus-visible {
+    outline-color: var(--color-gold-ink);
+  }
 }

@@ -1,4 +1,5 @@
-import { FactRegister, LegalDocument } from "@/components/legal/legal-document";
+import { FxLegalDocument } from "@/components/freight/pages/legal/legal-document";
+import { FxRegister } from "@/components/freight/pages/legal/register";
 import { company } from "@/content/facts";
 import { loadPage, metadataFor } from "@/lib/page";
 
@@ -10,7 +11,7 @@ export default async function LegalNoticePage({ params }: PageProps<"/[locale]/l
 
   // Only confirmed company facts are shown; anything not yet supplied renders the pending state.
   const register = (
-    <FactRegister
+    <FxRegister
       pending={operator.pending}
       rows={[
         { label: operator.legalName, value: company.legalName },
@@ -20,7 +21,7 @@ export default async function LegalNoticePage({ params }: PageProps<"/[locale]/l
         {
           label: operator.email,
           value: company.email && (
-            <a href={`mailto:${company.email}`} className="underline underline-offset-4 hover:text-gold-ink">
+            <a href={`mailto:${company.email}`} className="text-fx-brand underline decoration-fx-brand/35 underline-offset-4 hover:decoration-fx-brand">
               {company.email}
             </a>
           ),
@@ -29,7 +30,5 @@ export default async function LegalNoticePage({ params }: PageProps<"/[locale]/l
     />
   );
 
-  return (
-    <LegalDocument locale={locale} route="legal" doc={content.legal} content={content} slots={{ operator: register }} />
-  );
+  return <FxLegalDocument locale={locale} route="legal" doc={content.legal} content={content} slots={{ operator: register }} />;
 }

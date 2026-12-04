@@ -1,153 +1,106 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
-import { ScrollText } from "@/components/motion/scroll-text";
-import { CtaBand } from "@/components/page/cta-band";
-import { PageHero } from "@/components/page/page-hero";
-import { ApproachColumns } from "@/components/sections/leadership/approach-columns";
-import { LeaderProfiles } from "@/components/sections/leadership/leader-profiles";
-import { CardArrow } from "@/components/ui/card-arrow";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { FxActions, FxButton, FxCtaBand, FxMedia, FxPageHero } from "@/components/freight/kit";
+import { AboutLeadership } from "@/components/freight/pages/about/about-leadership";
+import { AboutName } from "@/components/freight/pages/about/about-name";
+import { AboutPrinciples } from "@/components/freight/pages/about/about-principles";
+import { AboutStory } from "@/components/freight/pages/about/about-story";
+import { AboutStructure, type StructureLine } from "@/components/freight/pages/about/about-structure";
 import { divisions, leaders } from "@/content/facts";
+import { aboutFreight } from "@/content/freight/about";
 import { loadPage, metadataFor } from "@/lib/page";
-import { contactHref, href } from "@/lib/routes";
+import { contactHref, href, tradeHref, tradeIds } from "@/lib/routes";
 
 export const generateMetadata = metadataFor("about");
 
+/**
+ * About: the group's story in the Freight world. Brand band hero (the coast
+ * still re-tinted to the theme's water) → the name taken apart (paper) → the
+ * story, ending on the road with the group's truck (soft) → the principles
+ * ledger (brand) → the group structure drawn as roads, with the trade lines
+ * and Coalliancex Green (paper) → leadership and governance (ink, #leadership;
+ * profiles only once confirmed in facts.ts) → the closing call (brand).
+ */
 export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
   const { locale, content } = await loadPage(params);
-  const { about, leadership, nav, common } = content;
+  const { about, leadership, nav, common, tradeHub, trades } = content;
+  const copy = aboutFreight[locale];
+
+  const cargo = (file: string) => ({ src: `/media/freight/${file}`, width: 1440, height: 1080 });
+  const lineImages: Record<(typeof tradeIds)[number], StructureLine["image"]> = {
+    food: cargo("cargo-food.jpg"),
+    medical: cargo("cargo-medical.jpg"),
+    electronics: cargo("cargo-electronics.jpg"),
+    // The group's own product: the mail armour set (a cut-out, no multiply).
+    larp: { src: "/media/larp/chainmail-set.webp", width: 1280, height: 1120, cutout: true },
+  };
+  const lines: StructureLine[] = [
+    ...tradeIds.map((id) => ({ id, name: trades[id].name, href: tradeHref(locale, id), image: lineImages[id] })),
+    { id: "green", name: tradeHub.green.eyebrow, href: href(locale, "sustainability"), image: cargo("cargo-green.jpg"), green: true },
+  ];
 
   return (
     <>
-      <PageHero
-        hero={about.hero}
-        image="/media/stills/still-portland"
-        breadcrumb={{ home: common.breadcrumbHome, homeHref: href(locale, "home"), current: nav.labels.about }}
+      <FxPageHero
+        breadcrumb={{
+          label: common.breadcrumb,
+          items: [{ label: common.breadcrumbHome, href: href(locale, "home") }, { label: nav.labels.about }],
+        }}
+        title={about.hero.title}
+        accent={about.hero.accent}
+        intro={about.hero.intro}
+        actions={
+          <FxActions>
+            <FxButton href={contactHref(locale)} variant="accent" arrow="right">
+              {nav.cta}
+            </FxButton>
+            <FxButton href="#structure" variant="line">
+              {about.structure.eyebrow}
+            </FxButton>
+          </FxActions>
+        }
+        media={
+          <FxMedia ratio="4 / 3" className="bg-fx-sea lg:!aspect-[4/5]">
+            <Image
+              src="/media/stills/still-coast.webp"
+              alt=""
+              fill
+              preload
+              sizes="(min-width: 1024px) 38vw, 100vw"
+              className="object-cover object-[38%_50%]"
+            />
+            {/* The photograph's water and sky take the hue of the theme's sea (light, detail and the photograph's own saturation kept). */}
+            <div aria-hidden className="absolute inset-0 bg-fx-sea mix-blend-hue" />
+          </FxMedia>
+        }
       />
 
-      {/* Name + story: the statement, then the heading and a picture beside the story */}
-      <section className="surface-ivory section-y">
-        <div className="container-x">
-          <ScrollText text={about.statement} className="t-display-sm max-w-[60rem] text-ink" />
+      <AboutName copy={copy} statement={about.statement} />
 
-          <div className="mt-20 grid gap-12 md:mt-28 lg:grid-cols-12 lg:gap-x-6">
-            <div className="lg:col-span-6">
-              <SectionHeading title={about.story.title} tone="dark" />
-              <Reveal delay={0.15} className="relative mt-10 aspect-[4/3] max-w-xl overflow-hidden rounded-xl bg-ivory-200">
-                <Image
-                  src="/media/stills/still-air.webp"
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 48rem, 133vw"
-                  className="object-cover"
-                />
-              </Reveal>
-            </div>
-            <RevealGroup className="space-y-8 lg:col-span-6 lg:col-start-7">
-              {about.story.paragraphs.map((p) => (
-                <RevealItem key={p.slice(0, 24)}>
-                  <p className="t-lead max-w-[38rem] text-ink/85">{p}</p>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          </div>
-        </div>
-      </section>
+      <AboutStory title={about.story.title} accent={about.story.accent} paragraphs={about.story.paragraphs} />
 
-      {/* Principles */}
-      <section className="surface-ink section-y">
-        <div className="container-x">
-          <SectionHeading title={about.principles.title} />
-          <RevealGroup as="ul" stagger={0.06} className="mt-14 grid gap-2 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
-            {about.principles.items.map((item) => (
-              <RevealItem as="li" key={item.title} y={10} className="rounded-xl bg-ink-850 p-7 md:p-8">
-                <h3 className="t-display-sm text-ivory">{item.title}</h3>
-                <p className="t-body mt-4 text-ivory/85">{item.text}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-      </section>
+      <AboutPrinciples title={about.principles.title} accent={about.principles.accent} items={about.principles.items} />
 
-      {/* Group structure: the group in ink, its four business areas directly beneath */}
-      <section className="surface-ivory section-y">
-        <div className="container-x">
-          <SectionHeading title={about.structure.title} intro={about.structure.intro} tone="dark" />
+      <AboutStructure
+        title={about.structure.title}
+        accent={about.structure.accent}
+        intro={about.structure.intro}
+        group={{ label: about.structure.groupLabel, text: about.structure.groupText }}
+        divisions={divisions.map((d) => ({
+          id: d.id,
+          title: content.divisions[d.id].short,
+          summary: content.divisions[d.id].summary,
+          scope: content.divisions[d.id].scope,
+          href: href(locale, "trade", d.id),
+        }))}
+        readMore={common.readMore}
+        lines={{ heading: tradeHub.lines.eyebrow, note: tradeHub.lines.note, items: lines }}
+      />
 
-          <Reveal className="mt-14 flex flex-wrap items-baseline gap-x-6 gap-y-2 rounded-xl bg-ink px-7 py-7 text-ivory md:mt-20 md:px-8 md:py-8">
-            <h3 className="t-display-sm text-ivory">{about.structure.groupLabel}</h3>
-            <p className="t-body text-ivory/85">{about.structure.groupText}</p>
-          </Reveal>
-          <RevealGroup as="ul" stagger={0.06} className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            {divisions.map((d) => (
-              <RevealItem as="li" key={d.id} y={10}>
-                <Link
-                  href={href(locale, "trade", d.id)}
-                  className="group/card flex h-full flex-col overflow-hidden rounded-xl bg-ivory-200 transition-colors duration-300 hover:bg-ivory-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-ivory-300">
-                    <Image
-                      src={`${d.image}.webp`}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 31vw, (min-width: 640px) 64vw, 133vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover/card:scale-[1.03] motion-reduce:transform-none"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6 md:p-7">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="t-display-sm text-ink">{content.divisions[d.id].short}</h3>
-                      <CardArrow />
-                    </div>
-                    <p className="t-body mt-3 text-ink/85">{content.divisions[d.id].summary}</p>
-                  </div>
-                </Link>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-      </section>
+      <AboutLeadership approach={leadership.approach} profiles={leadership.profiles} leaders={leaders} governance={about.governance} />
 
-      {/* Governance */}
-      <section className="surface-ink-deep section-y">
-        <div className="container-x">
-          <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-x-6">
-            <SectionHeading title={about.governance.title} />
-            <Reveal delay={0.1} y={12}>
-              <p className="t-lead max-w-[38rem] text-ivory/85">{about.governance.intro}</p>
-            </Reveal>
-          </div>
-          <RevealGroup as="ul" className="mt-14 grid gap-x-6 gap-y-12 md:mt-20 md:grid-cols-2">
-            {about.governance.items.map((item) => (
-              <RevealItem as="li" key={item.title}>
-                <h3 className="t-display-sm text-ivory">{item.title}</h3>
-                <p className="t-body mt-3 max-w-[34rem] text-ivory/85">{item.text}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-      </section>
-
-      {/* Leadership — approach, and profiles once confirmed */}
-      <section id="leadership" className="surface-ivory section-y scroll-mt-20">
-        <div className="container-x">
-          <SectionHeading
-            title={leadership.approach.title}
-            intro={leadership.approach.intro}
-            tone="dark"
-          />
-          <ApproachColumns items={leadership.approach.items} className="mt-14 md:mt-20" />
-        </div>
-      </section>
-      {leaders.length > 0 && (
-        <section className="surface-ink section-y">
-          <LeaderProfiles content={content} />
-        </section>
-      )}
-
-      <CtaBand
+      <FxCtaBand
         title={about.cta.title}
+        accent={about.cta.accent}
         primary={{ label: about.cta.primary, href: href(locale, "trade") }}
         secondary={{ label: about.cta.secondary, href: contactHref(locale) }}
       />

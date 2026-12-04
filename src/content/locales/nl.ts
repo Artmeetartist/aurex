@@ -100,6 +100,7 @@ const nl: SiteContent = {
   common: {
     readMore: "Lees meer",
     breadcrumbHome: "Home",
+    breadcrumb: "Kruimelpad",
     status: { core: "Kernactiviteit", strategic: "Strategische focus" },
     marketsFootnote: "Focusmarkten geven de strategische oriëntatie aan. Zij duiden niet op kantoren of dochterondernemingen.",
     comingSoon: "Wordt nog gepubliceerd",
@@ -184,6 +185,7 @@ const nl: SiteContent = {
         "Gespecialiseerde handelsdomeinen, elk weloverwogen benaderd, met gekwalificeerde partners en op eigen merites.",
       link: "Ontdek de handelsdomeinen",
       greenLabel: "Duurzame producten en technologieën",
+      word: "Handelsdomeinen",
     },
     green: {
       eyebrow: "Coalliancex Green",

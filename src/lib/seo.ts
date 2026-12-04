@@ -29,6 +29,16 @@ export function languageAlternates(route: RouteKey) {
   return languages;
 }
 
+/**
+ * The per-locale share image (src/app/[locale]/opengraph-image.tsx). Inner
+ * pages set their own `openGraph`, and metadata merging is shallow, so the
+ * file-based image of the [locale] segment is not inherited: every page
+ * names it explicitly.
+ */
+function shareImage(locale: Locale, content: SiteContent) {
+  return { url: `${siteUrl}/${locale}/opengraph-image`, width: 1200, height: 630, alt: content.meta.siteName };
+}
+
 export function pageMetadata(locale: Locale, route: RouteKey, content: SiteContent): Metadata {
   const page = content.meta.pages[route];
   const url = localizedUrl(locale, route);
@@ -46,11 +56,13 @@ export function pageMetadata(locale: Locale, route: RouteKey, content: SiteConte
       description: page.description,
       locale: localeMeta[locale].ogLocale,
       alternateLocale: locales.filter((l) => l !== locale).map((l) => localeMeta[l].ogLocale),
+      images: [shareImage(locale, content)],
     },
     twitter: {
       card: "summary_large_image",
       title: route === "home" ? title : `${page.title} — ${content.meta.siteName}`,
       description: page.description,
+      images: [shareImage(locale, content)],
     },
   };
 }
@@ -79,7 +91,13 @@ export function tradeMetadata(locale: Locale, id: TradeSlugId, content: SiteCont
       description: trade.intro,
       locale: localeMeta[locale].ogLocale,
       alternateLocale: locales.filter((l) => l !== locale).map((l) => localeMeta[l].ogLocale),
+      images: [shareImage(locale, content)],
     },
-    twitter: { card: "summary_large_image", title: `${title} — ${content.meta.siteName}`, description: trade.intro },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} — ${content.meta.siteName}`,
+      description: trade.intro,
+      images: [shareImage(locale, content)],
+    },
   };
 }

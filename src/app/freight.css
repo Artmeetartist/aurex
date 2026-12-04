@@ -1,0 +1,643 @@
+/* ──────────────────────────────────────────────────────────────
+   Freight: the site's design system. Scoped to html.fx (set by the
+   [locale] layout). Industrial scroll scenes (after a Details.so
+   reference): white paper, brand bands, one bright accent for the
+   primary action, icons and accent words.
+
+   FOUR FULL THEMES. Every colour on the site comes from the --fx-*
+   tokens below; a theme re-points all of them at once, so bands,
+   surfaces, buttons, links, borders, the map, the illustrations,
+   the form and the footer all change together. Never hard-code a
+   colour in a component: use a token, a Tailwind fx-* utility
+   (bg-fx-brand, text-fx-mute, border-fx-line, bg-fx-ink/40), or
+   color-mix(in oklab, var(--fx-x) N%, transparent). Pure white
+   (#fff / white) that must stay white in every theme is allowed.
+
+   Reference: docs/design/freight-system.md
+   ────────────────────────────────────────────────────────────── */
+
+/* ── Theme: Original (default). Teal-black bands and lime, the brand's own colours. ── */
+html.fx {
+  --fx-paper: #ffffff;
+  --fx-soft: #edf3f1;
+  --fx-ink: #051616;
+  --fx-ink-2: #020c0c;
+  --fx-brand: #0f2a2a;
+  --fx-brand-hover: #163535;
+  --fx-grey: #d2dbd8;
+  --fx-mute: #4f5e5a;
+  --fx-mute-dark: #a9c9c6;
+  --fx-sea: #004d4d;
+  --fx-accent: #8dc63f;
+  --fx-accent-hover: #99cc00;
+  --fx-accent-ink: #4a7a12;
+  --fx-road: #1d2b2a;
+  /* Container livery in drawn illustrations (must stand out on --fx-road). */
+  --fx-livery: #006666;
+}
+
+/* ── Theme: Teal. Brand teal bands and bright lime. ── */
+html.fx[data-palette="teal"] {
+  --fx-soft: #e6f4f2;
+  --fx-ink: #003a3a;
+  --fx-ink-2: #002b2b;
+  --fx-brand: #006666;
+  --fx-brand-hover: #007373;
+  --fx-grey: #c6e3df;
+  --fx-mute: #46605c;
+  /* #b2dad6 measured 4.49:1 on the teal band; nudged to 4.59:1 for AA. */
+  --fx-mute-dark: #b5dcd8;
+  --fx-sea: #004c4c;
+  --fx-accent: #a3d45a;
+  --fx-accent-hover: #b5e06f;
+  --fx-accent-ink: #4a7a12;
+  --fx-road: #17403f;
+  --fx-livery: #008080;
+}
+
+/* ── Theme: Cobalt. Cobalt bands and orange (the approved Freight look). ── */
+html.fx[data-palette="cobalt"] {
+  --fx-soft: #eef3ff;
+  --fx-ink: #0b1d51;
+  --fx-ink-2: #071440;
+  --fx-brand: #0b3cc1;
+  --fx-brand-hover: #1449dc;
+  --fx-grey: #d3defa;
+  --fx-mute: #4a5a7a;
+  --fx-mute-dark: #c3d0f0;
+  --fx-sea: #062a7a;
+  --fx-accent: #ff7a1a;
+  --fx-accent-hover: #ff8c38;
+  /* 3.8:1 on white: large accent words only (see the doc). */
+  --fx-accent-ink: #e0560b;
+  --fx-road: #283245;
+  --fx-livery: #0b3cc1;
+}
+
+/* ── Theme: Navy. Deep navy bands and amber. ── */
+html.fx[data-palette="navy"] {
+  --fx-soft: #eef2f8;
+  --fx-ink: #0b1529;
+  --fx-ink-2: #060c1a;
+  --fx-brand: #172744;
+  --fx-brand-hover: #203254;
+  --fx-grey: #d3dbe8;
+  --fx-mute: #4d586b;
+  --fx-mute-dark: #b5c1d6;
+  --fx-sea: #0f1f3d;
+  --fx-accent: #f5b323;
+  --fx-accent-hover: #ffc547;
+  --fx-accent-ink: #a86b00;
+  --fx-road: #1e2a3d;
+  --fx-livery: #2f5596;
+}
+
+/* ── Coalliancex Green: a sub-brand scope. Forest surfaces and the lime accent
+   whatever the theme. Put .fx-green on a section (or any wrapper). ── */
+html.fx .fx-green {
+  --fx-soft: var(--color-cream);
+  --fx-ink: var(--color-forest-950);
+  --fx-ink-2: var(--color-forest-950);
+  --fx-brand: var(--color-forest-800);
+  --fx-brand-hover: var(--color-forest-700);
+  --fx-grey: #d5ddd6;
+  --fx-mute: #4d5a52;
+  --fx-mute-dark: #b9cbbf;
+  --fx-sea: var(--color-forest-900);
+  --fx-accent: #8dc63f;
+  --fx-accent-hover: #99cc00;
+  --fx-accent-ink: #4a7a12;
+  --fx-road: var(--color-graphite-900);
+  --fx-livery: var(--color-forest-600);
+}
+
+/* ── Derived tokens. Declared again on every scope that changes the base
+   tokens (.fx-green), because a custom property built from var() is resolved
+   where it is declared and then inherited as a finished colour. ── */
+html.fx,
+html.fx[data-palette],
+html.fx .fx-green {
+  --fx-line: color-mix(in oklab, var(--fx-ink) 12%, transparent);
+  --fx-line-dark: color-mix(in oklab, #fff 18%, transparent);
+  /* Deepest water and night sky: legibility scrims over sea and sky plates. */
+  --fx-deep: color-mix(in oklab, var(--fx-sea) 45%, var(--fx-ink-2));
+
+  /* The live design's tokens, re-pointed so reused live components (inquiry
+     form, legal documents, globe, trade components, old inner pages) follow
+     the theme: ink = dark surfaces and text on light, ivory = light surfaces
+     and text on dark, gold = the accent, gold-ink = accent text on light. */
+  --color-ink-950: var(--fx-ink-2);
+  --color-ink: var(--fx-ink);
+  --color-ink-850: color-mix(in oklab, var(--fx-ink), var(--fx-brand) 14%);
+  --color-ink-800: color-mix(in oklab, var(--fx-ink), var(--fx-brand) 26%);
+  --color-ink-700: color-mix(in oklab, var(--fx-ink), var(--fx-brand) 40%);
+  --color-ink-600: color-mix(in oklab, var(--fx-ink), var(--fx-brand) 56%);
+  --color-ivory: var(--fx-paper);
+  --color-ivory-200: var(--fx-soft);
+  --color-ivory-300: color-mix(in oklab, var(--fx-soft), var(--fx-grey) 55%);
+  --color-gold: var(--fx-accent);
+  --color-gold-bright: var(--fx-accent-hover);
+  --color-gold-soft: color-mix(in oklab, var(--fx-accent) 45%, #fff);
+  --color-gold-ink: var(--fx-brand);
+  --color-stone: var(--fx-mute);
+  --color-mist: var(--fx-mute-dark);
+  --color-mist-dim: color-mix(in oklab, var(--fx-mute-dark) 82%, var(--fx-brand));
+}
+
+/* ── Tone-aware "on" colours: the text, muted text, accent word, rule and link
+   colour for whatever surface an element sits on. Light by default; the dark
+   tones flip them. Components that may sit on any tone use these
+   (text-fx-on, text-fx-on-mute, text-fx-on-accent, border-fx-on-line). A
+   .fx-green section takes its tone class on the same element, so these
+   resolve with the green tokens. ── */
+html.fx,
+html.fx[data-palette] {
+  --fx-on: var(--fx-ink);
+  --fx-on-mute: var(--fx-mute);
+  --fx-on-accent: var(--fx-accent-ink);
+  --fx-on-line: var(--fx-line);
+  --fx-on-link: var(--fx-brand);
+}
+
+/* ── Tones. One class per surface (in the components layer, so a utility can
+   still adjust one); dark tones also flip the "on" colours below. ── */
+@layer components {
+  html.fx .fx-tone-paper {
+    background-color: var(--fx-paper);
+    color: var(--fx-ink);
+  }
+  html.fx .fx-tone-soft {
+    background-color: var(--fx-soft);
+    color: var(--fx-ink);
+  }
+  html.fx .fx-tone-brand {
+    background-color: var(--fx-brand);
+    color: #fff;
+  }
+  html.fx .fx-tone-ink {
+    background-color: var(--fx-ink-2);
+    color: #fff;
+  }
+  html.fx .fx-tone-sea {
+    background-color: var(--fx-sea);
+    color: #fff;
+  }
+}
+html.fx .fx-dark,
+html.fx .fx-tone-brand,
+html.fx .fx-tone-ink,
+html.fx .fx-tone-sea {
+  --fx-on: #fff;
+  --fx-on-mute: var(--fx-mute-dark);
+  --fx-on-accent: var(--fx-accent);
+  --fx-on-line: var(--fx-line-dark);
+  --fx-on-link: #fff;
+}
+/* Back to light inside a dark tone (e.g. a white card on a band). */
+html.fx .fx-light,
+html.fx .fx-tone-paper,
+html.fx .fx-tone-soft {
+  --fx-on: var(--fx-ink);
+  --fx-on-mute: var(--fx-mute);
+  --fx-on-accent: var(--fx-accent-ink);
+  --fx-on-line: var(--fx-line);
+  --fx-on-link: var(--fx-brand);
+}
+
+html.fx {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  background-color: var(--fx-paper);
+  color-scheme: light;
+  scrollbar-color: var(--fx-brand) var(--fx-paper);
+}
+
+html.fx body {
+  background-color: var(--fx-paper);
+  color: var(--fx-ink);
+}
+
+html.fx ::selection {
+  background: var(--fx-brand);
+  color: #fff;
+}
+
+/* ── Focus ring. In the base layer, so a component's or a utility's own focus
+   colour (focus-visible:outline-fx-accent, focus-visible:outline-white) wins.
+   The default colour follows the surface the ring is drawn on: every surface
+   sets --fx-focus on its direct children and it inherits down from there, so
+   the nearest surface decides (a white card on a band gets ink, a link on the
+   band around it gets the accent). The surface element itself keeps its
+   parent's colour, because its own ring sits outside it, on the parent. Dark
+   surfaces include the live design's (surface-ink, bg-ink-*, bg-forest-*)
+   because old inner pages still use them. Exact class tokens (~=) only, so a
+   hover: variant or a translucent fill (bg-ink/40) never counts as a surface. ── */
+@layer base {
+  html.fx {
+    --fx-focus: var(--fx-ink);
+  }
+  html.fx
+    :is(
+      .fx-dark,
+      .fx-tone-brand,
+      .fx-tone-ink,
+      .fx-tone-sea,
+      .surface-ink,
+      .surface-ink-deep,
+      [class~="bg-fx-brand"],
+      [class~="bg-fx-ink"],
+      [class~="bg-fx-ink-2"],
+      [class~="bg-fx-sea"],
+      [class~="bg-fx-deep"],
+      [class~="bg-fx-road"],
+      [class~="bg-ink"],
+      [class~="bg-ink-950"],
+      [class~="bg-ink-850"],
+      [class~="bg-ink-800"],
+      [class~="bg-ink-700"],
+      [class~="bg-ink-600"],
+      [class~="bg-forest-950"],
+      [class~="bg-forest-900"],
+      [class~="bg-forest-800"],
+      [class~="bg-forest-700"]
+    )
+    > * {
+    --fx-focus: var(--fx-accent);
+  }
+  html.fx
+    :is(
+      .fx-light,
+      .fx-tone-paper,
+      .fx-tone-soft,
+      .surface-ivory,
+      [class~="bg-fx-paper"],
+      [class~="bg-fx-soft"],
+      [class~="bg-fx-grey"],
+      [class~="bg-fx-accent"],
+      [class~="bg-ivory"],
+      [class~="bg-ivory-200"],
+      [class~="bg-cream"]
+    )
+    > * {
+    --fx-focus: var(--fx-ink);
+  }
+  html.fx :focus-visible {
+    outline: 2px solid var(--fx-focus);
+    outline-offset: 3px;
+  }
+}
+
+/* Component classes sit in the components layer so Tailwind utilities can override them. */
+@layer components {
+  /* Wide, heavy uppercase display (Archivo at width 125). */
+  .fx-wide {
+    font-family: var(--font-wide), var(--font-sans);
+    font-stretch: 125%;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.012em;
+    line-height: 0.94;
+  }
+
+  /* Small functional labels (columns, list roles, the section label). */
+  .fx-label {
+    font-family: var(--font-wide), var(--font-sans);
+    font-stretch: 112%;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+  }
+
+  /* Section title in the reference's register: bold, normal width, sentence case. */
+  .fx-title {
+    font-family: var(--font-wide), var(--font-sans);
+    font-stretch: 100%;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+  }
+
+  .fx-container {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 3.5rem);
+  }
+
+  /* Section rhythm: 72px on a phone, 120px on desktop. */
+  .fx-section {
+    padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  }
+  .fx-section-tight {
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  /* Studio photographs on pure white sit straight on the paper: multiply drops the white. */
+  .fx-multiply {
+    mix-blend-mode: multiply;
+  }
+
+  /* Buttons: one shape for every action (small radius, as in the reference). Cards use 14px. */
+  .fx-pill {
+    display: inline-flex;
+    min-height: 2.875rem;
+    align-items: center;
+    gap: 0.625rem;
+    border-radius: 0.375rem;
+    padding-inline: 1.25rem;
+    font-family: var(--font-wide), var(--font-sans);
+    font-stretch: 105%;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease,
+      transform 160ms ease-out;
+  }
+  .fx-pill:active {
+    transform: scale(0.97);
+  }
+  /* Brand fill, white text (the historical name is "ink"; fx-pill-brand is the same button). */
+  .fx-pill-ink,
+  .fx-pill-brand {
+    background: var(--fx-brand);
+    color: #fff;
+  }
+  .fx-pill-ink:hover,
+  .fx-pill-brand:hover {
+    background: var(--fx-brand-hover);
+  }
+  .fx-pill-accent {
+    background: var(--fx-accent);
+    color: var(--fx-ink);
+  }
+  .fx-pill-accent:hover {
+    background: var(--fx-accent-hover);
+  }
+  .fx-pill-line {
+    border: 1px solid currentColor;
+    color: inherit;
+  }
+  .fx-pill-line:hover {
+    background: color-mix(in oklab, var(--fx-brand) 8%, transparent);
+  }
+  .fx-dark .fx-pill-line:hover,
+  .fx-tone-brand .fx-pill-line:hover,
+  .fx-tone-ink .fx-pill-line:hover,
+  .fx-tone-sea .fx-pill-line:hover {
+    background: color-mix(in oklab, #fff 12%, transparent);
+  }
+  /* Arrow tab inside the primary button, as in the reference ("Get a free quote ->"). */
+  .fx-pill .fx-tab {
+    display: inline-flex;
+    height: 1.75rem;
+    width: 1.75rem;
+    align-items: center;
+    justify-content: center;
+    margin-right: -0.75rem;
+    border-radius: 0.25rem;
+    background: var(--fx-paper);
+    color: var(--fx-ink);
+    transition: transform 200ms ease-out;
+  }
+  .fx-pill:hover .fx-tab {
+    transform: translateX(2px);
+  }
+
+  /* Cards: 14px radius, a quiet tone step, a lift on hover when they are links. */
+  .fx-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    background: var(--fx-soft);
+    color: var(--fx-ink);
+    transition:
+      background-color 240ms ease,
+      transform 320ms var(--ease-out),
+      box-shadow 320ms var(--ease-out);
+  }
+  .fx-tone-soft .fx-card {
+    background: var(--fx-paper);
+  }
+  .fx-dark .fx-card,
+  .fx-tone-brand .fx-card,
+  .fx-tone-ink .fx-card,
+  .fx-tone-sea .fx-card {
+    background: color-mix(in oklab, #fff 7%, transparent);
+    color: #fff;
+  }
+  .fx-card-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 40px -28px color-mix(in oklab, var(--fx-ink) 55%, transparent);
+  }
+  .fx-dark .fx-card-link:hover,
+  .fx-tone-brand .fx-card-link:hover,
+  .fx-tone-ink .fx-card-link:hover,
+  .fx-tone-sea .fx-card-link:hover {
+    background: color-mix(in oklab, #fff 11%, transparent);
+    box-shadow: none;
+  }
+
+  /* Road lane markings for the corridor map (white paint in every theme). */
+  .fx-lane {
+    background-image: linear-gradient(to bottom, color-mix(in oklab, #fff 55%, transparent) 0 50%, transparent 50% 100%);
+    background-size: 2px 2.6rem;
+    background-repeat: repeat-y;
+  }
+  .fx-lane-x {
+    background-image: linear-gradient(to right, color-mix(in oklab, #fff 55%, transparent) 0 50%, transparent 50% 100%);
+    background-size: 2.6rem 2px;
+    background-repeat: repeat-x;
+  }
+
+  /* A themed image (see FxThemeImage): the picture is a CSS variable set per theme. */
+  .fx-theme-image {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+  }
+
+  /* Night hero: a floodlight's cone and its lamp, white light tinted by the brand. */
+  .fx-floodlight {
+    --fx-lit: color-mix(in oklab, #fff 82%, var(--fx-brand-hover));
+    background: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--fx-lit) 24%, transparent),
+      color-mix(in oklab, var(--fx-lit) 5%, transparent) 70%,
+      transparent
+    );
+  }
+  .fx-lamp {
+    --fx-lit: color-mix(in oklab, #fff 82%, var(--fx-brand-hover));
+    background: color-mix(in oklab, #fff 92%, var(--fx-brand-hover));
+    box-shadow: 0 0 40px 12px color-mix(in oklab, var(--fx-lit) 55%, transparent);
+  }
+
+  /* Legibility scrims: the copy side of a picture darkens toward the theme's ink. */
+  .fx-scrim-film {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--fx-ink-2) 82%, transparent),
+      color-mix(in oklab, var(--fx-ink-2) 62%, transparent) 42%,
+      transparent 66%
+    );
+  }
+  .fx-scrim-sky {
+    background: linear-gradient(
+      to top,
+      color-mix(in oklab, var(--fx-deep) 88%, transparent),
+      color-mix(in oklab, var(--fx-deep) 55%, transparent) 32%,
+      transparent 62%
+    );
+  }
+  .fx-scrim-sea-edges {
+    background: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--fx-deep) 78%, transparent),
+      color-mix(in oklab, var(--fx-deep) 20%, transparent) 30%,
+      transparent 42%,
+      transparent 58%,
+      color-mix(in oklab, var(--fx-deep) 20%, transparent) 70%,
+      color-mix(in oklab, var(--fx-deep) 78%, transparent)
+    );
+  }
+  .fx-scrim-sea-ends {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--fx-deep) 90%, transparent),
+      transparent 30%,
+      transparent 74%,
+      color-mix(in oklab, var(--fx-deep) 85%, transparent)
+    );
+  }
+  @media (min-width: 1024px) {
+    .fx-scrim-film {
+      background: linear-gradient(
+        to right,
+        color-mix(in oklab, var(--fx-ink-2) 90%, transparent),
+        color-mix(in oklab, var(--fx-ink-2) 66%, transparent) 34%,
+        transparent 60%
+      );
+    }
+    .fx-scrim-sky {
+      background: linear-gradient(
+        to right,
+        color-mix(in oklab, var(--fx-deep) 86%, transparent),
+        color-mix(in oklab, var(--fx-deep) 55%, transparent) 34%,
+        transparent 58%
+      );
+    }
+  }
+
+  /* Air: a contrail (white vapour in every theme). */
+  .fx-contrail {
+    background: linear-gradient(
+      to bottom,
+      transparent 0,
+      color-mix(in oklab, #fff 90%, transparent) 1.5%,
+      color-mix(in oklab, #fff 55%, transparent) 22%,
+      color-mix(in oklab, #fff 22%, transparent) 60%,
+      transparent 100%
+    );
+  }
+
+  /* Re-tints a blue photograph (sea, sky) to the theme's water: keeps the
+     picture's light and shade, takes the hue of --fx-sea. White stays white. */
+  .fx-water-tint {
+    background: var(--fx-sea);
+    mix-blend-mode: color;
+  }
+}
+
+/* The cargo label over the truck hovers: a slow float, as if lifted by the truck's draught. */
+.fx-hover {
+  animation: fx-hover 2.6s ease-in-out infinite alternate;
+}
+@keyframes fx-hover {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -7px;
+  }
+}
+
+/* Mobile menu: the sheet settles in and its links follow one by one. */
+.fx-menu[open] {
+  animation: fx-menu-in 320ms var(--ease-out);
+}
+.fx-menu[open] .fx-menu-item {
+  animation: fx-item-in 460ms var(--ease-out) both;
+  animation-delay: calc(80ms + var(--i, 0) * 40ms);
+}
+@keyframes fx-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+@keyframes fx-item-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+/* Desktop dropdowns (Trade, language). */
+.fx-pop {
+  animation: fx-pop-in 220ms var(--ease-out);
+}
+@keyframes fx-pop-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-pill,
+  .fx-card {
+    transition: none;
+  }
+  .fx-card-link:hover {
+    transform: none;
+  }
+  .fx-menu[open],
+  .fx-menu[open] .fx-menu-item,
+  .fx-pop,
+  .fx-hover {
+    animation: none;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   The live inquiry form in Freight type. Its colours already follow
+   the theme through the re-pointed live tokens above; this only sets
+   Freight's button and heading type. Kept outside the layers on
+   purpose: these must win over utilities.
+   ────────────────────────────────────────────────────────────── */
+.fx-form button[type="submit"] {
+  border-radius: 0.375rem;
+  font-family: var(--font-wide), var(--font-sans);
+  font-stretch: 105%;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.fx-form button[type="submit"]:hover {
+  background-color: var(--fx-accent-hover);
+}
+.fx-form .t-display-sm {
+  font-family: var(--font-wide), var(--font-sans);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
