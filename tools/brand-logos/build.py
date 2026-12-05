@@ -113,12 +113,14 @@ MARKS = {
 
 
 def container_mark():
-    """Option B: a C stacked from five containers, the accent one lifted. The canvas draws the
-    corrugations as faint lines; here they are fine slots cut through, so they read on any surface."""
+    """Option B: a C stacked from five containers, the accent one lifted. The containers are
+    solid, as on the canvas's app icon and 32 px and 16 px sizes: the site draws its logo at those
+    sizes (header 30 px, footer 36 px, theme menu 22 px), where the canvas's faint corrugation
+    lines would only read as stripes. The large lockup with its ribs is the canvas image on the
+    design review page."""
     def box(x, y, accent=False):
-        slots = " ".join(f"M{r(x + dx - 0.3)} {r(y + 2.6)}h0.6v7.8h-0.6Z" for dx in (5.4, 10.75, 16.1))
-        d = f"M{r(x + 1.2)} {r(y)}h19.1a1.2 1.2 0 0 1 1.2 1.2v10.6a1.2 1.2 0 0 1 -1.2 1.2h-19.1a1.2 1.2 0 0 1 -1.2 -1.2v-10.6a1.2 1.2 0 0 1 1.2 -1.2Z {slots}"
-        return f'<path fillRule="evenodd"{" fill={ACCENT}" if accent else ""} d="{d}" />'
+        d = f"M{r(x + 1.2)} {r(y)}h19.1a1.2 1.2 0 0 1 1.2 1.2v10.6a1.2 1.2 0 0 1 -1.2 1.2h-19.1a1.2 1.2 0 0 1 -1.2 -1.2v-10.6a1.2 1.2 0 0 1 1.2 -1.2Z"
+        return f'<path{" fill={ACCENT}" if accent else ""} d="{d}" />'
 
     return dict(
         box=(-2.5, -5, 53, 53),
