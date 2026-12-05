@@ -35,7 +35,7 @@ export function LegalDocument<Slot extends string = never>({
         hero={doc.hero}
         backdrop={
           <Image
-            src="/media/photos/still-sea.webp"
+            src="/media/photos/aerial-sea.webp"
             alt=""
             fill
             unoptimized

@@ -57,7 +57,7 @@ function MobileLanguages({ locale, onPick }: { locale: Locale; onPick: () => voi
           }}
           className={cn(
             "inline-flex h-11 items-center rounded-[4px] px-4 text-[0.875rem] font-medium",
-            l === locale ? "bg-gold text-ink" : "bg-ink-700 text-ivory/85",
+            l === locale ? "bg-ink text-ivory" : "bg-ivory-300 text-ink hover:bg-ivory-200",
           )}
         >
           {localeMeta[l].native}
@@ -97,7 +97,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
 
   const isActive = (route: RouteKey) => pathname === href(locale, route) || pathname.startsWith(`${href(locale, route)}/`);
 
-  // The corporate mega menu (src/components/nav/mega.tsx), in the first website's ink and lime.
+  // The corporate mega menu (src/components/nav/mega.tsx), light like the bar.
   const mega = useMega();
   const megaId = useId();
   const tiles = [
@@ -122,15 +122,15 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
         transition={{ duration: 0.6, ease: EASE }}
         className="fixed inset-x-0 top-0 z-50"
       >
+        {/* A light bar in every state; a hairline and a soft shadow once the page runs under it or a panel opens. */}
         <div
           className={cn(
-            "absolute inset-0 transition-[background-color] duration-500",
-            // Solid once scrolled or while a panel is open; at the top a soft ink veil keeps the links readable on any photo.
-            (scrolled || mega.open) && !open ? "bg-ink-950" : open ? "bg-transparent" : "bg-gradient-to-b from-ink-950/70 to-transparent",
+            "absolute inset-0 border-b bg-ivory transition-[border-color,box-shadow] duration-500",
+            (scrolled || mega.open) && !open ? "border-ink/10 shadow-[0_14px_36px_-26px_rgb(0_0_0/0.45)]" : "border-transparent",
           )}
         />
         <div className="container-x relative flex h-[var(--header-h)] items-center justify-between gap-6">
-          <Link href={href(locale, "home")} aria-label="Coalliancex" className="relative z-10 shrink-0 text-ivory">
+          <Link href={href(locale, "home")} aria-label="Coalliancex" className="relative z-10 shrink-0 text-ink [--logo-accent:var(--color-gold-ink)]">
             <Logo />
           </Link>
 
@@ -148,8 +148,8 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
                       onClick={() => mega.hide()}
                       className={cn(
                         "relative inline-flex h-11 items-center whitespace-nowrap px-2 text-[0.875rem] transition-colors duration-300 2xl:px-3",
-                        "before:absolute before:inset-x-2 before:bottom-2 before:h-px before:origin-left before:bg-current before:transition-transform before:duration-300 before:content-[''] 2xl:before:inset-x-3",
-                        active || shown ? "text-ivory before:scale-x-100" : "text-ivory/80 before:scale-x-0 hover:text-ivory hover:before:scale-x-100",
+                        "before:absolute before:inset-x-2 before:bottom-2 before:h-px before:origin-left before:bg-gold-ink before:transition-transform before:duration-300 before:content-[''] 2xl:before:inset-x-3",
+                        active || shown ? "text-ink before:scale-x-100" : "text-ink/75 before:scale-x-0 hover:text-ink hover:before:scale-x-100",
                         item.tiles && "pr-1 2xl:pr-1.5",
                       )}
                     >
@@ -164,7 +164,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
                         aria-controls={panelId}
                         aria-label={`${item.label}: ${nav.menu}`}
                         onClick={() => mega.toggle(item.route)}
-                        className="mr-1 inline-flex h-11 w-6 items-center justify-center text-ivory/80 transition-colors duration-300 hover:text-ivory focus-visible:outline-2 focus-visible:outline-gold"
+                        className="mr-1 inline-flex h-11 w-6 items-center justify-center text-ink/70 transition-colors duration-300 hover:text-ink focus-visible:outline-2 focus-visible:outline-gold-ink"
                       >
                         <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden className={cn("transition-transform duration-300", shown && "rotate-180")}>
                           <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -191,7 +191,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
             <Suspense>
               <LanguageSwitcher locale={locale} label={nav.language} className="hidden xl:block" />
             </Suspense>
-            <ButtonLink href={contactHref(locale)} className="hidden sm:inline-flex">
+            <ButtonLink href={contactHref(locale)} variant="ink" className="hidden sm:inline-flex">
               {nav.cta}
             </ButtonLink>
             <button
@@ -200,7 +200,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? nav.close : nav.menu}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] bg-ink-700 text-ivory xl:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] bg-ink text-ivory transition-colors hover:bg-ink-700 xl:hidden"
             >
               {open ? <Close /> : <Menu />}
             </button>
@@ -220,7 +220,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.8, ease: EASE }}
-            className="fixed inset-0 z-40 flex flex-col bg-ink-950 pt-[calc(var(--header-h)+2rem)] xl:hidden"
+            className="fixed inset-0 z-40 flex flex-col bg-ivory pt-[calc(var(--header-h)+2rem)] xl:hidden"
           >
             <nav aria-label={nav.primaryLabel} className="container-x flex-1 overflow-y-auto">
               <ul>
@@ -234,7 +234,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
                     <Link
                       href={route === "contact" ? contactHref(locale) : href(locale, route)}
                       onClick={() => setOpen(false)}
-                      className="flex items-center gap-4 py-2.5 font-serif text-[2rem] leading-tight tracking-[-0.015em] text-ivory [font-variation-settings:'opsz'_48]"
+                      className="flex items-center gap-4 py-2.5 font-serif text-[2rem] leading-tight tracking-[-0.015em] text-ink [font-variation-settings:'opsz'_48]"
                     >
                       <MenuThumb photo={NAV_PHOTOS[route]} className="size-11 rounded-[4px]" />
                       <span className="min-w-0 [overflow-wrap:anywhere]">{nav.labels[route]}</span>
@@ -246,7 +246,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
                             <Link
                               href={item.href}
                               onClick={() => setOpen(false)}
-                              className="flex min-h-11 items-center gap-3 text-[1rem] text-ivory/75 hover:text-ivory"
+                              className="flex min-h-11 items-center gap-3 text-[1rem] text-ink/70 hover:text-ink"
                             >
                               <MenuThumb photo={TRADE_PHOTOS[item.id]} className="size-8 rounded-[3px]" />
                               {item.name}
@@ -259,7 +259,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
                 ))}
               </ul>
               <div className="mt-8 pb-10">
-                <p className="mb-4 text-[1rem] text-mist">{nav.language}</p>
+                <p className="mb-4 text-[1rem] text-stone">{nav.language}</p>
                 <Suspense>
                   <MobileLanguages locale={locale} onPick={() => setOpen(false)} />
                 </Suspense>

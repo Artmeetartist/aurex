@@ -3,43 +3,49 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
+import { HERO_BACKGROUNDS, type Chapter, type ChapterWindow } from "@/components/hero-bg/backgrounds";
+import { HeroBackdrop } from "@/components/hero-bg/hero-backdrop";
 import type { SiteContent } from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
+import { DEFAULT_HERO_BG, type HeroBgId } from "@/lib/hero-bg";
 import { contactHref, href } from "@/lib/routes";
+import { useHeroBg } from "@/lib/use-hero-bg";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-type Mode = "sea" | "air" | "land" | "connected";
-const MODES: Mode[] = ["sea", "air", "land", "connected"];
+const MODES: Chapter[] = ["sea", "air", "land", "connected"];
 
-/** Chapter windows on the 9s seamless loop (seconds). */
-const WINDOWS: { mode: Mode; from: number; to: number }[] = [
-  { mode: "sea", from: 0, to: 1.7 },
-  { mode: "air", from: 1.7, to: 5.5 },
-  { mode: "land", from: 5.5, to: 7.3 },
-  { mode: "connected", from: 7.3, to: 8.5 },
-  { mode: "sea", from: 8.5, to: 9 },
-];
+type Timing = { windows: ChapterWindow[]; loop: number };
 
-function modeAt(t: number) {
-  return WINDOWS.find((w) => t >= w.from && t < w.to) ?? WINDOWS[0];
-}
+const windowAt = (windows: ChapterWindow[], t: number) => windows.find((w) => t >= w.from && t < w.to) ?? windows[0];
 
-/** Tracks the footage chapter; progress bars are written straight to the DOM to avoid re-renders. */
-function useVideoMode(video: React.RefObject<HTMLVideoElement | null>, bars: React.RefObject<(HTMLSpanElement | null)[]>) {
-  const [mode, setMode] = useState<Mode>("sea");
+/**
+ * Tracks the film's chapter on its loop (the active background's windows, see
+ * src/components/hero-bg/backgrounds.ts); progress bars are written straight to
+ * the DOM to avoid re-renders. "sea" wraps the loop point: it starts in the
+ * last window and carries on in the first.
+ */
+function useVideoMode(
+  video: React.RefObject<HTMLVideoElement | null>,
+  bars: React.RefObject<(HTMLSpanElement | null)[]>,
+  timing: React.RefObject<Timing | null>,
+) {
+  const [mode, setMode] = useState<Chapter>("sea");
   useEffect(() => {
     let raf = 0;
-    let current: Mode = "sea";
+    let current: Chapter = "sea";
     const tick = () => {
       const v = video.current;
-      if (v && v.duration) {
+      const tm = timing.current;
+      if (v && v.duration && tm) {
         const t = v.currentTime;
-        const w = modeAt(t);
-        // "sea" wraps the loop point: 8.5s → 9s → 0s → 1.7s
+        const w = windowAt(tm.windows, t);
+        const tail = tm.windows[tm.windows.length - 1].from;
         const progress =
-          w.mode === "sea" ? (t >= 8.5 ? t - 8.5 : t + 0.5) / 2.2 : (t - w.from) / (w.to - w.from);
+          w.mode === "sea"
+            ? (t >= tail ? t - tail : t + tm.loop - tail) / (tm.loop - tail + tm.windows[0].to)
+            : (t - w.from) / (w.to - w.from);
         MODES.forEach((m, i) => {
           const el = bars.current?.[i];
           if (el) el.style.transform = `scaleX(${m === w.mode ? Math.min(1, Math.max(0, progress)) : 0})`;
@@ -53,18 +59,31 @@ function useVideoMode(video: React.RefObject<HTMLVideoElement | null>, bars: Rea
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [video, bars]);
+  }, [video, bars, timing]);
   return mode;
 }
 
-export function Hero({ locale, content }: { locale: Locale; content: SiteContent }) {
+/**
+ * The Classic home hero: the headline over the visitor's chosen background
+ * (theme menu, Hero background: one of three films or four photos). Films show
+ * their Sea, Air, Land, Connected chapters, which can be jumped to; `bg` is the
+ * background the server rendered from the visitor's cookie.
+ */
+export function Hero({ locale, content, bg: serverBg = DEFAULT_HERO_BG }: { locale: Locale; content: SiteContent; bg?: HeroBgId }) {
   const { hero } = content.home;
   const section = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
+  const bgId = useHeroBg(serverBg);
+  const bg = HERO_BACKGROUNDS[bgId];
+  const film = bg.kind === "video" ? bg : null;
+  const timing = useRef<Timing | null>(film);
+  useEffect(() => {
+    timing.current = film;
+  }, [film]);
   const [playing, setPlaying] = useState(true);
   const bars = useRef<(HTMLSpanElement | null)[]>([]);
-  const mode = useVideoMode(video, bars);
+  const mode = useVideoMode(video, bars, timing);
 
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end start"] });
   const frameScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
@@ -80,11 +99,11 @@ export function Hero({ locale, content }: { locale: Locale; content: SiteContent
     if (!v) return;
     if (reduce) v.pause();
     else v.play().catch(() => {});
-  }, [reduce]);
+  }, [reduce, bgId]);
 
-  const seek = (m: Mode) => {
+  const seek = (m: Chapter) => {
     const v = video.current;
-    const w = WINDOWS.find((win) => win.mode === m);
+    const w = film?.windows.find((win) => win.mode === m);
     if (!v || !w) return;
     v.currentTime = w.from + 0.05;
     if (v.paused) v.play().catch(() => {});
@@ -109,24 +128,13 @@ export function Hero({ locale, content }: { locale: Locale; content: SiteContent
         style={reduce ? undefined : { scale: frameScale, y: frameY, rotateX: frameRotate, borderRadius: radius }}
         className="absolute inset-2 origin-top overflow-hidden rounded-xl bg-ink-850 will-change-transform md:inset-3"
       >
-        <video
-          ref={video}
-          className="absolute inset-0 h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster="/media/hero/poster.webp"
-          aria-hidden
-          tabIndex={-1}
+        <HeroBackdrop
+          id={bgId}
+          still={!!reduce}
+          videoRef={video}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
-        >
-          <source src="/media/hero/hero-854.mp4" type="video/mp4" media="(max-width: 767px)" />
-          <source src="/media/hero/hero-1280.webm" type="video/webm" />
-          <source src="/media/hero/hero-1280.mp4" type="video/mp4" />
-        </video>
+        />
 
         {/* Legibility only: neutral scrims, then a scroll-linked dim */}
         <div className="scrim-up absolute inset-0" />
@@ -174,62 +182,64 @@ export function Hero({ locale, content }: { locale: Locale; content: SiteContent
         </div>
       </motion.div>
 
-      {/* Footage chapters: sea → air → land → connected */}
-      <motion.div
-        style={reduce ? undefined : { opacity: contentOpacity }}
-        className="container-x absolute inset-x-0 bottom-6 z-10 md:bottom-8"
-      >
-        <div className="flex items-center gap-4">
-          <ol className="flex flex-1 items-center gap-2 sm:gap-8" aria-label={hero.scroll}>
-            {MODES.map((m, i) => {
-              const active = m === mode;
-              return (
-                <li key={m} className="min-w-0 flex-1 sm:max-w-44">
-                  <button
-                    type="button"
-                    onClick={() => seek(m)}
-                    aria-current={active ? "step" : undefined}
-                    className="group/mode block min-h-11 w-full py-2 text-left"
-                  >
-                    <span
-                      className={cn(
-                        "block truncate text-[0.875rem] font-medium transition-colors duration-500",
-                        active ? "text-ivory" : "text-ivory/55 group-hover/mode:text-ivory",
-                      )}
+      {/* Footage chapters: sea → air → land → connected (films only; a photo has none) */}
+      {film && (
+        <motion.div
+          style={reduce ? undefined : { opacity: contentOpacity }}
+          className="container-x absolute inset-x-0 bottom-6 z-10 md:bottom-8"
+        >
+          <div className="flex items-center gap-4">
+            <ol className="flex flex-1 items-center gap-2 sm:gap-8" aria-label={hero.scroll}>
+              {MODES.map((m, i) => {
+                const active = m === mode;
+                return (
+                  <li key={m} className="min-w-0 flex-1 sm:max-w-44">
+                    <button
+                      type="button"
+                      onClick={() => seek(m)}
+                      aria-current={active ? "step" : undefined}
+                      className="group/mode block min-h-11 w-full py-2 text-left"
                     >
-                      {hero.modes[m]}
-                    </span>
-                    <span className="mt-2 block h-0.5 w-full rounded-full bg-white/20">
                       <span
-                        ref={(el) => {
-                          bars.current[i] = el;
-                        }}
-                        className="block h-0.5 origin-left scale-x-0 rounded-full bg-gold"
-                      />
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={playing ? hero.pause : hero.play}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] bg-ink-700 text-ivory transition-colors hover:bg-ink-600"
-          >
-            {playing ? (
-              <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden>
-                <path d="M1 0h2.5v12H1zM6.5 0H9v12H6.5z" fill="currentColor" />
-              </svg>
-            ) : (
-              <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden>
-                <path d="M0 0l10 6-10 6z" fill="currentColor" />
-              </svg>
-            )}
-          </button>
-        </div>
-      </motion.div>
+                        className={cn(
+                          "block truncate text-[0.875rem] font-medium transition-colors duration-500",
+                          active ? "text-ivory" : "text-ivory/55 group-hover/mode:text-ivory",
+                        )}
+                      >
+                        {hero.modes[m]}
+                      </span>
+                      <span className="mt-2 block h-0.5 w-full rounded-full bg-white/20">
+                        <span
+                          ref={(el) => {
+                            bars.current[i] = el;
+                          }}
+                          className="block h-0.5 origin-left scale-x-0 rounded-full bg-gold"
+                        />
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={playing ? hero.pause : hero.play}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] bg-ink-700 text-ivory transition-colors hover:bg-ink-600"
+            >
+              {playing ? (
+                <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden>
+                  <path d="M1 0h2.5v12H1zM6.5 0H9v12H6.5z" fill="currentColor" />
+                </svg>
+              ) : (
+                <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden>
+                  <path d="M0 0l10 6-10 6z" fill="currentColor" />
+                </svg>
+              )}
+            </button>
+          </div>
+        </motion.div>
+      )}
     </section>
   );
 }

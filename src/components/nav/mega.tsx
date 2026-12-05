@@ -33,14 +33,14 @@ export type NavPhoto = { src: string; alt?: string; contain?: boolean };
 
 /** One photograph per section (header panels and the phone menu). */
 export const NAV_PHOTOS: Partial<Record<RouteKey, NavPhoto>> = {
-  home: { src: "/media/hero/poster.webp" },
-  about: { src: "/media/photos/still-portland.webp" },
-  trade: { src: "/media/photos/still-land.webp" },
+  home: { src: "/media/hero/film-16x9.webp" },
+  about: { src: "/media/photos/aerial-portland.webp" },
+  trade: { src: "/media/photos/aerial-land.webp" },
   sustainability: { src: photos.sustainability.src },
   portfolio: { src: photos.property.src },
-  presence: { src: "/media/photos/still-connected.webp" },
-  partnerships: { src: "/media/photos/still-sea.webp" },
-  contact: { src: "/media/photos/still-air.webp" },
+  presence: { src: "/media/photos/aerial-connected.webp" },
+  partnerships: { src: "/media/photos/aerial-sea.webp" },
+  contact: { src: "/media/photos/aerial-air.webp" },
 };
 
 /** The cargo photographed for each trade line, on white (shown whole, never cropped). */
@@ -169,20 +169,20 @@ const LOOKS = {
     dimTop: "top-[4.5rem]",
   },
   classic: {
-    panel: "border-t border-white/10 bg-ink-950 text-ivory shadow-[0_40px_60px_-30px_rgb(0_0_0/0.6)]",
+    panel: "border-t border-ink/10 bg-ivory text-ink shadow-[0_40px_60px_-30px_rgb(0_0_0/0.45)]",
     container: "container-x",
-    title: "font-serif text-[clamp(1.75rem,2.4vw,2.5rem)] leading-[1.05] tracking-[-0.015em] text-ivory [font-variation-settings:'opsz'_48]",
-    text: "text-ivory/70",
+    title: "font-serif text-[clamp(1.75rem,2.4vw,2.5rem)] leading-[1.05] tracking-[-0.015em] text-ink [font-variation-settings:'opsz'_48]",
+    text: "text-stone",
     primary:
-      "inline-flex min-h-11 items-center gap-3 rounded-[4px] bg-gold px-5 text-[1rem] font-medium text-ink transition-colors duration-300 hover:bg-[color-mix(in_oklab,var(--color-gold),white_18%)]",
+      "inline-flex min-h-11 items-center gap-3 rounded-[4px] bg-ink px-5 text-[1rem] font-medium text-ivory transition-colors duration-300 hover:bg-ink-700",
     secondary:
-      "inline-flex min-h-11 items-center gap-3 rounded-[4px] bg-ink-700 px-5 text-[1rem] font-medium text-ivory transition-colors duration-300 hover:bg-ink-600",
-    tileBox: "rounded-[4px] bg-white",
-    tileName: "text-[0.9375rem] font-medium text-ivory",
-    tileText: "text-ivory/60",
-    tileArrow: "text-gold",
+      "inline-flex min-h-11 items-center gap-3 rounded-[4px] bg-ivory-300 px-5 text-[1rem] font-medium text-ink transition-colors duration-300 hover:bg-ink hover:text-ivory",
+    tileBox: "rounded-[4px] bg-white ring-1 ring-ink/10",
+    tileName: "text-[0.9375rem] font-medium text-ink",
+    tileText: "text-stone",
+    tileArrow: "text-gold-ink",
     photo: "rounded-[4px]",
-    focus: "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
+    focus: "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink",
     dim: "bg-black/40",
     // The Classic header's container is positioned and centred: span the viewport from its centre.
     place: "left-1/2 w-screen -translate-x-1/2",

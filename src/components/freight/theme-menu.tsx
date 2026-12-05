@@ -1,6 +1,6 @@
 "use client";
 
-import { CaretDown, Check } from "@phosphor-icons/react/dist/ssr";
+import { CaretDown, Check, Play } from "@phosphor-icons/react/dist/ssr";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { SiteContent } from "@/content/types";
@@ -8,6 +8,9 @@ import { cn } from "@/lib/cn";
 import { DESIGNS, setDesign, type DesignId } from "@/lib/design";
 import { PALETTES } from "@/lib/palette";
 import { setPalette, usePalette } from "@/lib/use-palette";
+import { HERO_BACKGROUNDS } from "@/components/hero-bg/backgrounds";
+import { HERO_BG_IDS } from "@/lib/hero-bg";
+import { setHeroBg, useHeroBg } from "@/lib/use-hero-bg";
 import { HERO_IDS } from "./hero-ids";
 import { setHero, useHero } from "./hero-store";
 
@@ -15,8 +18,8 @@ export type ThemeMenuLabels = SiteContent["nav"]["theme"];
 
 /**
  * Each design dresses the menu in its own materials: Freight's paper panel and
- * --fx tokens, or the first website's ink panel and gold (the classic tree has
- * no --fx tokens, hence two looks).
+ * --fx tokens, or the first website's light bar in ink, ivory and gold-ink (the
+ * classic tree has no --fx tokens, hence two looks).
  */
 const LOOKS = {
   freight: {
@@ -48,22 +51,23 @@ const LOOKS = {
     wrap: "[--cx-menu-top:var(--header-h)]",
     label: "hidden sm:inline xl:hidden 2xl:inline",
     caret: "xl:hidden 2xl:block",
-    trigger: "h-11 rounded-[4px] bg-ink-700 px-3 text-[0.875rem] font-medium text-ivory hover:bg-ink-700/80",
-    panel: "rounded-[6px] bg-ink-950 text-ivory shadow-[0_30px_60px_-24px_rgb(0_0_0/0.6)] ring-1 ring-white/12",
-    heading: "text-[0.8125rem] font-medium text-mist",
-    option: "rounded-[4px] ring-1 ring-white/14 hover:bg-white/6",
-    on: "bg-white/8 ring-2 ring-gold",
-    name: "text-[0.875rem] font-medium text-ivory",
-    note: "text-ivory/60",
-    tileOn: "font-medium text-ivory",
-    check: "text-gold",
+    // The Classic header is a light bar: ink on ivory, the accent as gold-ink.
+    trigger: "h-11 rounded-[4px] px-3 text-[0.875rem] font-medium text-ink ring-1 ring-ink/15 hover:bg-ink/5 aria-expanded:bg-ink/5",
+    panel: "rounded-[6px] bg-ivory text-ink shadow-[0_30px_60px_-24px_rgb(0_0_0/0.4)] ring-1 ring-ink/10",
+    heading: "text-[0.8125rem] font-medium text-stone",
+    option: "rounded-[4px] ring-1 ring-ink/12 hover:bg-ink/5",
+    on: "bg-ink/5 ring-2 ring-gold-ink",
+    name: "text-[0.875rem] font-medium text-ink",
+    note: "text-stone",
+    tileOn: "font-medium text-ink",
+    check: "text-gold-ink",
     swatch: "rounded-full",
     tile: "rounded-[3px]",
-    segment: "rounded-[4px] bg-white/6 p-1",
-    segmentOn: "bg-gold text-ink",
-    segmentOff: "text-ivory/85 hover:bg-white/8",
-    focus: "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
-    rule: "border-white/10",
+    segment: "rounded-[4px] bg-ink/5 p-1",
+    segmentOn: "bg-ink text-ivory",
+    segmentOff: "text-ink hover:bg-ink/5",
+    focus: "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink",
+    rule: "border-ink/10",
   },
 } as const;
 
@@ -72,8 +76,9 @@ type Look = (typeof LOOKS)[DesignId];
 /**
  * The theme menu in the header, for every visitor, in both designs: a button
  * that opens a panel with the design (Freight or Classic), the colour theme
- * (Original, Teal, Cobalt, Navy) and, on the Freight home, the hero (Day,
- * Night, Motion). A colour or hero change shows at once and the panel stays
+ * (Original, Teal, Cobalt, Navy), on the Freight home the hero (Day, Night,
+ * Motion, Video), and on either home the hero background (three films, four
+ * photos; picking one on the Freight home also switches to the Video hero). A colour or hero change shows at once and the panel stays
  * open so themes can be compared; a design change reloads the page, since the
  * server sends the other design for the same URL. Every choice is saved for
  * 180 days. The button's swatch is coloured in CSS (`swatchCss`), so it is
@@ -87,8 +92,10 @@ export function ThemeMenu({ design, labels, homeHref }: { design: DesignId; labe
   const pathname = usePathname() ?? "";
   const palette = usePalette();
   const hero = useHero();
+  const heroBg = useHeroBg();
   const look = LOOKS[design];
-  const showHero = design === "freight" && pathname === homeHref;
+  const onHome = pathname === homeHref;
+  const showHero = design === "freight" && onHome;
 
   useEffect(() => {
     if (!open) return;
@@ -215,7 +222,7 @@ export function ThemeMenu({ design, labels, homeHref }: { design: DesignId; labe
 
         {showHero && (
           <Group title={labels.hero} look={look}>
-            <div className={cn("grid grid-cols-3 gap-1", look.segment)}>
+            <div className={cn("grid grid-cols-4 gap-1", look.segment)}>
               {HERO_IDS.map((id) => {
                 const on = id === hero;
                 return (
@@ -231,6 +238,47 @@ export function ThemeMenu({ design, labels, homeHref }: { design: DesignId; labe
                     )}
                   >
                     {labels.heroes[id]}
+                  </button>
+                );
+              })}
+            </div>
+          </Group>
+        )}
+
+        {onHome && (
+          <Group title={labels.background} look={look}>
+            {/* Films on the first row, photos on the second. */}
+            <div className="grid grid-cols-12 gap-1.5">
+              {HERO_BG_IDS.map((id) => {
+                const on = id === heroBg && (design === "classic" || hero === "video");
+                const bg = HERO_BACKGROUNDS[id];
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => {
+                      setHeroBg(id);
+                      if (design === "freight" && hero !== "video") setHero("video");
+                    }}
+                    className={cn(
+                      "flex min-w-0 flex-col gap-1.5 p-1 pb-1.5 text-left transition-[background-color,box-shadow] duration-200 active:scale-[0.97]",
+                      bg.kind === "video" ? "col-span-4" : "col-span-3",
+                      look.option,
+                      look.focus,
+                      on && look.on,
+                    )}
+                  >
+                    <span className={cn("relative block aspect-video w-full overflow-hidden bg-black/20", look.tile)}>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- 320px thumbnails, already sized */}
+                      <img src={bg.thumb} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                      {bg.kind === "video" && (
+                        <span className="absolute bottom-1 left-1 inline-flex size-4 items-center justify-center rounded-full bg-black/55 text-white">
+                          <Play size={8} weight="fill" aria-hidden />
+                        </span>
+                      )}
+                    </span>
+                    <span className={cn("block px-0.5 text-[0.6875rem] leading-tight", on ? look.tileOn : look.note)}>{labels.backgrounds[id]}</span>
                   </button>
                 );
               })}

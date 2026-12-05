@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/config";
 import { href, tradeHref } from "@/lib/routes";
 import { FxContact } from "./close";
 import { FxCorridors } from "./corridors";
+import type { HeroBgId } from "@/lib/hero-bg";
 import type { HeroId } from "./hero-ids";
 import { FxHeroes } from "./heroes";
 import { FxJourney } from "./journey";
@@ -25,7 +26,18 @@ import { FxWho } from "./who";
  * The header and footer come from the [locale] layout; the journey rail is the
  * home's own.
  */
-export function FreightHome({ locale: L, content, hero = "day" }: { locale: Locale; content: SiteContent; hero?: HeroId }) {
+export function FreightHome({
+  locale: L,
+  content,
+  hero = "day",
+  heroBg,
+}: {
+  locale: Locale;
+  content: SiteContent;
+  hero?: HeroId;
+  /** The visitor's saved hero background, for the Video hero (src/lib/hero-bg.ts). */
+  heroBg?: HeroBgId;
+}) {
   const { home, nav, trades, markets } = content;
   const [lead, rest] = splitAtLastComma(home.hero.title);
   const [reachLead, reachRest] = splitSentences(home.reach.title);
@@ -68,6 +80,7 @@ export function FreightHome({ locale: L, content, hero = "day" }: { locale: Loca
     <>
       <FxHeroes
         hero={hero}
+        heroBg={heroBg}
         title={home.hero.signature}
         accent={home.hero.accent}
         intro={home.hero.intro}

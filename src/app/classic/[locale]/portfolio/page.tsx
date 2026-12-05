@@ -46,7 +46,7 @@ export default async function PortfolioPage({ params }: PageProps<"/classic/[loc
               <SectionHeading title={portfolio.criteria.title} intro={portfolio.criteria.intro} tone="dark" />
               <Reveal delay={0.15} className="relative mt-10 aspect-[4/3] max-w-xl overflow-hidden rounded-xl bg-ivory-200">
                 <Image
-                  src="/media/photos/still-sea.webp"
+                  src="/media/photos/aerial-sea.webp"
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 48rem, 133vw"

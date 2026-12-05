@@ -34,15 +34,18 @@ export function FlowFilm({ labels, className }: { labels: { play: string; pause:
         loop
         playsInline
         preload="none"
-        poster="/media/hero/poster.webp"
+        poster="/media/hero/film-16x9.webp"
         aria-hidden
         tabIndex={-1}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       >
-        <source src="/media/hero/hero-854.mp4" type="video/mp4" media="(max-width: 767px)" />
-        <source src="/media/hero/hero-1280.webm" type="video/webm" />
-        <source src="/media/hero/hero-1280.mp4" type="video/mp4" />
+        {/* The home hero film (tools/classic-hero-film); a 960px cut for phones. */}
+        <source src="/media/hero/film-16x9-960.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"' media="(max-width: 767px)" />
+        <source src="/media/hero/film-16x9-960.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/media/hero/film-16x9.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' />
+        <source src="/media/hero/film-16x9.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"' />
+        <source src="/media/hero/film-16x9.mp4" type="video/mp4" />
       </video>
       <button
         type="button"

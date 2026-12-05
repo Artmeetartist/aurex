@@ -25,7 +25,7 @@ export function LogoMark({ className, title }: { className?: string; title?: str
       fill="none"
     >
       <path d={MARK_BODY_D} stroke="currentColor" strokeWidth="2.6" strokeLinejoin="miter" strokeLinecap="square" />
-      <path d={MARK_ACCENT_D} stroke="var(--color-gold)" strokeWidth="2.6" strokeLinejoin="miter" strokeLinecap="square" />
+      <path d={MARK_ACCENT_D} stroke="var(--logo-accent, var(--color-gold))" strokeWidth="2.6" strokeLinejoin="miter" strokeLinecap="square" />
     </svg>
   );
 }

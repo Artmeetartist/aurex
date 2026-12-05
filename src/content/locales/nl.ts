@@ -105,7 +105,9 @@ const nl: SiteContent = {
       colour: "Kleuren",
       palettes: { original: "Origineel", teal: "Petrol", cobalt: "Kobalt", navy: "Marine" },
       hero: "Startpagina",
-      heroes: { day: "Dag", night: "Nacht", motion: "Beweging" },
+      heroes: { day: "Dag", night: "Nacht", motion: "Beweging", video: "Video" },
+      background: "Achtergrond openingsbeeld",
+      backgrounds: { film: "3D-film", original: "Eerste film", reel: "Stockbeelden", "ship-sea": "Schip op zee", "ship-deck": "Containerschip", harbour: "Haven bij schemer", cranes: "Kranen bij dageraad" },
     },
   },
 

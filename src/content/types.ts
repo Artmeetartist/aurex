@@ -76,7 +76,10 @@ export type SiteContent = {
       colour: string;
       palettes: { original: string; teal: string; cobalt: string; navy: string };
       hero: string;
-      heroes: { day: string; night: string; motion: string };
+      heroes: { day: string; night: string; motion: string; video: string };
+      /** The hero background group (both designs' home): three films and four photos, src/lib/hero-bg.ts. */
+      background: string;
+      backgrounds: { film: string; original: string; reel: string; "ship-sea": string; "ship-deck": string; harbour: string; cranes: string };
     };
   };
 

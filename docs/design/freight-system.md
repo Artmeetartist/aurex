@@ -232,7 +232,7 @@ that file (harmless).
 
 The Motion hero films are in `THEME_FILMS` (videos cannot come from CSS; the
 Motion hero picks the film from `usePalette()`). `sea.jpg`, `sky.jpg` and the aerial stills
-(`/media/photos/still-*.webp`) are natural photographs shown in their real
+(`/media/photos/aerial-*.webp`) are natural photographs shown in their real
 colours in every theme: water, sky and ships are never re-tinted (the scrims
 over them use the fixed `--fx-ocean-deep`, see FxStill). They need no variants. The cargo photographs (`/media/freight/cargo-*.jpg`),
 the LARP pictures and the Coalliancex Green stage renders carry no livery and
@@ -299,7 +299,7 @@ true), `id`, `labelledBy`, `label` (aria-label when no heading), `className`,
   accent={about.hero.accent}
   intro={about.hero.intro}
   actions={<FxActions><FxButton href={contactHref(locale)} variant="accent" arrow="right">{nav.cta}</FxButton></FxActions>}
-  media={<FxMedia ratio="4 / 3"><Image src="/media/photos/still-portland.webp" alt="" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" /></FxMedia>}
+  media={<FxMedia ratio="4 / 3"><Image src="/media/photos/aerial-portland.webp" alt="" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" /></FxMedia>}
 />
 ```
 Props: `variant` (band = brand band, white type; paper = white with a brand
@@ -472,7 +472,7 @@ titles size themselves to the whole word.
 
 ### FxStill
 ```tsx
-<FxStill src="/media/photos/still-connected.webp" ratio="16 / 9" sizes="(min-width: 1024px) 55vw, 100vw" preload />
+<FxStill src="/media/photos/aerial-connected.webp" ratio="16 / 9" sizes="(min-width: 1024px) 55vw, 100vw" preload />
 ```
 A natural photograph framed like FxMedia, in its real colours in every theme
 (water, sky and ships are never re-tinted). Props: `src`, `ratio`, `sizes`,

@@ -24,27 +24,27 @@ const unsplash = (id: string) => `https://images.unsplash.com/${id}`;
 export const photos = {
   foodProduce: {
     src: unsplash("photo-1490818387583-1baba5e638af"),
-    fallback: "/media/photos/still-portland",
+    fallback: "/media/photos/aerial-portland",
     subject: "Food products",
   },
   foodFields: {
     src: unsplash("photo-1500382017468-9049fed747ef"),
-    fallback: "/media/photos/still-land",
+    fallback: "/media/photos/aerial-land",
     subject: "Agricultural fields",
   },
   medical: {
     src: unsplash("photo-1576091160399-112ba8d25d1d"),
-    fallback: "/media/photos/still-air",
+    fallback: "/media/photos/aerial-air",
     subject: "Medical setting",
   },
   electronics: {
     src: unsplash("photo-1518770660439-4636190af475"),
-    fallback: "/media/photos/still-portland",
+    fallback: "/media/photos/aerial-portland",
     subject: "Electronic circuit board",
   },
   warehouse: {
     src: unsplash("photo-1553413077-190dd305871c"),
-    fallback: "/media/photos/still-land",
+    fallback: "/media/photos/aerial-land",
     subject: "Warehouse and supply",
   },
   larp: {
@@ -56,22 +56,22 @@ export const photos = {
   },
   containerShip: {
     src: unsplash("photo-1494412574643-ff11b0a5c1c3"),
-    fallback: "/media/photos/still-sea",
+    fallback: "/media/photos/aerial-sea",
     subject: "Container ship at sea",
   },
   sustainability: {
     src: unsplash("photo-1466611653911-95081537e5b7"),
-    fallback: "/media/photos/still-connected",
+    fallback: "/media/photos/aerial-connected",
     subject: "Renewable energy",
   },
   energy: {
     src: unsplash("photo-1473341304170-971dccb5ac1e"),
-    fallback: "/media/photos/still-connected",
+    fallback: "/media/photos/aerial-connected",
     subject: "Energy infrastructure",
   },
   property: {
     src: unsplash("photo-1486406146926-c627a92ad1ab"),
-    fallback: "/media/photos/still-portland",
+    fallback: "/media/photos/aerial-portland",
     subject: "Commercial architecture",
   },
 } satisfies Record<string, Photo>;

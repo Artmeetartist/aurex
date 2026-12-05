@@ -35,7 +35,7 @@ export default async function PartnershipsPage({ params }: PageProps<"/classic/[
     <>
       <PageHero
         hero={partnerships.hero}
-        backdrop={<Still name="still-connected" eager />}
+        backdrop={<Still name="aerial-connected" eager />}
         breadcrumb={{ home: common.breadcrumbHome, homeHref: href(locale, "home"), current: nav.labels.partnerships }}
       />
 
@@ -54,7 +54,7 @@ export default async function PartnershipsPage({ params }: PageProps<"/classic/[
               delay={0.1}
               className="relative aspect-[16/9] overflow-hidden rounded-xl bg-ivory-300 lg:col-span-6 lg:col-start-7 lg:aspect-[2/1]"
             >
-              <Still name="still-portland" />
+              <Still name="aerial-portland" />
             </Reveal>
           </div>
           <ModelCards locale={locale} content={content} className="mt-14 md:mt-20" />
@@ -71,7 +71,7 @@ export default async function PartnershipsPage({ params }: PageProps<"/classic/[
             <div className="lg:col-span-6">
               <SectionHeading title={partnerships.seek.title} intro={partnerships.seek.intro} />
               <Reveal delay={0.1} className="relative mt-10 aspect-[3/2] overflow-hidden rounded-xl bg-ink-850 md:mt-12">
-                <Still name="still-coast" />
+                <Still name="aerial-coast" />
               </Reveal>
             </div>
             <SeekList items={partnerships.seek.items} className="lg:col-span-6 lg:col-start-7" />
@@ -85,7 +85,7 @@ export default async function PartnershipsPage({ params }: PageProps<"/classic/[
           <div className="lg:col-span-6">
             <SectionHeading title={partnerships.process.title} intro={partnerships.process.intro} tone="dark" />
             <Reveal delay={0.1} className="relative mt-10 aspect-[4/3] overflow-hidden rounded-xl bg-ivory-300 md:mt-12">
-              <Still name="still-land" />
+              <Still name="aerial-land" />
             </Reveal>
           </div>
           <ProcessSteps steps={partnerships.process.steps} className="lg:col-span-6 lg:col-start-7" />

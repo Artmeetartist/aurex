@@ -24,10 +24,10 @@ export const company = {
 
 /** Core business areas that define the group model. */
 export const divisions: { id: DivisionId; mode: "sea" | "air" | "land" | "connected"; image: string }[] = [
-  { id: "trade", mode: "sea", image: "/media/photos/still-sea" },
-  { id: "logistics", mode: "air", image: "/media/photos/still-coast" },
-  { id: "distribution", mode: "land", image: "/media/photos/still-land" },
-  { id: "holdings", mode: "connected", image: "/media/photos/still-connected" },
+  { id: "trade", mode: "sea", image: "/media/photos/aerial-sea" },
+  { id: "logistics", mode: "air", image: "/media/photos/aerial-coast" },
+  { id: "distribution", mode: "land", image: "/media/photos/aerial-land" },
+  { id: "holdings", mode: "connected", image: "/media/photos/aerial-connected" },
 ];
 
 /**

@@ -105,7 +105,9 @@ const fr: SiteContent = {
       colour: "Couleurs",
       palettes: { original: "Original", teal: "Sarcelle", cobalt: "Cobalt", navy: "Marine" },
       hero: "Page d’accueil",
-      heroes: { day: "Jour", night: "Nuit", motion: "Mouvement" },
+      heroes: { day: "Jour", night: "Nuit", motion: "Mouvement", video: "Vidéo" },
+      background: "Arrière-plan d’accueil",
+      backgrounds: { film: "Film 3D", original: "Premier film", reel: "Montage d’archives", "ship-sea": "Navire en mer", "ship-deck": "Porte-conteneurs", harbour: "Port au crépuscule", cranes: "Grues à l’aube" },
     },
   },
 

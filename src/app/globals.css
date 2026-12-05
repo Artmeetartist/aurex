@@ -428,6 +428,36 @@ html.lenis body {
   from { opacity: 0; transform: translateY(-4px) scale(0.98); }
 }
 
+/* Home hero photo backgrounds (src/components/hero-bg), in both designs: a slow
+   camera drift, and the Coalliancex mark drawing itself over the photos that do
+   not carry the logo. Under reduced motion both rest on their end state. */
+.cx-kenburns {
+  transform-origin: 60% 50%;
+  animation: cx-kenburns 26s ease-in-out infinite alternate;
+}
+@keyframes cx-kenburns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.09) translate3d(-1.2%, -0.8%, 0); }
+}
+.cx-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: cx-draw 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+}
+.cx-draw path + path {
+  animation-delay: 0.75s;
+}
+@keyframes cx-draw {
+  to { stroke-dashoffset: 0; }
+}
+.cx-float {
+  animation: cx-float 10s ease-in-out infinite alternate;
+}
+@keyframes cx-float {
+  from { transform: translate3d(0, -1.5%, 0); }
+  to { transform: translate3d(0, 1.5%, 0); }
+}
+
 @keyframes cx-scroll-cue {
   0% { transform: scaleY(0); transform-origin: top; }
   45% { transform: scaleY(1); transform-origin: top; }

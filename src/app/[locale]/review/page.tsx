@@ -7,7 +7,7 @@ import { href } from "@/lib/routes";
 /**
  * Design review: a private working page for the client (Fahad) that gathers
  * every design option in one place, the seven logo ideas, the two website
- * designs, the four colour themes and the three home page openings, lets him
+ * designs, the four colour themes and the four home page openings, lets him
  * try each on the live site, pick one per group and copy his picks to send
  * back. Unlisted: not in the navigation or the sitemap, and noindex. The proxy
  * serves it in Freight whichever design the visitor is trying out. English
@@ -29,7 +29,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ locale:
         breadcrumb={{ label: common.breadcrumb, items: [{ label: common.breadcrumbHome, href: href(locale, "home") }, { label: "Design review" }] }}
         title="Choose the direction for Coalliancex"
         accent={["direction"]}
-        intro="Fahad, this page gathers every design option in one place: seven logo ideas, two website designs, four colour themes and three home page openings. Try them on the real site, pick a favourite in each group, then copy your picks and send them to us. We will take the website forward in the direction you choose."
+        intro="Fahad, this page gathers every design option in one place: seven logo ideas, two website designs, four colour themes and four home page openings. Try them on the real site, pick a favourite in each group, then copy your picks and send them to us. We will take the website forward in the direction you choose."
         actions={
           <FxActions>
             <FxButton href="#logo" variant="brand" arrow="right">

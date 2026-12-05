@@ -59,7 +59,7 @@ export default async function ContactPage({ params }: PageProps<"/classic/[local
         hero={contact.hero}
         backdrop={
           <Image
-            src="/media/photos/still-air.webp"
+            src="/media/photos/aerial-air.webp"
             alt=""
             fill
             unoptimized

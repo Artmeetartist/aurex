@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { GlobalReach } from "@/components/home/global-reach";
 import { GreenTransition } from "@/components/home/green-transition";
@@ -9,6 +10,7 @@ import { WhoWeAre } from "@/components/home/who-we-are";
 import { WorkWithUs } from "@/components/home/work-with-us";
 import { getContent } from "@/content/repository";
 import { isLocale } from "@/i18n/config";
+import { HERO_BG_COOKIE, heroBgFrom } from "@/lib/hero-bg";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/classic/[locale]">): Promise<Metadata> {
@@ -22,10 +24,12 @@ export default async function HomePage({ params }: PageProps<"/classic/[locale]"
   if (!isLocale(locale)) notFound();
   const content = await getContent(locale);
   const { reach } = content.home;
+  // The visitor's hero background (theme menu), so the first paint is already right.
+  const bg = heroBgFrom((await cookies()).get(HERO_BG_COOKIE)?.value);
 
   return (
     <>
-      <Hero locale={locale} content={content} />
+      <Hero locale={locale} content={content} bg={bg} />
       <WhoWeAre locale={locale} content={content} />
       <GlobalReach
         locale={locale}

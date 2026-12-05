@@ -1,0 +1,14 @@
+{
+  "license": "Pixabay Content License (free for commercial use, no attribution required). Clips chosen without visible third-party brands or liveries.",
+  "seg": 2.5,
+  "clips": [
+    { "id": "32052", "cdn": "2020/02/07/32052-390497749", "size": "medium", "in": 6.0, "chapter": "sea", "what": "container ship from above, wake", "focusX": 0.5 },
+    { "id": "264433", "cdn": "2025/03/13/264433", "size": "medium", "in": 3.0, "chapter": "sea", "what": "ship at a container berth, aerial", "focusX": 0.55 },
+    { "id": "213126", "cdn": "2024/05/22/213126", "size": "medium", "in": 0.5, "chapter": "air", "what": "jet above the clouds", "focusX": 0.5 },
+    { "id": "379762", "cdn": "2026/09/29/379762", "size": "large", "in": 1.6, "chapter": "air", "what": "jet taking off overhead", "focusX": 0.5 },
+    { "id": "53582", "cdn": "2020/12/01/53582-487499986", "size": "medium", "in": 6.0, "chapter": "land", "what": "highway through fields, drone forward", "focusX": 0.48 },
+    { "id": "110997", "cdn": "2022/03/16/110997-689949711", "size": "large", "in": 4.0, "chapter": "land", "what": "freight train through a valley", "focusX": 0.62 },
+    { "id": "354366", "cdn": "2026/05/23/354366", "size": "large", "in": 12.0, "chapter": "connected", "what": "truck hub beside a motorway, top-down", "focusX": 0.5 },
+    { "id": "23544", "cdn": "2019/05/12/23544-335833111", "size": "medium", "in": 3.0, "chapter": "connected", "what": "bridge over a container terminal at dusk, aerial", "focusX": 0.5 }
+  ]
+}

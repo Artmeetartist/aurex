@@ -129,6 +129,7 @@ const HERO_NOTES: Record<HeroId, string> = {
   day: "A bright still scene: the stacker lifting Coalliancex containers",
   night: "The same scene after dark, on deep ink",
   motion: "A short film: the stacker at work across the yard",
+  video: "A full-screen background: one of three films or four photos, picked in the Theme menu",
 };
 
 export function DesignReview({ locale, labels }: { locale: Locale; labels: ReviewLabels }) {
@@ -258,12 +259,12 @@ export function DesignReview({ locale, labels }: { locale: Locale; labels: Revie
       <FxSection tone="paper" id="opening" labelledBy="opening-title">
         <FxHeading
           id="opening-title"
-          title="Three home page openings"
+          title="Four home page openings"
           layout="split"
           intro="The opening is the first screen of the Freight home page. Open each one on the real site to see it move."
         />
-        <div role="radiogroup" aria-labelledby="opening-title" className="mt-12 grid gap-6 md:grid-cols-3">
-          {(["day", "night", "motion"] as const).map((id) => (
+        <div role="radiogroup" aria-labelledby="opening-title" className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {(["day", "night", "motion", "video"] as const).map((id) => (
             <div key={id} className="flex flex-col gap-3">
               <Choice name="opening" value={id} checked={picks.hero === id} onPick={() => pick({ hero: id })} label={`${labels.heroes[id]}: ${HERO_NOTES[id]}`}>
                 <span className="relative block aspect-video border-b border-fx-line bg-fx-soft">

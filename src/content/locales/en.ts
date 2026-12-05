@@ -105,7 +105,9 @@ const en: SiteContent = {
       colour: "Colour",
       palettes: { original: "Original", teal: "Teal", cobalt: "Cobalt", navy: "Navy" },
       hero: "Home page",
-      heroes: { day: "Day", night: "Night", motion: "Motion" },
+      heroes: { day: "Day", night: "Night", motion: "Motion", video: "Video" },
+      background: "Hero background",
+      backgrounds: { film: "3D film", original: "First film", reel: "Stock reel", "ship-sea": "Ship at sea", "ship-deck": "Container ship", harbour: "Harbour at dusk", cranes: "Cranes at dawn" },
     },
   },
 

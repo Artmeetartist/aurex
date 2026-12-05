@@ -25,7 +25,7 @@ export default async function NotFound() {
       {/* Ships leaving port behind a legibility scrim. */}
       <div aria-hidden className="absolute inset-2 -z-10 overflow-hidden rounded-xl bg-ink-850 md:inset-3">
         <Image
-          src="/media/hero/poster.webp"
+          src="/media/hero/film-16x9.webp"
           alt=""
           fill
           unoptimized

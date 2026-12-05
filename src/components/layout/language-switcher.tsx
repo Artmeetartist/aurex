@@ -50,9 +50,9 @@ export function LanguageSwitcher({ locale, label, className }: { locale: Locale;
         aria-controls={listId}
         aria-label={label}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-11 items-center gap-2 rounded-[4px] bg-ink-700 px-3.5 text-[0.875rem] font-medium text-ivory/90 transition-colors hover:bg-ink-600 hover:text-ivory"
+        className="inline-flex h-11 items-center gap-2 rounded-[4px] px-3.5 text-[0.875rem] font-medium text-ink ring-1 ring-ink/15 transition-colors hover:bg-ink/5 aria-expanded:bg-ink/5"
       >
-        <Globe size={15} className="text-ivory/60" />
+        <Globe size={15} className="text-stone" />
         <span className="uppercase tracking-[0.08em]">{locale}</span>
       </button>
       {/* Disclosure of plain links (a listbox cannot contain links). */}
@@ -60,7 +60,7 @@ export function LanguageSwitcher({ locale, label, className }: { locale: Locale;
         id={listId}
         aria-label={label}
         hidden={!open}
-        className="absolute right-0 top-[calc(100%+0.5rem)] min-w-44 overflow-hidden rounded-lg bg-ink-850 p-1.5 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] motion-safe:animate-[cx-menu-in_0.3s_var(--ease-out-expo)]"
+        className="absolute right-0 top-[calc(100%+0.5rem)] min-w-44 overflow-hidden rounded-lg bg-ivory p-1.5 ring-1 ring-ink/10 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.45)] motion-safe:animate-[cx-menu-in_0.3s_var(--ease-out-expo)]"
       >
         {locales.map((l) => (
           <li key={l}>
@@ -75,11 +75,11 @@ export function LanguageSwitcher({ locale, label, className }: { locale: Locale;
               }}
               className={cn(
                 "flex min-h-11 items-center justify-between rounded-md px-3.5 text-[0.875rem] transition-colors",
-                l === locale ? "bg-white/10 text-ivory" : "text-ivory/70 hover:bg-white/5 hover:text-ivory",
+                l === locale ? "bg-ink/8 text-ink" : "text-ink/75 hover:bg-ink/5 hover:text-ink",
               )}
             >
               <span>{localeMeta[l].native}</span>
-              <span className="text-[0.875rem] uppercase text-mist-dim">{l}</span>
+              <span className="text-[0.875rem] uppercase text-stone">{l}</span>
             </Link>
           </li>
         ))}

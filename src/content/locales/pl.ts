@@ -105,7 +105,9 @@ const pl: SiteContent = {
       colour: "Kolory",
       palettes: { original: "Oryginalny", teal: "Morski", cobalt: "Kobaltowy", navy: "Granatowy" },
       hero: "Strona główna",
-      heroes: { day: "Dzień", night: "Noc", motion: "Ruch" },
+      heroes: { day: "Dzień", night: "Noc", motion: "Ruch", video: "Wideo" },
+      background: "Tło nagłówka",
+      backgrounds: { film: "Film 3D", original: "Pierwszy film", reel: "Montaż stockowy", "ship-sea": "Statek na morzu", "ship-deck": "Kontenerowiec", harbour: "Port o zmierzchu", cranes: "Dźwigi o świcie" },
     },
   },
 
