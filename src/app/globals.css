@@ -428,6 +428,49 @@ html.lenis body {
   from { opacity: 0; transform: translateY(-4px) scale(0.98); }
 }
 
+/* Content preview (src/components/content-preview): lines showing a proposed edit. */
+html.cx-preview-marks [data-cx-edit] {
+  outline: 2px dashed #8dc63f;
+  outline-offset: 3px;
+}
+
+/* Content review editor (src/components/content-review): the tool bar sticks
+   under the Freight header while it shows, and moves up when it hides. */
+.cx-editor-bar {
+  transition: top 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+html[data-fx-head="top"] .cx-editor-bar,
+html[data-fx-head="shown"] .cx-editor-bar {
+  top: 4.5rem;
+}
+@media (min-width: 64rem) {
+  .cx-editor-nav {
+    top: 9rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-editor-bar {
+    transition: none;
+  }
+}
+
+/* The logo switch (src/lib/logo-choice.ts): every logo is in the page and
+   <html data-logo>, set before paint, shows one. No attribute = the current logo. */
+.cx-logo {
+  display: none;
+}
+html:not([data-logo]) .cx-logo[data-logo-id="current"],
+html[data-logo="current"] .cx-logo[data-logo-id="current"],
+html[data-logo="a"] .cx-logo[data-logo-id="a"],
+html[data-logo="b"] .cx-logo[data-logo-id="b"],
+html[data-logo="c"] .cx-logo[data-logo-id="c"],
+html[data-logo="d"] .cx-logo[data-logo-id="d"],
+html[data-logo="e"] .cx-logo[data-logo-id="e"],
+html[data-logo="f"] .cx-logo[data-logo-id="f"],
+html[data-logo="g"] .cx-logo[data-logo-id="g"] {
+  display: inline-flex;
+}
+
 /* Home hero photo backgrounds (src/components/hero-bg), in both designs: a slow
    camera drift, and the Coalliancex mark drawing itself over the photos that do
    not carry the logo. Under reduced motion both rest on their end state. */

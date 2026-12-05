@@ -77,9 +77,18 @@ export type SiteContent = {
       palettes: { original: string; teal: string; cobalt: string; navy: string };
       hero: string;
       heroes: { day: string; night: string; motion: string; video: string };
+      /** The logo switch: the current logo or options A to G (src/lib/logo-choice.ts). */
+      logo: string;
+      logoCurrent: string;
       /** The hero background group (both designs' home): three films and four photos, src/lib/hero-bg.ts. */
       background: string;
       backgrounds: { film: string; original: string; reel: string; "ship-sea": string; "ship-deck": string; harbour: string; cranes: string };
+      /** The guide film at the top of the menu (public/media/review/guide.mp4), played in a dialog over the page. */
+      guide: string;
+      guideNote: string;
+      guideClose: string;
+      /** The link under the film to the design review page (src/app/[locale]/review). */
+      guideReview: string;
     };
   };
 

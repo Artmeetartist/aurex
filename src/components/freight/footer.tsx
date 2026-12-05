@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { LogoMark } from "@/components/brand/logo";
 import { company } from "@/content/facts";
 import type { SiteContent } from "@/content/types";
@@ -49,8 +50,17 @@ export function FxFooter({ locale, content }: { locale: Locale; content: SiteCon
         <div className="grid gap-14 border-t border-fx-line-dark pt-[clamp(3rem,6vw,4.5rem)] lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <Link href={href(locale, "home")} aria-label="Coalliancex" className="inline-flex items-center gap-3 text-white">
-              <LogoMark className="h-8 w-8" />
-              <span className="fx-wide text-[1.125rem] tracking-[0.02em]">Coalliancex</span>
+              <BrandLogo
+                current={
+                  <>
+                    <LogoMark className="h-8 w-8" />
+                    <span className="fx-wide text-[1.125rem] tracking-[0.02em]">Coalliancex</span>
+                  </>
+                }
+                currentClassName="gap-3"
+                height={36}
+                maxWidth={240}
+              />
             </Link>
             <p className="mt-7 max-w-[30rem] text-[1.0625rem] leading-relaxed text-white/80">{footer.statement}</p>
             <Link href={contactHref(locale)} className="fx-pill fx-pill-accent mt-8">

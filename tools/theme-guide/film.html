@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coalliancex theme guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,500..800&family=Hanken+Grotesk:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  :root { --ink: #0f2a2a; --ink2: #163a37; --lime: #8dc63f; --ivory: #f4f1ea; --mute: #a9bcb7; --ease: cubic-bezier(.23,1,.32,1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); font-family: "Hanken Grotesk", system-ui, sans-serif; color: var(--ivory); }
+  #bg { position: absolute; inset: 0; background:
+      radial-gradient(1200px 700px at 78% 18%, rgb(141 198 63 / .16), transparent 60%),
+      radial-gradient(900px 600px at 10% 95%, rgb(52 120 110 / .35), transparent 65%),
+      linear-gradient(160deg, #0f2a2a 0%, #0b2121 55%, #0a1c1c 100%); }
+  #bg::after { content: ""; position: absolute; inset: 0; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  /* the stage holds the browser window; the camera transforms it */
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; will-change: transform; }
+  #win { position: absolute; left: 120px; top: 50px; width: 1680px; height: 981px; border-radius: 16px; overflow: hidden; background: #fff;
+    box-shadow: 0 50px 120px -30px rgb(0 0 0 / .65), 0 0 0 1px rgb(255 255 255 / .08); }
+  #bar { position: absolute; left: 0; top: 0; right: 0; height: 36px; background: #eef1ef; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-bottom: 1px solid #dde3e0; }
+  #bar .dots { display: flex; gap: 7px; } #bar .dots i { width: 11px; height: 11px; border-radius: 50%; background: #cfd6d3; display: block; }
+  #url { flex: 0 1 560px; margin: 0 auto; height: 24px; border-radius: 7px; background: #fff; color: #33433f; font: 500 13.5px/24px "Hanken Grotesk"; text-align: center; box-shadow: inset 0 0 0 1px #dde3e0; letter-spacing: .01em; }
+  #url b { font-weight: 700; color: #0f2a2a; }
+  #screen { position: absolute; left: 0; top: 36px; width: 1680px; height: 945px; overflow: hidden; background: #fff; }
+  #shot { position: absolute; left: 0; top: 0; width: 1680px; height: 945px; display: block; }
+  /* page-space layer: 1600x900 css px of the site, scaled to the screen */
+  #page { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform: scale(1.05); transform-origin: 0 0; }
+  .ring { position: absolute; border-radius: 14px; border: 3px solid var(--lime); box-shadow: 0 0 0 6px rgb(141 198 63 / .18), 0 0 30px rgb(141 198 63 / .35); opacity: 0; transition: none; }
+  .ring.dim { box-shadow: 0 0 0 6px rgb(141 198 63 / .18), 0 0 30px rgb(141 198 63 / .35), 0 0 0 4000px rgb(8 24 24 / .28); }
+  .tag { position: absolute; white-space: nowrap; background: var(--lime); color: var(--ink); font: 700 17px/1 "Hanken Grotesk"; letter-spacing: .01em; padding: 10px 14px 10px 12px; border-radius: 999px; opacity: 0;
+    box-shadow: 0 12px 30px -10px rgb(0 0 0 / .45); display: flex; align-items: center; gap: 8px; }
+  .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+  .tag.dark { background: var(--ink); color: var(--ivory); } .tag.dark::before { background: var(--lime); }
+  #cursor { position: absolute; left: 0; top: 0; width: 30px; height: 30px; transform-origin: 3px 3px; opacity: 0; filter: drop-shadow(0 3px 5px rgb(0 0 0 / .35)); }
+  .ripple { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 3px solid var(--lime); opacity: 0; }
+  /* screen-space UI */
+  #chap { position: absolute; left: 44px; top: 30px; display: flex; align-items: center; gap: 14px; padding: 10px 18px 10px 12px; border-radius: 999px; background: rgb(10 28 28 / .82);
+    backdrop-filter: blur(10px); box-shadow: 0 10px 30px -10px rgb(0 0 0 / .5), inset 0 0 0 1px rgb(255 255 255 / .08); opacity: 0; }
+  #chap .n { width: 34px; height: 34px; border-radius: 50%; background: var(--lime); color: var(--ink); font: 800 16px/34px "Archivo"; font-stretch: 125%; text-align: center; }
+  #chap .t { font: 700 19px/1 "Archivo"; font-stretch: 112%; letter-spacing: .02em; text-transform: uppercase; }
+  #chap .steps { display: flex; gap: 5px; margin-left: 4px; } #chap .steps i { width: 16px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / .22); display: block; }
+  #chap .steps i.on { background: var(--lime); }
+  #cap { position: absolute; z-index: 5; left: 150px; bottom: 64px; max-width: 790px; padding: 16px 28px 18px; border-radius: 18px; background: rgb(8 24 24 / .84);
+    backdrop-filter: blur(12px); box-shadow: 0 20px 50px -20px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(255 255 255 / .07); font: 600 32px/1.3 "Hanken Grotesk"; text-align: left; opacity: 0; letter-spacing: -.005em; }
+  #cap span { color: rgb(244 241 234 / .45); } #cap span.said { color: var(--ivory); } #cap span.now { color: var(--lime); }
+  /* title and end cards */
+  .card { position: absolute; z-index: 4; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+  #title { background: radial-gradient(900px 520px at 50% 48%, rgb(15 42 42 / .78), rgb(9 25 25 / .94)); }
+  .mark { width: 120px; height: 120px; }
+  .mark path { fill: none; stroke-width: 2.6; stroke-linecap: square; stroke-linejoin: miter; }
+  .word { margin-top: 26px; font: 800 30px/1 "Archivo"; font-stretch: 125%; letter-spacing: .14em; color: var(--ivory); }
+  .h { margin-top: 34px; font: 800 96px/.95 "Archivo"; font-stretch: 125%; letter-spacing: -.01em; text-transform: uppercase; }
+  .h em { font-style: normal; color: var(--lime); }
+  .sub { margin-top: 24px; font: 500 30px/1.35 "Hanken Grotesk"; color: var(--mute); max-width: 1100px; }
+  .for { margin-top: 30px; display: inline-flex; gap: 12px; align-items: center; padding: 12px 22px; border-radius: 999px; background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); font: 600 22px/1 "Hanken Grotesk"; }
+  .for i { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); display: block; }
+  #end { background: radial-gradient(1000px 620px at 50% 46%, rgb(15 42 42 / .86), rgb(9 25 25 / .96)); }
+  #end .h { font-size: 84px; }
+  .url { margin-top: 36px; display: inline-flex; align-items: center; gap: 16px; padding: 22px 34px; border-radius: 14px; background: var(--lime); color: var(--ink); font: 800 34px/1 "Archivo"; font-stretch: 112%; letter-spacing: .01em; box-shadow: 0 24px 60px -20px rgb(141 198 63 / .55); }
+  .chips { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .chips span { padding: 11px 18px; border-radius: 999px; background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); font: 600 21px/1 "Hanken Grotesk"; color: var(--ivory); opacity: 0; }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage">
+  <div id="win">
+    <div id="bar"><div class="dots"><i></i><i></i><i></i></div><div id="url"></div><div style="width:46px"></div></div>
+    <div id="screen">
+      <img id="shot" alt="">
+      <div id="page"></div>
+    </div>
+  </div>
+</div>
+<div id="chap"><div class="n">1</div><div class="t">Theme button</div><div class="steps"></div></div>
+<div id="cap"></div>
+<div class="card" id="title">
+  <svg class="mark" viewBox="0 0 40 40"><path id="tb" stroke="#f4f1ea"/><path id="ta" stroke="#8dc63f"/></svg>
+  <div class="word">COALLIANCEX</div>
+  <div class="h">Theme <em>guide</em></div>
+  <div class="sub">Try every look of the new website, then pick your favourites.</div>
+  <div class="for"><i></i>Made for Fahad</div>
+</div>
+<div class="card" id="end">
+  <svg class="mark" viewBox="0 0 40 40" style="width:92px;height:92px"><path id="eb" stroke="#f4f1ea"/><path id="ea" stroke="#8dc63f"/></svg>
+  <div class="h" style="margin-top:28px">Your turn, <em>Fahad</em></div>
+  <div class="sub">Open the Theme button, try each look, then send us your picks.</div>
+  <div class="url">coalliancex.com/en/review</div>
+  <div class="chips"><span>Design</span><span>Colour</span><span>Logo</span><span>Home page</span><span>Hero background</span></div>
+</div>
+<script>
+const MARK_BODY_D = "M7 6 L17.237 13.962 M22.763 18.26 L25 20 L7 34";
+const MARK_ACCENT_D = "M33 6 L15 20 L17.237 21.74 M22.763 26.038 L33 34";
+for (const id of ['tb', 'eb']) document.getElementById(id).setAttribute('d', MARK_BODY_D);
+for (const id of ['ta', 'ea']) document.getElementById(id).setAttribute('d', MARK_ACCENT_D);
+
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);    // ease in-out
+const out = (x) => 1 - Math.pow(1 - x, 3);                                         // ease out
+const win = (t, a, b, fi = 0.35, fo = 0.3) => clamp(Math.min((t - a) / fi, (b - t) / fo));  // 0..1 visibility in [a,b]
+window.__errs = [];
+window.addEventListener('error', (e) => window.__errs.push(String(e.message)));
+
+let TL, FR, EV, DUR;
+// stage geometry: page css px -> stage px
+const SX = 120, SY = 86, K = 1.05;
+const P = (x, y) => [SX + x * K, SY + y * K];
+
+// ---------- data helpers ----------
+const mark = (name, t) => { let best = null; for (const m of EV.marks) if (m[1] === name && m[2] && (best === null || Math.abs(m[0] - t) < Math.abs(best[0] - t))) best = m; return best ? best[2] : null; };
+const clip = (id) => TL.clips.find((c) => c.id === id);
+const W = (id, w, n = 0) => { const ws = clip(id).words.filter((x) => x[0].toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(w)); return ws[n][1]; };
+
+// ---------- frames ----------
+const shot = $('#shot');
+let curFrame = -1;
+function frameAt(t) { let lo = 0, hi = FR.length - 1, r = 0; while (lo <= hi) { const m = (lo + hi) >> 1; if (FR[m][1] <= t) { r = m; lo = m + 1; } else hi = m - 1; } return r; }
+async function showFrame(t) {
+  const i = frameAt(t); if (i === curFrame) return; curFrame = i;
+  shot.src = 'frames/' + FR[i][0];
+  try { await shot.decode(); } catch (e) { window.__errs.push('decode ' + FR[i][0]); }
+}
+
+// ---------- cursor ----------
+const page = $('#page');
+const cur = document.createElement('div'); cur.id = 'cursor';
+cur.innerHTML = '<svg viewBox="0 0 30 30" width="30" height="30"><path d="M4 3 L4 24 L9.6 18.8 L13.4 27 L17.2 25.3 L13.5 17.3 L21 17.3 Z" fill="#fff" stroke="#0f2a2a" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+page.appendChild(cur);
+const ripples = [];
+function cursorAt(t) {
+  const c = EV.cursor; if (!c.length || t < c[0][0]) return null;
+  let lo = 0, hi = c.length - 1, r = 0; while (lo <= hi) { const m = (lo + hi) >> 1; if (c[m][0] <= t) { r = m; lo = m + 1; } else hi = m - 1; }
+  const a = c[r], b = c[r + 1]; if (!b || b[0] - a[0] > 0.1) return [a[1], a[2]];
+  const k = (t - a[0]) / (b[0] - a[0]); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+}
+
+// ---------- rings and tags (page space) ----------
+const items = [];
+function ring(a, b, rect, opts = {}) {
+  if (!rect) return; const el = document.createElement('div'); el.className = 'ring' + (opts.dim ? ' dim' : '');
+  const pad = opts.pad ?? 8; Object.assign(el.style, { left: rect[0] - pad + 'px', top: rect[1] - pad + 'px', width: rect[2] + pad * 2 + 'px', height: rect[3] + pad * 2 + 'px', borderRadius: (opts.r ?? 14) + 'px' });
+  page.appendChild(el); items.push({ el, a, b, kind: 'ring' });
+}
+function tag(a, b, text, x, y, opts = {}) {
+  const el = document.createElement('div'); el.className = 'tag' + (opts.dark ? ' dark' : ''); el.textContent = text;
+  Object.assign(el.style, { left: x + 'px', top: y + 'px' }); if (opts.right) el.style.transform = 'translateX(-100%)';
+  page.appendChild(el); items.push({ el, a, b, kind: 'tag', right: !!opts.right });
+}
+
+// ---------- camera ----------
+// keyframes: at t, ease over d seconds to focus (page px) and zoom z
+const CAM = [];
+const cam = (t, x, y, z, d = 0.9) => CAM.push({ t, x, y, z, d });
+function camAt(t) {
+  let s = { x: 800, y: 432.4, z: 1 };
+  for (let i = 0; i < CAM.length; i++) {
+    const k = CAM[i]; if (t < k.t) break;
+    const p = io(clamp((t - k.t) / k.d));
+    s = { x: s.x + (k.x - s.x) * p, y: s.y + (k.y - s.y) * p, z: Math.exp(Math.log(s.z) + (Math.log(k.z) - Math.log(s.z)) * p) };
+    if (p < 1) { // a later keyframe starting mid-move starts from here
+      continue;
+    }
+  }
+  return s;
+}
+function applyCam(t) {
+  const c = camAt(t); let [fx, fy] = P(c.x, c.y); const z = c.z;
+  // keep the view inside the window when zoomed in
+  const hw = 960 / z, hh = 540 / z;
+  if (1680 * z > 1920) fx = clamp(fx, 120 + hw - 40 / z, 1800 - hw + 40 / z);
+  if (981 * z > 1080) fy = clamp(fy, 50 + hh - 30 / z, 1031 - hh + 30 / z);
+  $('#stage').style.transform = `translate(${960 - fx * z}px, ${540 - fy * z}px) scale(${z})`;
+  return z;
+}
+
+// ---------- captions ----------
+const SCRIPT = {
+  'cx-guide-01': 'Hi Fahad. This short guide shows you how to try every look of the new Coalliancex website, so you can choose the one you like best.',
+  'cx-guide-02': "It all starts with the Theme button, at the top of every page. On a big screen, it's this small colour square. Click it, and a panel opens with every option.",
+  'cx-guide-03': "Each choice shows at once, and it's saved in your browser, so only you see it.",
+  'cx-guide-04': 'First, the design. Freight is the new website, and Classic is the first one.',
+  'cx-guide-05': 'Pick Classic, and the same page opens in the first design. Switching back to Freight is just as easy.',
+  'cxg-06a': 'Next, the colour. There are four themes.', 'cxg-06-original': 'Original.', 'cxg-06-teal': 'Teal.', 'cxg-06-cobalt': 'Cobalt.', 'cxg-06-navy': 'And Navy.',
+  'cx-guide-07': 'Each theme repaints the whole website, and the panel stays open, so you can compare them side by side.',
+  'cx-guide-08': 'You can even try the logo. Next to the current one, there are seven new ideas, from A to G. Your pick shows in the header and the footer.',
+  'cxg-09a': 'On the home page, you can also choose how the website opens.', 'cxg-09-day': 'Day.', 'cxg-09-night': 'Night.', 'cxg-09-motion': 'Motion.', 'cxg-09-video': 'Or Video.',
+  'cxg-10a': 'Then pick the hero background. There are three films.', 'cxg-10-film': 'The 3D film.', 'cxg-10-first': 'The first film.', 'cxg-10-reel': 'And a stock reel.',
+  'cxg-11a': 'And four photos.', 'cxg-11-sea': 'A ship at sea.', 'cxg-11-deck': 'A container ship.', 'cxg-11-harbour': 'A harbour at dusk.', 'cxg-11-cranes': 'And cranes at dawn.',
+  'cx-guide-12': 'Your choices follow you to every page of the website.',
+  'cx-guide-13': 'When you have your favourites, open the design review page. Pick one option in each group, add a note if you like, and send your picks to us.',
+  'cx-guide-14': "We'll then take the website forward in the direction you choose, and fine tune every detail. Enjoy exploring!",
+};
+// list items are shown together with their lead line's group
+const GROUPS = [['cxg-06-original', 'cxg-06-teal', 'cxg-06-cobalt', 'cxg-06-navy'], ['cxg-09-day', 'cxg-09-night', 'cxg-09-motion', 'cxg-09-video'],
+  ['cxg-10-film', 'cxg-10-first', 'cxg-10-reel'], ['cxg-11-sea', 'cxg-11-deck', 'cxg-11-harbour', 'cxg-11-cranes']];
+let CHUNKS = [];
+function timedWords(c) {
+  const words = SCRIPT[c.id].split(/\s+/);
+  if (!c.words || !c.words.length) { // spread over the speech by length
+    const tot = words.reduce((s, w) => s + w.length + 1, 0); let acc = 0;
+    return words.map((w) => { const t = c.on + (c.off - c.on) * (acc / tot); acc += w.length + 1; return [w, t]; });
+  }
+  // map script characters onto the recogniser's word timeline
+  const ww = c.words; const wt = ww.reduce((s, w) => s + w[0].length + 1, 0);
+  const marks = []; let acc = 0; for (const w of ww) { marks.push([acc / wt, w[1]]); acc += w[0].length + 1; } marks.push([1, ww[ww.length - 1][2]]);
+  const tot = words.reduce((s, w) => s + w.length + 1, 0); acc = 0;
+  return words.map((w) => { const f = acc / tot; acc += w.length + 1; let i = 0; while (i < marks.length - 2 && marks[i + 1][0] <= f) i++;
+    const [fa, ta] = marks[i], [fb, tb] = marks[i + 1]; return [w, ta + (tb - ta) * ((f - fa) / Math.max(1e-6, fb - fa))]; });
+}
+function buildChunks() {
+  const grouped = new Set(GROUPS.flat());
+  for (const c of TL.clips) {
+    if (grouped.has(c.id)) continue;
+    const tw = timedWords(c); let cur = [];
+    const flush = (end) => { if (cur.length) CHUNKS.push({ words: cur, a: cur[0][1] - 0.12, b: end }); cur = []; };
+    tw.forEach(([w, t], i) => { cur.push([w, t]); const last = i === tw.length - 1; const stop = /[.!?]$/.test(w) || (/,$/.test(w) && cur.length >= 5) || cur.length >= 10;
+      if (stop || last) flush(last ? c.off + 0.25 : tw[i + 1][1] - 0.05); });
+  }
+  for (const g of GROUPS) {
+    const cs = g.map(clip); const words = cs.flatMap((c) => timedWords(c));
+    CHUNKS.push({ words, a: cs[0].on - 0.12, b: cs[cs.length - 1].off + 0.35 });
+  }
+  CHUNKS.sort((x, y) => x.a - y.a);
+  for (let i = 0; i < CHUNKS.length - 1; i++) CHUNKS[i].b = Math.min(CHUNKS[i].b, CHUNKS[i + 1].a);
+}
+const capEl = $('#cap'); let capShown = null;
+function captions(t) {
+  const ch = CHUNKS.find((c) => t >= c.a && t < c.b);
+  if (!ch || t > TL.clips.at(-1).off + 0.3) { capEl.style.opacity = 0; return; }
+  if (capShown !== ch) { capEl.innerHTML = ch.words.map(([w]) => `<span>${w}</span>`).join(' '); capShown = ch; }
+  const spans = capEl.children; let k = -1; ch.words.forEach(([, wt], i) => { if (t >= wt) k = i; });
+  for (let i = 0; i < spans.length; i++) spans[i].className = i < k ? 'said' : i === k ? 'now' : '';
+  capEl.style.opacity = clamp((t - ch.a) / 0.15) * clamp((ch.b - t) / 0.12 + (CHUNKS.some((c) => c.a >= ch.b - 0.01 && c.a - ch.b < 0.3) ? 1 : 0));
+}
+
+// ---------- chapters ----------
+const CH = [];
+function chapter(t) {
+  const c = [...CH].reverse().find((x) => t >= x.a);
+  const el = $('#chap'); if (!c || t > c.b) { el.style.opacity = 0; return; }
+  el.style.opacity = win(t, c.a, c.b, 0.35, 0.3);
+  el.querySelector('.n').textContent = c.n; el.querySelector('.t').textContent = c.title;
+  const steps = el.querySelector('.steps'); if (steps.children.length !== CH.length) steps.innerHTML = CH.map(() => '<i></i>').join('');
+  [...steps.children].forEach((s, i) => s.classList.toggle('on', i < c.n));
+  const k = out(clamp((t - c.a) / 0.45)); el.style.transform = `translateY(${(1 - k) * -14}px)`;
+}
+
+// ---------- the timeline ----------
+function build() {
+  buildChunks();
+  const on = (id) => clip(id).on, off = (id) => clip(id).off;
+  const clickT = EV.clicks.map((c) => c[0]);
+  const clickAfter = (t) => clickT.find((x) => x >= t - 0.05);
+  // chapters
+  const chap = (a, b, title) => CH.push({ a, b, title, n: CH.length + 1 });
+  chap(on('cx-guide-02') - 0.3, on('cx-guide-04') - 0.5, 'Theme button');
+  chap(on('cx-guide-04') - 0.4, on('cxg-06a') - 0.5, 'Design');
+  chap(on('cxg-06a') - 0.4, on('cx-guide-08') - 0.5, 'Colour');
+  chap(on('cx-guide-08') - 0.4, on('cxg-09a') - 0.5, 'Logo');
+  chap(on('cxg-09a') - 0.4, on('cxg-10a') - 0.5, 'Home page');
+  chap(on('cxg-10a') - 0.4, on('cx-guide-12') - 0.5, 'Hero background');
+  chap(on('cx-guide-12') - 0.4, on('cx-guide-13') - 0.5, 'Every page');
+  chap(on('cx-guide-13') - 0.4, on('cx-guide-14') - 0.3, 'Your picks');
+
+  const tb = mark('themeBtn', 15.6), panel = mark('panel', 17.2);
+  // 01 title: slow push while the title card shows
+  cam(0, 800, 432, 1.0, 0.1); cam(0.2, 800, 420, 1.06, 9);
+  // 02 Theme button
+  const tTheme = W('cx-guide-02', 'theme');
+  cam(tTheme - 0.2, tb[0] + 19 - 230, tb[1] + 120, 2.15, 1.2);
+  ring(tTheme + 0.1, clickAfter(W('cx-guide-02', 'click')) + 0.1, tb, { pad: 7, r: 12 });
+  tag(tTheme + 0.25, clickAfter(W('cx-guide-02', 'click')), 'Theme button', tb[0] + tb[2] + 4, tb[1] + tb[3] + 18, { right: true });
+  const tClick = clickAfter(W('cx-guide-02', 'click'));
+  cam(tClick + 0.05, panel[0] + panel[2] / 2 - 120, panel[1] + 330, 1.45, 1.0);
+  ring(tClick + 0.45, on('cx-guide-03') - 0.1, panel, { pad: 6, r: 18, dim: true });
+  tag(tClick + 0.6, on('cx-guide-03') - 0.1, 'Every option, one panel', panel[0] - 16, panel[1] + 40, { right: true });
+  // 03 saved
+  tag(on('cx-guide-03') + 1.6, off('cx-guide-03') + 0.3, 'Saved in your browser · only you see it', panel[0] - 16, panel[1] + 330, { right: true, dark: true });
+  // 04 design
+  const gD = mark('g:Design', 28.2);
+  cam(on('cx-guide-04') - 0.2, gD[0] + 40, gD[1] + 210, 1.85, 1.0);
+  ring(W('cx-guide-04', 'design'), clickAfter(W('cx-guide-05', 'classic')), gD, { pad: 8, dim: true });
+  tag(W('cx-guide-04', 'freight'), W('cx-guide-04', 'classic') - 0.1, 'Freight · the new site', gD[0] - 16, gD[1] + 30, { right: true });
+  tag(W('cx-guide-04', 'classic'), clickAfter(W('cx-guide-05', 'classic')), 'Classic · the first site', gD[0] - 16, gD[1] + 30, { right: true });
+  // 05 Classic and back
+  const tCl = clickAfter(W('cx-guide-05', 'classic'));
+  cam(tCl + 0.1, 800, 432, 1.0, 1.0);
+  tag(tCl + 0.9, W('cx-guide-05', 'switching') - 0.1, 'Classic design', 70, 150, { dark: true });
+  const tCb = mark('themeBtn', W('cx-guide-05', 'design') + 0.1);
+  const p2 = mark('panel', W('cx-guide-05', 'freight'));
+  if (p2) cam(W('cx-guide-05', 'switching') + 0.1, p2[0] + p2[2] / 2 - 100, p2[1] + 200, 1.5, 0.9);
+  const tFr = clickAfter(W('cx-guide-05', 'freight'));
+  cam(tFr + 0.1, 800, 432, 1.0, 0.9);
+  tag(tFr + 1.0, on('cxg-06a') - 0.2, 'Back to Freight', 70, 150, { dark: true });
+  // 06 colour
+  const gC = mark('g:Colour', on('cxg-06a') + 1.2);
+  cam(on('cxg-06a') + 0.5, 700, 420, 1.18, 1.1);
+  ring(on('cxg-06a') + 1.3, on('cx-guide-07') + 0.4, gC, { pad: 8 });
+  tag(on('cxg-06a') + 1.4, on('cx-guide-07') + 0.4, 'Colour · 4 themes', gC[0] - 16, gC[1] + 40, { right: true });
+  // 07 whole site repaints
+  cam(on('cx-guide-07') + 0.2, 800, 432, 1.0, 1.2);
+  tag(W('cx-guide-07', 'repaints') + 0.3, W('cx-guide-07', 'panel') - 0.1, 'The whole site changes colour', 70, 150, { dark: true });
+  ring(W('cx-guide-07', 'panel'), W('cx-guide-07', 'compare') - 0.1, panel, { pad: 6, r: 18 });
+  tag(W('cx-guide-07', 'panel') + 0.15, W('cx-guide-07', 'compare') - 0.1, 'The panel stays open', panel[0] - 16, panel[1] + 40, { right: true });
+  // 08 logo
+  const gL = mark('g:Logo', on('cx-guide-08') + 0.5), hl = mark('headerLogo', W('cx-guide-08', 'header'));
+  cam(on('cx-guide-08') + 0.1, 690, 370, 1.16, 1.0);
+  ring(W('cx-guide-08', 'logo'), W('cx-guide-08', 'header') - 0.1, gL, { pad: 8 });
+  tag(W('cx-guide-08', 'logo') + 0.15, W('cx-guide-08', 'header') - 0.1, 'Logo · current + 7 ideas', gL[0] - 16, gL[1] + 40, { right: true });
+  cam(W('cx-guide-08', 'header') - 0.25, hl[0] + 260, hl[1] + 120, 2.3, 0.8);
+  ring(W('cx-guide-08', 'header') + 0.2, off('cx-guide-08') + 0.4, hl, { pad: 10, r: 10 });
+  tag(W('cx-guide-08', 'header') + 0.35, off('cx-guide-08') + 0.4, 'Your pick shows here', hl[0] + hl[2] + 22, hl[1] - 4);
+  cam(off('cx-guide-08') + 0.3, 760, 432, 1.08, 1.0);
+  // 09 home page opening
+  const gH = mark('g:Home page', on('cxg-09a') + 2.5);
+  ring(on('cxg-09a') + 2.4, off('cxg-09-video') + 0.6, gH, { pad: 8 });
+  tag(on('cxg-09a') + 2.5, off('cxg-09-video') + 0.6, 'Home page · 4 openings', gH[0] - 16, gH[1] + 28, { right: true });
+  // 10, 11 hero background
+  const gB = mark('g:Hero background', on('cxg-10a') + 1.2);
+  ring(on('cxg-10a') + 1.3, off('cxg-11-cranes') + 0.3, gB, { pad: 8 });
+  tag(on('cxg-10a') + 1.4, on('cxg-11a'), 'Hero background · 3 films', gB[0] - 16, gB[1] + 24, { right: true });
+  tag(on('cxg-11a'), off('cxg-11-cranes') + 0.3, 'Hero background · 4 photos', gB[0] - 16, gB[1] + 24, { right: true });
+  cam(on('cxg-10a'), 800, 432, 1.0, 1.0);
+  // 12 every page
+  tag(on('cx-guide-12') + 1.2, off('cx-guide-12') + 0.6, 'Same choices on every page', 70, 150, { dark: true });
+  // 13 review page
+  const tRev = W('cx-guide-13', 'open') + 0.3;
+  tag(tRev + 0.6, W('cx-guide-13', 'pick') - 0.5, 'Design review page', 70, 150, { dark: true });
+  const notes = mark('#review-notes', W('cx-guide-13', 'note') + 0.4), copy = mark('copyBtn', W('cx-guide-13', 'note') + 0.4);
+  if (notes) { ring(W('cx-guide-13', 'note'), W('cx-guide-13', 'send') - 0.05, notes, { pad: 8 }); }
+  if (copy) { ring(W('cx-guide-13', 'send'), off('cx-guide-13') + 0.8, copy, { pad: 8, r: 12 }); tag(W('cx-guide-13', 'send') + 0.15, off('cx-guide-13') + 0.8, 'Send us your picks', copy[0], copy[1] - 58); }
+  // 14 outro
+  cam(on('cx-guide-14') - 0.6, 800, 432, 0.92, 1.6);
+
+  // clicks: ripples
+  for (const [t, x, y] of EV.clicks) { const r = document.createElement('div'); r.className = 'ripple'; r.style.left = x + 'px'; r.style.top = y + 'px'; page.appendChild(r); ripples.push({ el: r, t }); }
+  DUR = TL.end;
+  // url bar
+  window.__urlAt = (t) => (t >= tRev ? ['coalliancex.com', '/en/review'] : t >= clickAfter(W('cx-guide-12', 'follow')) + 0.2 ? ['coalliancex.com', '/en/about'] : ['coalliancex.com', '/en']);
+}
+
+function render(t) {
+  const z = applyCam(t);
+  const ts = clamp(1.3 / z, 0.72, 1.6); // labels keep a steady size on screen
+  const [host, pth] = window.__urlAt(t); $('#url').innerHTML = `<b>${host}</b>${pth}`;
+  // cursor
+  const c = cursorAt(t); const clickNear = EV.clicks.find((k) => t >= k[0] && t - k[0] < 0.18);
+  if (c) { cur.style.opacity = clamp((t - EV.cursor[0][0]) / 0.3) * (1 - clamp((t - (TL.clips.at(-1).on - 0.4)) / 0.4));
+    cur.style.transform = `translate(${c[0] - 3}px, ${c[1] - 3}px) scale(${clickNear ? 0.82 : 1.15})`; } else cur.style.opacity = 0;
+  for (const r of ripples) { const k = (t - r.t) / 0.55; r.el.style.opacity = k >= 0 && k <= 1 ? (1 - k) * 0.9 : 0; r.el.style.transform = `scale(${0.3 + out(clamp(k)) * 0.9})`; }
+  for (const it of items) { const v = win(t, it.a, it.b, 0.3, 0.25); it.el.style.opacity = v;
+    const k = out(clamp((t - it.a) / 0.4));
+    if (it.kind === 'ring') it.el.style.transform = `scale(${1.06 - 0.06 * k})`;
+    else { it.el.style.transformOrigin = it.right ? '100% 50%' : '0 50%'; it.el.style.transform = `${it.right ? 'translateX(-100%) ' : ''}translateY(${(1 - k) * 10}px) scale(${ts})`; } }
+  chapter(t); captions(t);
+  // title card
+  const tt = $('#title'); const tv = t < 0.05 ? 1 : 1 - clamp((t - 4.6) / 0.9); tt.style.opacity = tv;
+  const draw = clamp((t - 0.15) / 1.1); for (const id of ['tb', 'ta']) { const p = document.getElementById(id); p.style.strokeDasharray = 60; p.style.strokeDashoffset = 60 * (1 - out(draw)); }
+  [...tt.children].forEach((el, i) => { if (i === 0) return; const k = out(clamp((t - 0.35 - i * 0.18) / 0.6)); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * 18}px)`; });
+  // end card
+  const ea = clip('cx-guide-14').on + 0.2, ee = $('#end'); ee.style.opacity = out(clamp((t - ea) / 0.8));
+  const ed = clamp((t - ea - 0.2) / 1.1); for (const id of ['eb', 'ea']) { const p = document.getElementById(id); p.style.strokeDasharray = 60; p.style.strokeDashoffset = 60 * (1 - out(ed)); }
+  [...ee.children].forEach((el, i) => { if (i === 0 || el.classList.contains('chips')) return; const k = out(clamp((t - ea - 0.3 - i * 0.2) / 0.6)); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * 18}px)`; });
+  [...ee.querySelectorAll('.chips span')].forEach((s, i) => { const k = out(clamp((t - ea - 1.6 - i * 0.14) / 0.5)); s.style.opacity = k; s.style.transform = `translateY(${(1 - k) * 12}px)`; });
+  $('#stage').style.filter = t > ea ? `blur(${out(clamp((t - ea) / 0.8)) * 6}px)` : (t < 5.4 ? `blur(${(1 - clamp((t - 4.4) / 1)) * 6}px)` : 'none');
+}
+
+window.__seek = async (t) => { await showFrame(t); render(t); await new Promise((r) => requestAnimationFrame(() => r())); };
+window.__meta = () => ({ duration: DUR, cuts: CH.map((c) => c.a), events: [...EV.clicks.map((c) => ({ t: c[0], kind: 'tick' })), ...CH.map((c) => ({ t: c.a, kind: 'whoosh' })), { t: clip('cx-guide-14').on + 0.3, kind: 'chime' }] });
+window.__cover = () => window.__seek(2.6);
+(async () => {
+  try {
+    [TL, FR, EV] = await Promise.all(['timeline.json', 'frames.json', 'events.json'].map((f) => fetch(f).then((r) => r.json())));
+    build(); await document.fonts.ready; await window.__seek(+(new URLSearchParams(location.search).get('t') || 0));
+    window.__ready = true;
+  } catch (e) { window.__errs.push(String(e && e.stack || e)); window.__ready = true; }
+})();
+</script>
+</body>
+</html>

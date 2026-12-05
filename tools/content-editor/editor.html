@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coalliancex website content</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* VOICE: a calm working tool for a client: precise, quiet, no decoration.
+   IDEA: the site's own copy deck: every line of the website, page by page, as an editable proof.
+   PICTURE: the editing list itself, open at the first page; the brand band carries the logo.
+   COLOUR and TYPE: Coalliancex ink #0f2a2a and ivory, lime #8dc63f as the one signal for "changed"; Archivo wide titles, Hanken Grotesk text.
+   LAYOUT: brand band, sticky tool bar (search, filter, count, actions), page list on the left above 900px, fields in one calm column. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef2f1,#071414);--paper:light-dark(#ffffff,#0d1f1f);--ink:light-dark(#0f2a2a,#e6efed);
+  --mute:light-dark(#4f5e5a,#9db5b0);--line:light-dark(#d6dfdc,#1f3534);--band:#0f2a2a;--lime:#8dc63f;
+  --teal:light-dark(#006666,#8dc63f);--changed:light-dark(#f4f9ea,#13261a);--warn:light-dark(#8a4b00,#f2b65a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,"Hanken Grotesk",sans-serif;font-stretch:118%;font-weight:750;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.band{background:var(--band);color:#eef2f1;padding:clamp(24px,4vw,44px) max(5vw,16px) clamp(20px,3vw,32px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.22em;font-size:14px;text-transform:uppercase}
+.brand svg{width:30px;height:30px}
+.band h1{font-size:clamp(30px,4.4vw,48px);margin-top:28px}
+.band p{max-width:66ch;margin:14px 0 0;color:#c9d6d3}
+.mode{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 14px;border-radius:999px;background:#18393a;font-size:14px}
+.mode i{width:9px;height:9px;border-radius:50%;background:#9db5b0;flex:none}
+.mode.live i{background:var(--lime)}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px max(5vw,16px);background:var(--paper);border-bottom:1px solid var(--line)}
+.bar input[type=search]{flex:1 1 220px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.chk{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 6px;font-size:15px;white-space:nowrap}
+.chk input{width:18px;height:18px;accent-color:var(--teal)}
+.count{font-size:15px;color:var(--mute);white-space:nowrap}
+.count b{color:var(--ink)}
+.btn{height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:15px;white-space:nowrap}
+.btn.main{background:var(--band);color:#eef2f1;border-color:var(--band)}
+.btn:active{transform:scale(.97)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 120px}
+nav ul{list-style:none;margin:0;padding:0;position:sticky;top:84px}
+nav a{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:8px;color:inherit;text-decoration:none;font-size:15px}
+nav a:hover{background:var(--paper)}
+nav a span:last-child{color:var(--mute);font-variant-numeric:tabular-nums}
+nav a.has span:last-child{color:var(--teal);font-weight:600}
+section{margin-bottom:44px;scroll-margin-top:90px}
+section h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}
+.sub{color:var(--mute);font-size:15px;margin:0 0 18px}
+.f{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.f.on{background:var(--changed);border-color:var(--teal);box-shadow:inset 4px 0 0 var(--lime)}
+.f label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px;margin-bottom:8px}
+.f label small{font-weight:400;color:var(--mute);font-size:13px;overflow-wrap:anywhere;text-align:right}
+textarea{display:block;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;line-height:1.5;resize:vertical;field-sizing:content}
+.was{display:none;gap:12px;align-items:flex-start;justify-content:space-between;margin-top:10px;font-size:14px;color:var(--mute)}
+.f.on .was{display:flex}
+.was q{quotes:none}
+.undo{flex:none;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:600}
+.st{font-size:13px;color:var(--mute);margin-top:6px;min-height:1em}
+.notes textarea{min-height:88px}
+.pv{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:8px;background:var(--band);color:#eef2f1;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.pv:hover{background:#18393a}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:18px}
+.head .sub{margin:0}
+.notes{border-style:dashed}
+.empty{padding:40px 0;color:var(--mute)}
+dialog{border:0;border-radius:14px;padding:0;width:min(720px,calc(100vw - 32px));background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgb(0 0 0/.35)}
+dialog::backdrop{background:rgb(5 22 22/.55)}
+.dlg{padding:24px}
+.dlg h2{font-size:26px}
+.dlg textarea{min-height:300px;margin-top:14px;font-size:14px;field-sizing:fixed}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--band);color:#eef2f1;padding:12px 18px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}nav ul{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}nav a{white-space:nowrap;background:var(--paper)}}
+@media(max-width:600px){.f label{flex-direction:column;gap:2px}.f label small{text-align:left}.bar .btn{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){.btn:active{transform:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 6 L17.237 13.962 M22.763 18.26 L25 20 L7 34" stroke="#eef2f1" stroke-width="2.6" stroke-linecap="square"/><path d="M33 6 L15 20 L17.237 21.74 M22.763 26.038 L33 34" stroke="#8dc63f" stroke-width="2.6" stroke-linecap="square"/></svg>
+    Coalliancex
+  </div>
+  <h1>Website content</h1>
+  <p>Every line of text on the website, page by page. Change the wording in any box; your changes are kept as you type, and the original stays visible under each change. Press <b>Preview</b> to see your changes on the real website, in place and outlined in green; only you see that preview. Add notes for anything that is not a simple text change. English only: we update the Polish, Dutch and French pages from your changes.</p>
+  <div class="mode" id="mode"><i></i><span id="modeText">Checking how changes are saved…</span></div>
+</header>
+
+<div class="bar">
+  <input type="search" id="q" placeholder="Search the text" aria-label="Search the text">
+  <label class="chk"><input type="checkbox" id="only"> Changed only</label>
+  <span class="count" id="count"></span>
+  <a class="pv" id="pvAll" data-g="home" href="https://coalliancex.com/en" target="_blank" rel="noopener">Preview</a>
+  <button class="btn" id="copyBtn" type="button">Copy changes</button>
+  <button class="btn" id="dlBtn" type="button" hidden>Download</button>
+  <button class="btn main" id="doneBtn" type="button">I've finished</button>
+</div>
+
+<div class="wrap">
+  <nav aria-label="Pages"><ul id="nav"></ul></nav>
+  <main id="main"></main>
+</div>
+
+<dialog id="dlg"><div class="dlg">
+  <h2 id="dlgTitle">Your changes</h2>
+  <p id="dlgText" class="sub"></p>
+  <textarea id="dlgOut" readonly aria-label="Your changes as text"></textarea>
+  <div class="row">
+    <button class="btn main" id="dlgCopy" type="button">Copy</button>
+    <button class="btn" id="dlgDl" type="button" hidden>Download file</button>
+    <button class="btn" id="dlgClose" type="button">Close</button>
+    <span class="st" id="dlgSt"></span>
+  </div>
+</div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="data">/*DATA*/{}</script>
+<script>
+{
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const ORIG = {}, ROW = {};
+for (const r of DATA.rows) { ORIG[r.k] = r.t; ROW[r.k] = r; }
+const GROUP = Object.fromEntries(DATA.groups.map(g => [g.id, g.title]));
+const LS = "cx-content-edits-v1";
+// Where each group lives on the website, for its Preview link (the site shows the changes from the link: src/components/content-preview).
+const SITE = "https://coalliancex.com/en";
+const ROUTE = { home: "", about: "/about", trade: "/trade", "trade-food": "/trade/food", "trade-medical": "/trade/medical",
+  "trade-electronics": "/trade/electronic-components", "trade-larp": "/trade/larp-historical-goods", sustainability: "/sustainability",
+  portfolio: "/portfolio", presence: "/global-presence", partnerships: "/partnerships", contact: "/contact", site: "", seo: "", legal: "/legal" };
+const $ = id => document.getElementById(id);
+
+// State: what the shared store holds, and what this browser holds that is not saved there.
+let shared = { edits: {}, notes: {} }, local = { edits: {}, notes: {} };
+try { local = Object.assign({ edits: {}, notes: {} }, JSON.parse(localStorage.getItem(LS) || "{}")); } catch (e) {}
+const keepLocal = () => { try { localStorage.setItem(LS, JSON.stringify(local)); } catch (e) {} };
+let db = null, canWrite = false, downloads = null;
+
+const valueOf = k => (k in local.edits ? local.edits[k] : k in shared.edits ? shared.edits[k] : ORIG[k]);
+const noteOf = g => (g in local.notes ? local.notes[g] : shared.notes[g] || "");
+const changed = () => DATA.rows.filter(r => valueOf(r.k) !== r.t);
+const docId = k => k.replace(/\[/g, "~").replace(/\]/g, "").replace(/[^A-Za-z0-9_.~:@+-]/g, "_");
+
+// ---- render (once); later updates touch only values and states ----
+const main = $("main"), nav = $("nav");
+const fieldEls = {};
+for (const g of DATA.groups) {
+  const rows = DATA.rows.filter(r => r.g === g.id);
+  if (!rows.length) continue;
+  const li = document.createElement("li");
+  li.innerHTML = '<a><span></span><span></span></a>';
+  const a = li.firstChild; a.href = "#" + g.id; a.firstChild.textContent = g.title; a.dataset.g = g.id;
+  nav.appendChild(li);
+  const sec = document.createElement("section");
+  sec.id = g.id;
+  sec.innerHTML = '<div class="head"><div><h2></h2><p class="sub"></p></div><a class="pv" target="_blank" rel="noopener">Preview this page</a></div>';
+  sec.querySelector("h2").textContent = g.title;
+  sec.querySelector(".sub").textContent = rows.length + " lines of text";
+  const pv = sec.querySelector(".pv"); pv.dataset.g = g.id; pv.href = SITE + (ROUTE[g.id] || "");
+  for (const r of rows) {
+    const f = document.createElement("div");
+    f.className = "f"; f.dataset.k = r.k;
+    const id = "f-" + docId(r.k);
+    f.innerHTML = '<label><span></span><small></small></label><textarea rows="1"></textarea><div class="was"><span>Was: <q></q></span><button class="undo" type="button">Undo</button></div><div class="st"></div>';
+    const lab = f.firstChild; lab.htmlFor = id; lab.firstChild.textContent = r.l; lab.lastChild.textContent = r.k;
+    const ta = f.children[1]; ta.id = id; ta.value = valueOf(r.k);
+    f.querySelector("q").textContent = r.t;
+    sec.appendChild(f);
+    fieldEls[r.k] = f;
+  }
+  const n = document.createElement("div");
+  n.className = "f notes"; n.dataset.g = g.id;
+  n.innerHTML = '<label><span>Notes on this page</span><small>Optional</small></label><textarea placeholder="Anything else: a section to remove, a photo to change, a fact to check…"></textarea><div class="st"></div>';
+  n.firstChild.htmlFor = "n-" + g.id; n.children[1].id = "n-" + g.id; n.children[1].value = noteOf(g.id);
+  sec.appendChild(n);
+  main.appendChild(sec);
+}
+
+function refresh() {
+  const list = changed();
+  $("count").innerHTML = "<b></b> changed";
+  $("count").firstChild.textContent = list.length;
+  const per = {};
+  for (const r of list) per[r.g] = (per[r.g] || 0) + 1;
+  for (const a of nav.querySelectorAll("a")) {
+    const n = per[a.dataset.g] || 0;
+    a.lastChild.textContent = n ? n + " changed" : "";
+    a.classList.toggle("has", n > 0);
+  }
+  for (const [k, f] of Object.entries(fieldEls)) f.classList.toggle("on", valueOf(k) !== ORIG[k]);
+  filter();
+  updateLinks();
+}
+
+// The changed lines as [was, now] pairs, compressed into the Preview links.
+async function packed() {
+  const pairs = changed().map(r => [r.t, valueOf(r.k)]);
+  if (!pairs.length) return "";
+  let bytes = new TextEncoder().encode(JSON.stringify({ v: 1, e: pairs })), tag = "j.";
+  if (window.CompressionStream) {
+    try { bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()); tag = "z."; } catch (e) {}
+  }
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return tag + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+let packTimer;
+function updateLinks() {
+  clearTimeout(packTimer);
+  packTimer = setTimeout(async () => {
+    const p = await packed();
+    for (const a of document.querySelectorAll("a.pv")) a.href = SITE + (ROUTE[a.dataset.g] || "") + (p ? "#cx-preview=" + p : "");
+  }, 250);
+}
+
+function filter() {
+  const q = $("q").value.trim().toLowerCase(), only = $("only").checked;
+  let any = false;
+  for (const sec of main.querySelectorAll("section")) {
+    let shown = 0;
+    for (const f of sec.querySelectorAll(".f[data-k]")) {
+      const k = f.dataset.k, v = valueOf(k);
+      const hit = (!q || (v + " " + ORIG[k] + " " + ROW[k].l).toLowerCase().includes(q)) && (!only || v !== ORIG[k]);
+      f.hidden = !hit; if (hit) shown++;
+    }
+    const notes = sec.querySelector(".notes");
+    notes.hidden = !!q || (only && !noteOf(notes.dataset.g));
+    sec.hidden = !shown && notes.hidden;
+    if (!sec.hidden) any = true;
+  }
+  let e = $("empty");
+  if (!any && !e) { e = document.createElement("p"); e.id = "empty"; e.className = "empty"; main.appendChild(e); }
+  if (e) { e.textContent = only ? "No changes yet." : "Nothing matches the search."; e.hidden = any; }
+}
+
+// ---- saving: one write at a time per line, after a short pause in typing ----
+const timers = {}, chains = {};
+function status(el, text) { el.querySelector(".st").textContent = text; }
+function queue(path, write, el) {
+  chains[path] = (chains[path] || Promise.resolve()).then(write).then(
+    () => status(el, "Saved"),
+    e => {
+      if (e && e.code === "invalid_argument") { setMode(false); status(el, "Kept in this browser"); }
+      else status(el, "Not saved yet: kept in this browser");
+    });
+}
+function saveLine(k, el) {
+  const v = local.edits[k];
+  if (!canWrite || !db) { status(el, "Kept in this browser"); return; }
+  status(el, "Saving…");
+  const ref = db.doc("edits/" + docId(k));
+  queue(ref.path, async () => {
+    if (v === undefined || v === ORIG[k]) await ref.delete();
+    else await ref.set({ key: k, text: v, at: new Date().toISOString() });
+    if (local.edits[k] === v) { delete local.edits[k]; keepLocal(); }
+  }, el);
+}
+function saveNote(g, el) {
+  const v = local.notes[g];
+  if (!canWrite || !db) { status(el, "Kept in this browser"); return; }
+  status(el, "Saving…");
+  const ref = db.doc("notes/" + g);
+  queue(ref.path, async () => {
+    if (!v) await ref.delete(); else await ref.set({ page: g, text: v, at: new Date().toISOString() });
+    if (local.notes[g] === v) { delete local.notes[g]; keepLocal(); }
+  }, el);
+}
+
+main.addEventListener("input", e => {
+  const ta = e.target; if (ta.tagName !== "TEXTAREA") return;
+  const f = ta.closest(".f");
+  if (f.dataset.k) {
+    const k = f.dataset.k;
+    local.edits[k] = ta.value; keepLocal();
+    f.classList.toggle("on", ta.value !== ORIG[k]);
+    clearTimeout(timers[k]); timers[k] = setTimeout(() => { saveLine(k, f); refreshCounts(); }, 700);
+  } else {
+    const g = f.dataset.g;
+    local.notes[g] = ta.value; keepLocal();
+    clearTimeout(timers["n:" + g]); timers["n:" + g] = setTimeout(() => saveNote(g, f), 900);
+  }
+});
+let countTimer;
+function refreshCounts() { clearTimeout(countTimer); countTimer = setTimeout(refresh, 150); }
+main.addEventListener("click", e => {
+  const b = e.target.closest(".undo"); if (!b) return;
+  const f = b.closest(".f"), k = f.dataset.k, ta = f.querySelector("textarea");
+  ta.value = ORIG[k]; local.edits[k] = ORIG[k]; keepLocal();
+  saveLine(k, f); refresh(); ta.focus();
+});
+$("q").addEventListener("input", filter);
+$("only").addEventListener("change", filter);
+
+// ---- the changes as text and as a file ----
+function report() {
+  const list = changed(), lines = [];
+  lines.push("Coalliancex website content: changes", "");
+  let g = null;
+  for (const r of list) {
+    if (r.g !== g) { g = r.g; lines.push("== " + GROUP[g] + " ==", ""); }
+    lines.push(r.l + "  [" + r.k + "]", "Was: " + r.t, "Now: " + valueOf(r.k), "");
+  }
+  const notes = DATA.groups.map(x => [x.title, noteOf(x.id)]).filter(x => x[1].trim());
+  if (notes.length) { lines.push("== Notes ==", ""); for (const [t, n] of notes) lines.push(t + ": " + n, ""); }
+  if (!list.length && !notes.length) lines.push("No changes yet.");
+  return { text: lines.join("\n"), count: list.length, notes: notes.length };
+}
+function fileData() {
+  return JSON.stringify({ site: "coalliancex.com", language: "en", exported: new Date().toISOString(),
+    changes: changed().map(r => ({ key: r.k, page: GROUP[r.g], field: r.l, was: r.t, now: valueOf(r.k) })),
+    notes: Object.fromEntries(DATA.groups.map(x => [x.id, noteOf(x.id)]).filter(x => x[1].trim())) }, null, 2);
+}
+function openReport(title, text) {
+  const r = report();
+  $("dlgTitle").textContent = title;
+  const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
+  $("dlgText").textContent = text || (plural(r.count, "changed line", "changed lines") + (r.notes ? " and " + plural(r.notes, "note", "notes") : "") + ". Copy this and send it to Deepak by email or WhatsApp" + (downloads ? ", or download it as a file." : "."));
+  $("dlgOut").value = r.text; $("dlgSt").textContent = "";
+  $("dlg").showModal();
+}
+async function copyText(text, st) {
+  try { await navigator.clipboard.writeText(text); st("Copied"); }
+  catch (e) { $("dlgOut").focus(); $("dlgOut").select(); st("Selected: press Ctrl+C (Cmd+C on a Mac) to copy"); }
+}
+async function download(st) {
+  if (!downloads) return;
+  const d = new Date(), stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  try { await downloads.save({ filename: "coalliancex-content-" + stamp + ".json", data: fileData() }); st("Downloaded"); }
+  catch (e) { st("The download did not go through: use Copy instead"); }
+}
+const toast = t => { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2600); };
+$("copyBtn").addEventListener("click", () => openReport("Your changes"));
+$("dlBtn").addEventListener("click", () => download(toast));
+$("dlgCopy").addEventListener("click", () => copyText($("dlgOut").value, t => ($("dlgSt").textContent = t)));
+$("dlgDl").addEventListener("click", () => download(t => ($("dlgSt").textContent = t)));
+$("dlgClose").addEventListener("click", () => $("dlg").close());
+$("doneBtn").addEventListener("click", async () => {
+  if (canWrite && db) {
+    try {
+      await db.doc("status/review").set({ finished: true, changes: changed().length, at: new Date().toISOString() });
+      openReport("Thank you", "Your changes are saved on this page and Deepak can see them. Below is a copy for your records.");
+      return;
+    } catch (e) { setMode(false); }
+  }
+  openReport("Send your changes", "Your changes are kept in this browser. Copy them below and send them to Deepak by email or WhatsApp" + (downloads ? ", or download the file and send that." : "."));
+});
+
+function setMode(live) {
+  canWrite = live;
+  $("mode").classList.toggle("live", live);
+  $("modeText").textContent = live
+    ? "Changes save automatically: Deepak sees them as you type."
+    : "Changes are kept in this browser. When you finish, press “I've finished” to copy them and send them to Deepak.";
+}
+setMode(false);
+refresh();
+
+// ---- shared store, if this view has one ----
+(async () => {
+  const c = window.claude;
+  if (!c || !c.use) return;
+  const [dbNs, user, dl] = await Promise.all([c.use("db"), c.use("user"), c.use("downloads")]);
+  if (dl) { downloads = dl; $("dlBtn").hidden = false; $("dlgDl").hidden = false; }
+  if (!dbNs) return;
+  db = dbNs;
+  let may = null;
+  try { may = user ? await user.can("data.write") : null; } catch (e) {}
+  setMode(may !== false);
+  const late = setTimeout(() => toast("Saved changes could not be loaded yet"), 10000);
+  db.collection("edits").onSnapshot(snap => {
+    clearTimeout(late);
+    const next = {};
+    for (const d of snap.docs) { const x = d.data(); if (x && typeof x.key === "string" && typeof x.text === "string" && x.key in ORIG) next[x.key] = x.text; }
+    shared.edits = next;
+    for (const [k, f] of Object.entries(fieldEls)) { const ta = f.querySelector("textarea"); if (document.activeElement !== ta && !(k in local.edits)) ta.value = valueOf(k); }
+    refresh();
+  }, () => clearTimeout(late));
+  db.collection("notes").onSnapshot(snap => {
+    const next = {};
+    for (const d of snap.docs) { const x = d.data(); if (x && typeof x.text === "string") next[d.id] = x.text; }
+    shared.notes = next;
+    for (const n of main.querySelectorAll(".notes")) { const ta = n.querySelector("textarea"); if (document.activeElement !== ta && !(n.dataset.g in local.notes)) ta.value = noteOf(n.dataset.g); }
+    refresh();
+  }, () => {});
+  // Anything typed earlier in this browser goes to the shared store now.
+  if (canWrite) {
+    for (const k of Object.keys(local.edits)) if (fieldEls[k]) saveLine(k, fieldEls[k]);
+    for (const g of Object.keys(local.notes)) { const n = main.querySelector('.notes[data-g="' + g + '"]'); if (n) saveNote(g, n); }
+  }
+})();
+}
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ import { useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { LogoMark } from "@/components/brand/logo";
 import { rememberLocale, useLocalizedPath } from "@/components/layout/language-switcher";
 import { MegaDim, MegaPanel, MenuThumb, NAV_PHOTOS, TRADE_PHOTOS, useMega, type MegaItem } from "@/components/nav/mega";
@@ -145,8 +146,17 @@ export function FxNav({ locale, homeHref, label, links, trade, cta, readMore, me
             aria-current={pathname === homeHref ? "page" : undefined}
             className="flex shrink-0 items-center gap-2.5 text-fx-ink"
           >
-            <LogoMark className="h-7 w-7" />
-            <span className="fx-wide text-[1rem] tracking-[0.02em] xl:text-[0.9375rem] 2xl:text-[1rem]">Coalliancex</span>
+            <BrandLogo
+              current={
+                <>
+                  <LogoMark className="h-7 w-7" />
+                  <span className="fx-wide text-[1rem] tracking-[0.02em] xl:text-[0.9375rem] 2xl:text-[1rem]">Coalliancex</span>
+                </>
+              }
+              currentClassName="gap-2.5"
+              height={30}
+              maxWidth={190}
+            />
           </Link>
           {/* Not positioned, nor is anything up to the header: the panels span the header's full width. */}
           <nav aria-label={label} className="hidden min-w-0 xl:block">
@@ -243,8 +253,17 @@ export function FxNav({ locale, homeHref, label, links, trade, cta, readMore, me
         <div className="fx-container flex h-full flex-col">
           <div className="flex h-[4.5rem] shrink-0 items-center justify-between">
             <Link href={homeHref} onClick={close} aria-label="Coalliancex" className="flex items-center gap-2.5">
-              <LogoMark className="h-7 w-7" />
-              <span className="fx-wide text-[1rem] tracking-[0.02em]">Coalliancex</span>
+              <BrandLogo
+                current={
+                  <>
+                    <LogoMark className="h-7 w-7" />
+                    <span className="fx-wide text-[1rem] tracking-[0.02em]">Coalliancex</span>
+                  </>
+                }
+                currentClassName="gap-2.5"
+                height={30}
+                maxWidth={190}
+              />
             </Link>
             <button
               type="button"

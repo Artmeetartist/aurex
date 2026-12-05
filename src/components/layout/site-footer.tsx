@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { Logo } from "@/components/brand/logo";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { ButtonLink } from "@/components/ui/button";
@@ -40,7 +41,9 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
       <div className="container-x pt-24 pb-10 md:pt-32">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <Logo className="text-ivory" />
+            <span className="inline-flex text-ivory">
+              <BrandLogo current={<Logo />} height={36} maxWidth={250} />
+            </span>
             <p className="t-lead mt-8 max-w-md text-ivory/80">{footer.statement}</p>
             <ButtonLink href={contactHref(locale)} className="mt-10">
               {nav.cta}

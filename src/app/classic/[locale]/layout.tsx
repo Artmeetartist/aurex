@@ -8,6 +8,8 @@ import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getContent } from "@/content/repository";
 import { isLocale, localeMeta } from "@/i18n/config";
+import { ContentPreview } from "@/components/content-preview/content-preview";
+import { logoScript } from "@/lib/logo-choice";
 import { DEFAULT_PALETTE, paletteScript, swatchCss } from "@/lib/palette";
 import { href, tradeHref, tradeIds } from "@/lib/routes";
 import { siteUrl } from "@/lib/seo";
@@ -78,6 +80,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/c
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: paletteScript }} />
+        <script dangerouslySetInnerHTML={{ __html: logoScript }} />
         {/* The theme menu's current swatch, per colour theme. */}
         <style dangerouslySetInnerHTML={{ __html: swatchCss }} />
         {/* Without JavaScript, scroll reveals never run: show everything. */}
@@ -86,6 +89,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/c
         </noscript>
       </head>
       <body className="grain">
+        <ContentPreview />
         <a
           href="#main"
           className="t-eyebrow fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-gold px-5 py-3 text-ink transition-transform focus:translate-y-0 focus:transition-none"

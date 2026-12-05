@@ -66,7 +66,8 @@ function useVideoMode(
 /**
  * The Classic home hero: the headline over the visitor's chosen background
  * (theme menu, Hero background: one of three films or four photos). Films show
- * their Sea, Air, Land, Connected chapters, which can be jumped to; `bg` is the
+ * their Sea, Air, Land, Connected chapters, which can be jumped to; there is no
+ * pause button (reduced motion keeps a film on its poster). `bg` is the
  * background the server rendered from the visitor's cookie.
  */
 export function Hero({ locale, content, bg: serverBg = DEFAULT_HERO_BG }: { locale: Locale; content: SiteContent; bg?: HeroBgId }) {
@@ -81,7 +82,6 @@ export function Hero({ locale, content, bg: serverBg = DEFAULT_HERO_BG }: { loca
   useEffect(() => {
     timing.current = film;
   }, [film]);
-  const [playing, setPlaying] = useState(true);
   const bars = useRef<(HTMLSpanElement | null)[]>([]);
   const mode = useVideoMode(video, bars, timing);
 
@@ -109,12 +109,6 @@ export function Hero({ locale, content, bg: serverBg = DEFAULT_HERO_BG }: { loca
     if (v.paused) v.play().catch(() => {});
   };
 
-  const toggle = () => {
-    const v = video.current;
-    if (!v) return;
-    if (v.paused) v.play().catch(() => {});
-    else v.pause();
-  };
 
   const titleWords = hero.signature.split(" ");
 
@@ -132,8 +126,6 @@ export function Hero({ locale, content, bg: serverBg = DEFAULT_HERO_BG }: { loca
           id={bgId}
           still={!!reduce}
           videoRef={video}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
         />
 
         {/* Legibility only: neutral scrims, then a scroll-linked dim */}
@@ -221,22 +213,6 @@ export function Hero({ locale, content, bg: serverBg = DEFAULT_HERO_BG }: { loca
                 );
               })}
             </ol>
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label={playing ? hero.pause : hero.play}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] bg-ink-700 text-ivory transition-colors hover:bg-ink-600"
-            >
-              {playing ? (
-                <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden>
-                  <path d="M1 0h2.5v12H1zM6.5 0H9v12H6.5z" fill="currentColor" />
-                </svg>
-              ) : (
-                <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden>
-                  <path d="M0 0l10 6-10 6z" fill="currentColor" />
-                </svg>
-              )}
-            </button>
           </div>
         </motion.div>
       )}

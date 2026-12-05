@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { FxActions, FxButton, FxHeading, FxPageHero, FxSection, FxSteps } from "@/components/freight/kit";
 import { DesignReview } from "@/components/freight/pages/review/design-review";
+import { GuideVideo } from "@/components/freight/pages/review/guide-video";
 import { loadPage } from "@/lib/page";
 import { href } from "@/lib/routes";
 
 /**
  * Design review: a private working page for the client (Fahad) that gathers
  * every design option in one place, the seven logo ideas, the two website
- * designs, the four colour themes and the four home page openings, lets him
+ * designs, the four colour themes, the four home page openings and the seven
+ * hero backgrounds, with a guide film on how to switch them, lets him
  * try each on the live site, pick one per group and copy his picks to send
  * back. Unlisted: not in the navigation or the sitemap, and noindex. The proxy
  * serves it in Freight whichever design the visitor is trying out. English
@@ -29,11 +31,11 @@ export default async function ReviewPage({ params }: { params: Promise<{ locale:
         breadcrumb={{ label: common.breadcrumb, items: [{ label: common.breadcrumbHome, href: href(locale, "home") }, { label: "Design review" }] }}
         title="Choose the direction for Coalliancex"
         accent={["direction"]}
-        intro="Fahad, this page gathers every design option in one place: seven logo ideas, two website designs, four colour themes and four home page openings. Try them on the real site, pick a favourite in each group, then copy your picks and send them to us. We will take the website forward in the direction you choose."
+        intro="Fahad, this page gathers every design option in one place: seven logo ideas, two website designs, four colour themes, four home page openings and seven hero backgrounds. Watch the short guide, try them on the real site, pick a favourite in each group, then send your picks to us. We will take the website forward in the direction you choose."
         actions={
           <FxActions>
-            <FxButton href="#logo" variant="brand" arrow="right">
-              Start with the logo
+            <FxButton href="#guide" variant="brand" arrow="right">
+              Watch the guide
             </FxButton>
             <FxButton href="#picks" variant="line">
               Go to your picks
@@ -41,6 +43,8 @@ export default async function ReviewPage({ params }: { params: Promise<{ locale:
           </FxActions>
         }
       />
+
+      <GuideVideo />
 
       <FxSection tone="brand" labelledBy="how-title">
         <FxHeading id="how-title" title="How to review" size="md" />
@@ -57,13 +61,13 @@ export default async function ReviewPage({ params }: { params: Promise<{ locale:
             },
             {
               title: "Send us your picks",
-              text: "Choose one favourite in each group, add notes if you like, then copy your picks into a message to us.",
+              text: "Choose one favourite in each group, add notes if you like, then email your picks to us or copy them into a message.",
             },
           ]}
         />
       </FxSection>
 
-      <DesignReview locale={locale} labels={{ designs: nav.theme.designs, palettes: nav.theme.palettes, heroes: nav.theme.heroes }} />
+      <DesignReview locale={locale} labels={{ designs: nav.theme.designs, palettes: nav.theme.palettes, heroes: nav.theme.heroes, backgrounds: nav.theme.backgrounds }} />
     </>
   );
 }

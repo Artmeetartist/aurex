@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useId, useState } from "react";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { Logo } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { Close, Menu } from "@/components/ui/icons";
@@ -131,7 +132,7 @@ export function SiteHeader({ locale, nav }: { locale: Locale; nav: HeaderLabels 
         />
         <div className="container-x relative flex h-[var(--header-h)] items-center justify-between gap-6">
           <Link href={href(locale, "home")} aria-label="Coalliancex" className="relative z-10 shrink-0 text-ink [--logo-accent:var(--color-gold-ink)]">
-            <Logo />
+            <BrandLogo current={<Logo />} height={30} maxWidth={196} />
           </Link>
 
           <nav aria-label={nav.primaryLabel} className="hidden min-w-0 flex-1 justify-center xl:flex">

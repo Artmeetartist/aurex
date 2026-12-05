@@ -1,15 +1,19 @@
 "use client";
 
-import { ArrowUpRight, Check, CopySimple, MagnifyingGlassPlus, X } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, Check, CopySimple, EnvelopeSimple, MagnifyingGlassPlus, Play, X } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { LogoMark } from "@/components/brand/logo";
 import { FxHeading, FxSection } from "@/components/freight/kit";
 import type { HeroId } from "@/components/freight/hero-ids";
 import type { Locale } from "@/i18n/config";
+import { HERO_BACKGROUNDS } from "@/components/hero-bg/backgrounds";
 import { cn } from "@/lib/cn";
+import { REVIEW_RECIPIENT } from "@/lib/content-review/groups";
 import type { DesignId } from "@/lib/design";
+import { HERO_BG_IDS, type HeroBgId } from "@/lib/hero-bg";
 import { PALETTES, type PaletteId } from "@/lib/palette";
+import { setHeroBg } from "@/lib/use-hero-bg";
 import { setPalette, usePalette } from "@/lib/use-palette";
 import { CURRENT_LOGO, LOGO_OPTIONS, logoLabel, type LogoOption } from "./data";
 
@@ -20,7 +24,7 @@ import { CURRENT_LOGO, LOGO_OPTIONS, logoLabel, type LogoOption } from "./data";
  * a pick changes.
  * ------------------------------------------------------------------------- */
 
-type Picks = { logo?: string; design?: DesignId; colour?: PaletteId; hero?: HeroId; notes: string };
+type Picks = { logo?: string; design?: DesignId; colour?: PaletteId; hero?: HeroId; background?: HeroBgId; notes: string };
 
 const KEY = "cx_review_picks";
 const EMPTY: Picks = { notes: "" };
@@ -123,6 +127,7 @@ export type ReviewLabels = {
   designs: Record<DesignId, { label: string; note: string }>;
   palettes: Record<PaletteId, string>;
   heroes: Record<HeroId, string>;
+  backgrounds: Record<HeroBgId, string>;
 };
 
 const HERO_NOTES: Record<HeroId, string> = {
@@ -130,6 +135,16 @@ const HERO_NOTES: Record<HeroId, string> = {
   night: "The same scene after dark, on deep ink",
   motion: "A short film: the stacker at work across the yard",
   video: "A full-screen background: one of three films or four photos, picked in the Theme menu",
+};
+
+const BACKGROUND_NOTES: Record<HeroBgId, string> = {
+  film: "The 3D film made for the site from aerial photographs",
+  original: "The film the website first launched with",
+  reel: "Free stock footage of sea, air and land, joined by the Coalliancex mark",
+  "ship-sea": "A container ship at sea, the Coalliancex logo on its hull",
+  "ship-deck": "A loaded container ship, the Coalliancex logo on its hull",
+  harbour: "A harbour at dusk, with the Coalliancex mark drawn over it",
+  cranes: "Port cranes at dawn, with the Coalliancex mark drawn over it",
 };
 
 export function DesignReview({ locale, labels }: { locale: Locale; labels: ReviewLabels }) {
@@ -278,7 +293,48 @@ export function DesignReview({ locale, labels }: { locale: Locale; labels: Revie
         </div>
       </FxSection>
 
-      {/* 5. The picks, ready to send. */}
+      {/* 5. Hero background: choosing one also sets it on the real site. */}
+      <FxSection tone="soft" id="background" labelledBy="background-title">
+        <FxHeading
+          id="background-title"
+          title="Seven hero backgrounds"
+          layout="split"
+          intro="The background behind the home page's first screen: three films and four photos. Choosing one here also sets it on the site, so the home page link shows it full size."
+        />
+        <div role="radiogroup" aria-labelledby="background-title" className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {HERO_BG_IDS.map((id) => {
+            const bg = HERO_BACKGROUNDS[id];
+            return (
+              <Choice
+                key={id}
+                name="background"
+                value={id}
+                checked={picks.background === id}
+                onPick={() => {
+                  pick({ background: id });
+                  setHeroBg(id);
+                }}
+                label={`${labels.backgrounds[id]}: ${BACKGROUND_NOTES[id]}`}
+              >
+                <span className="relative block aspect-video border-b border-fx-line bg-fx-soft">
+                  <Image src={bg.thumb} alt="" fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" className="object-cover" />
+                  {bg.kind === "video" && (
+                    <span aria-hidden className="absolute bottom-3 left-3 grid size-8 place-items-center rounded-full bg-fx-ink/70 text-white">
+                      <Play size={13} weight="fill" />
+                    </span>
+                  )}
+                </span>
+                <CardText title={`${labels.backgrounds[id]} · ${bg.kind === "video" ? "Film" : "Photo"}`} text={BACKGROUND_NOTES[id]} />
+              </Choice>
+            );
+          })}
+        </div>
+        <div className="mt-8">
+          <OpenLink href={`${home}?design=freight&hero=video`}>Open the home page with your background</OpenLink>
+        </div>
+      </FxSection>
+
+      {/* 6. The picks, ready to send. */}
       <FxSection tone="brand" id="picks" labelledBy="picks-title">
         <Summary picks={picks} labels={labels} />
       </FxSection>
@@ -357,12 +413,16 @@ function Summary({ picks, labels }: { picks: Picks; labels: ReviewLabels }) {
     ["Website design", picks.design && labels.designs[picks.design].label, "#design"],
     ["Colour theme", picks.colour && labels.palettes[picks.colour], "#colour"],
     ["Home page opening", picks.hero && labels.heroes[picks.hero], "#opening"],
+    ["Hero background", picks.background && labels.backgrounds[picks.background], "#background"],
   ];
   const text = [
     "Coalliancex design picks",
     ...rows.map(([k, v]) => `${k}: ${v ?? "not chosen yet"}`),
     ...(picks.notes.trim() ? ["", "Notes:", picks.notes.trim()] : []),
   ].join("\n");
+
+  // Opens the visitor's own mail app with the picks written in, addressed to us.
+  const mailto = `mailto:${REVIEW_RECIPIENT}?subject=${encodeURIComponent("Coalliancex design picks")}&body=${encodeURIComponent(text)}`;
 
   const copy = async () => {
     try {
@@ -384,7 +444,7 @@ function Summary({ picks, labels }: { picks: Picks; labels: ReviewLabels }) {
           Your picks
         </h2>
         <p className="mt-5 max-w-[30rem] text-[clamp(1rem,1.15vw,1.125rem)] leading-relaxed text-fx-on-mute">
-          Your choices are saved in this browser. Copy them and paste them into a message to us, and we will take the website forward in that
+          Your choices are saved in this browser. Email them to us, or copy them into a message, and we will take the website forward in that
           direction.
         </p>
       </div>
@@ -415,7 +475,11 @@ function Summary({ picks, labels }: { picks: Picks; labels: ReviewLabels }) {
           className="mt-3 block w-full resize-y rounded-[10px] bg-white/8 p-4 text-[1rem] leading-relaxed text-fx-on ring-1 ring-fx-on-line placeholder:text-fx-on-mute focus-visible:outline-2 focus-visible:outline-fx-accent"
         />
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <button type="button" onClick={copy} className="fx-pill fx-pill-accent">
+          <a href={mailto} className="fx-pill fx-pill-accent">
+            <EnvelopeSimple size={15} weight="bold" aria-hidden />
+            Email my picks
+          </a>
+          <button type="button" onClick={copy} className="fx-pill fx-pill-line text-fx-on">
             <CopySimple size={15} weight="bold" aria-hidden />
             Copy my picks
           </button>

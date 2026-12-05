@@ -84,8 +84,6 @@ export function FreightHome({
         title={home.hero.signature}
         accent={home.hero.accent}
         intro={home.hero.intro}
-        pauseLabel={home.hero.pause}
-        playLabel={home.hero.play}
         primary={{ label: home.hero.primaryCta, href: href(L, "about") }}
         secondary={{ label: nav.labels.contact, href: contactHref }}
       />
