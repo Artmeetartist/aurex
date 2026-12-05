@@ -34,6 +34,9 @@ const REVIEW_PATH = "/review";
 /** The client's website text editor (src/app/[locale]/review/content): the same rules as the design review. */
 const CONTENT_REVIEW_PATH = "/content";
 
+/** The theme guide film on its own page (src/app/[locale]/review/guide): the same rules as the design review. */
+const GUIDE_REVIEW_PATH = "/guide";
+
 /**
  * Every Freight page address, per locale (pages and trade lines). The 404
  * page's own address is left out on purpose, so it too answers 404.
@@ -44,6 +47,7 @@ const knownPaths = new Set(
     ...Object.values(tradeSlugs).map((slug) => `/${l}${routes.trade}/${slug}`),
     `/${l}${REVIEW_PATH}`,
     `/${l}${REVIEW_PATH}${CONTENT_REVIEW_PATH}`,
+    `/${l}${REVIEW_PATH}${GUIDE_REVIEW_PATH}`,
   ]),
 );
 
@@ -107,7 +111,7 @@ export function proxy(request: NextRequest) {
   // pages render per request; no page is stored by a shared cache (the
   // Cache-Control header in next.config.ts), so nobody gets another's design.
   const isReview = locales.some((l) =>
-    [`/${l}${REVIEW_PATH}`, `/${l}${REVIEW_PATH}${CONTENT_REVIEW_PATH}`].some((p) => pathname === p || pathname === `${p}/`),
+    [`/${l}${REVIEW_PATH}`, `/${l}${REVIEW_PATH}${CONTENT_REVIEW_PATH}`, `/${l}${REVIEW_PATH}${GUIDE_REVIEW_PATH}`].some((p) => pathname === p || pathname === `${p}/`),
   );
   if (request.cookies.get(DESIGN_COOKIE)?.value === "classic" && !isReview) {
     const url = request.nextUrl.clone();
