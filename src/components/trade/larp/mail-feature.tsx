@@ -6,8 +6,9 @@ import type { SiteContent } from "@/content/types";
 import { mailDetails, mailSet } from "./mail-assets";
 
 /**
- * Landing-page spotlight for LARP & Historical Goods: the mail set on a flat
- * ink stage with three close-ups, linking to the showcase on the trade-line page.
+ * Landing-page spotlight for LARP & Historical Goods: the mail set on a white
+ * stage beside the ink text panel with three close-ups, linking to the showcase
+ * on the trade-line page.
  */
 export function MailFeature({ trade, href, className }: { trade: SiteContent["trades"]["larp"]; href: string; className?: string }) {
   const showcase = trade.showcase;
@@ -44,7 +45,7 @@ export function MailFeature({ trade, href, className }: { trade: SiteContent["tr
           </div>
         </div>
 
-        <div className="relative min-h-[20rem] overflow-hidden bg-ink-850 md:min-h-[26rem] lg:col-span-7">
+        <div className="relative min-h-[20rem] overflow-hidden bg-white md:min-h-[26rem] lg:col-span-7">
           <div className="absolute inset-x-[5%] bottom-[4%] top-[6%] transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover/feature:-translate-y-2 group-hover/feature:scale-[1.04]">
             <Image src={mailSet.src} alt={showcase.setCaption} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-contain" />
           </div>
