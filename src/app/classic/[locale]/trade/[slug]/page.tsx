@@ -34,7 +34,7 @@ const art: Record<TradeSlugId, { hero: Photo; band: Photo; detail: Photo; tint: 
   food: { hero: photos.foodFields, band: photos.containerShip, detail: photos.foodProduce, tint: "#d79a2b" },
   medical: { hero: photos.medical, band: photos.containerShip, detail: photos.warehouse, tint: "#5fb8c9" },
   electronics: { hero: photos.electronics, band: photos.warehouse, detail: photos.energy, tint: "#2f6fb5" },
-  larp: { hero: photos.larp, band: photos.containerShip, detail: photos.larp, tint: "#8a9ea1" },
+  larp: { hero: photos.larp, band: photos.containerShip, detail: photos.larpKnight, tint: "#8a9ea1" },
 };
 
 export async function generateMetadata({ params }: PageProps<"/classic/[locale]/trade/[slug]">): Promise<Metadata> {

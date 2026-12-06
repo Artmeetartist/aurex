@@ -54,6 +54,13 @@ export const photos = {
     fallback: "/media/photos/larp-armoury",
     subject: "Armour, chainmail, helmets and shields in an armourer's workshop",
   },
+  larpKnight: {
+    // "Knight in armor by a campfire at night" by Evija Martina (Unsplash License), beside the
+    // LARP categories; the armoury photograph stays the fallback.
+    src: unsplash("photo-1773216344170-7fca0c1f83ea"),
+    fallback: "/media/photos/larp-armoury",
+    subject: "A knight in plate armour and chainmail beside a campfire at night",
+  },
   containerShip: {
     src: unsplash("photo-1494412574643-ff11b0a5c1c3"),
     fallback: "/media/photos/aerial-sea",
