@@ -82,7 +82,7 @@ export function TradeIndex({
                 onDark ? "hover:bg-ink-850 focus-visible:outline-gold" : "hover:bg-ivory-200 focus-visible:outline-gold-ink",
               )}
             >
-              <span className={cn("relative block aspect-[4/3] overflow-hidden rounded-md", onDark ? "bg-ink-850" : "bg-ink-800")}>
+              <span className={cn("relative block aspect-[4/3] overflow-hidden rounded-md", preview.cutout ? "bg-white" : onDark ? "bg-ink-850" : "bg-ink-800")}>
                 <span className="absolute inset-0 transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover/row:scale-[1.05] motion-reduce:transform-none">
                   {preview.cutout ? (
                     <Image src={preview.cutout} alt="" fill sizes="160px" className="object-cover object-[50%_20%]" />
